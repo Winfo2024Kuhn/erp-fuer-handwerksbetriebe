@@ -3,7 +3,7 @@
 import { url } from '../site';
 
 interface Props {
-  name: string; // Dateiname ohne Endung in public/img, es gibt jeweils -900.webp und .webp
+  name: string; // Dateiname ohne Endung in public/img, es gibt jeweils -1280.webp und .webp (2880 breit), siehe scripts-bilder.mjs
   alt: string;
   sizes?: string;
   eager?: boolean;
@@ -18,10 +18,10 @@ const { name, alt, sizes = '(max-width: 960px) 92vw, 640px', eager = false, clas
     <div class="macbook-screen">
       <img
         src={url(`img/${name}.webp`)}
-        srcset={`${url(`img/${name}-900.webp`)} 900w, ${url(`img/${name}.webp`)} 1600w`}
+        srcset={`${url(`img/${name}-1280.webp`)} 1280w, ${url(`img/${name}.webp`)} 2880w`}
         sizes={sizes}
-        width="1600"
-        height="1000"
+        width="2880"
+        height="1800"
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         fetchpriority={eager ? 'high' : 'auto'}

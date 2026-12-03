@@ -26,5 +26,6 @@ Jeder Push auf `main` baut die Seite und stellt sie über GitHub Pages online (`
 | `src/components/` | MacBook- und Handy-Rahmen (nur CSS) |
 | `src/styles/global.css` | Farben und Formen wie in der App (rose/slate) |
 | `public/img/` | Bildschirmfotos und Videos mit Demo-Daten |
+| `scripts-bilder.mjs` | Erzeugt die Bildschirmfotos neu aus den Originalen im ERP-Repo: `npm run bilder [Pfad zu assets]` |
 
 Eigene Domain später: in `astro.config.mjs` `site` ändern, `base` entfernen, `public/robots.txt` anpassen.

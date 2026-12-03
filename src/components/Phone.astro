@@ -4,7 +4,7 @@
 import { url } from '../site';
 
 interface Props {
-  image?: string; // Dateiname ohne Endung in public/img, es gibt jeweils -400.webp und .webp
+  image?: string; // Dateiname ohne Endung in public/img, 585 × 1266 in Originalgröße, siehe scripts-bilder.mjs
   label: string;
   class?: string;
 }
@@ -19,10 +19,8 @@ const hasSlot = Astro.slots.has('default');
       image ? (
         <img
           src={url(`img/${image}.webp`)}
-          srcset={`${url(`img/${image}-400.webp`)} 400w, ${url(`img/${image}.webp`)} 600w`}
-          sizes="(max-width: 560px) 36vw, 205px"
-          width="600"
-          height="1296"
+          width="585"
+          height="1266"
           loading="lazy"
           alt={label}
         />
@@ -33,7 +31,7 @@ const hasSlot = Astro.slots.has('default');
       ) : (
         <video
           src={url('img/rundgang-mobil.mp4')}
-          poster={url('img/rundgang-mobil-poster-400.webp')}
+          poster={url('img/rundgang-mobil-poster.webp')}
           width="780"
           height="1688"
           muted

@@ -6,9 +6,9 @@ import Telefon from '../components/Telefon.astro';
 import Check from '../components/Check.astro';
 import { ANBIETER, EMAIL, GITHUB_URL, LINKEDIN_URL, absoluteUrl, letztesRelease, mailto, url } from '../site';
 
-const title = 'Kostenlose Handwerkersoftware – Open Source, mit E-Rechnung';
+const title = 'Kostenlose Handwerkersoftware mit E-Rechnung und Kalkulation';
 const description =
-  'Angebote, Rechnungen mit E-Rechnung, Zeiterfassung per Handy, Nachkalkulation. Kostenlos und Open Source, aus dem Metallbau. Einrichtung auf Wunsch.';
+  'Rechnungsprogramm mit E-Rechnung, Kalkulation, Zeiterfassung per Handy und Nachkalkulation. Kostenlos und Open Source, aus dem Metallbau. Einrichtung auf Wunsch.';
 
 const release = await letztesRelease();
 const releaseDatum = release?.datum.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' });
@@ -30,6 +30,14 @@ const faqs = [
   {
     q: 'Gibt es kostenlose Handwerkersoftware ohne Abo?',
     a: 'Ja. Das Handwerkerprogramm ist eine Handwerkersoftware mit offenem Quellcode (Lizenz AGPL v3), also ein ERP-System für Handwerksbetriebe, und kostet nichts, auch nicht pro Mitarbeiter. Es deckt den Ablauf von der Anfrage bis zur bezahlten Rechnung ab: Angebote und Rechnungen mit E‑Rechnung nach EN 16931 (ZUGFeRD, XRechnung), Zeiterfassung per Handy auch ohne Netz, Bautagebuch und Nachkalkulation je Projekt. Es läuft auf einem Windows-PC oder Linux-Server in Ihrem Büro, Ihre Daten bleiben also im Betrieb. Entstanden ist es im Metallbaubetrieb meiner Familie mit sechs Mitarbeitern, dort läuft es seit einem Jahr jeden Tag.',
+  },
+  {
+    q: 'Kann ich damit Angebote kalkulieren?',
+    a: 'Ja. Ihre Leistungen legen Sie einmal im Leistungskatalog an, sortiert nach Kategorien wie Geländer oder Treppe, mit Einheit (Meter, Quadratmeter, Stück) und Stundensätzen je Arbeitsgang. Aus abgeschlossenen Aufträgen rechnet das Programm aus, wie lange eine Kategorie wirklich dauert: eine feste Grundzeit plus Zeit je Einheit, getrennt nach Fertigung, Montage und Planung. Diese Werte schlägt es beim nächsten Angebot vor. Nach dem Auftrag zeigt die Nachkalkulation, ob die Rechnung aufgegangen ist.',
+  },
+  {
+    q: 'Eignet es sich als Rechnungsprogramm, zum Beispiel für Elektriker?',
+    a: 'Ja. Angebote, Auftragsbestätigungen, Abschlags- und Schlussrechnungen schreiben Sie auf Ihrem Briefpapier, als E-Rechnung nach EN 16931 (ZUGFeRD oder XRechnung). Offene Rechnungen sehen Sie auf einen Blick, Zahlungserinnerung und Mahnungen gehen auf Wunsch von selbst raus. Entstanden ist das Programm im Metallbau, die Abläufe passen aber genauso für Elektro, Schreinerei, Sanitär und Heizung.',
   },
   {
     q: 'Was kostet das Programm?',
@@ -342,8 +350,8 @@ const mehr = [
     <div class="wrap">
       <h1 id="titel">Kostenlose Software für Ihren Handwerksbetrieb</h1>
       <p class="lead">
-        Das Handwerkerprogramm ist Open Source und vereint Angebote, Rechnungen mit E-Rechnung, Zeiterfassung per Handy und Nachkalkulation in
-        einer Handwerkersoftware. Ich bin Metallbaumeister, habe es für den Betrieb meiner Familie gebaut und richte es auf Wunsch bei Ihnen ein.
+        Das Handwerkerprogramm ist ein ERP-Programm für Handwerksbetriebe mit offenem Quellcode. Es vereint Kalkulation, Angebote, Rechnungen mit
+        E-Rechnung, Zeiterfassung per Handy und Nachkalkulation in einer Handwerkersoftware. Ich bin Metallbaumeister, habe es für den Betrieb meiner Familie gebaut und richte es auf Wunsch bei Ihnen ein.
       </p>
       <div class="hero-actions">
         <a class="btn btn-rose btn-l" href={anfrageMail}>Einrichtung anfragen</a>
@@ -633,10 +641,14 @@ const mehr = [
 
       <article class="feature">
         <div class="feature-text">
-          <h3 class="reveal">Angebote und Rechnungen, mit E-Rechnung</h3>
-          <p class="reveal d1">Leistungen aus Ihrem Katalog ziehen, Preise anpassen, daneben sehen Sie gleich das fertige PDF auf Ihrem Briefpapier.</p>
+          <h3 class="reveal">Angebote kalkulieren, Rechnungen schreiben</h3>
+          <p class="reveal d1">
+            Leistungen aus Ihrem Katalog ziehen, Preise anpassen, daneben sehen Sie gleich das fertige PDF auf Ihrem Briefpapier. Für die Kalkulation
+            schlägt das Programm Zeiten aus Ihren abgeschlossenen Aufträgen vor: eine feste Grundzeit plus Zeit je Meter, Quadratmeter oder Stück,
+            getrennt nach Arbeitsgang.
+          </p>
           <ul class="checks reveal d2" role="list">
-            <li><Check />Angebot, Auftragsbestätigung, Abschlags- und Schlussrechnung</li>
+            <li><Check />Angebot, Auftragsbestätigung, Abschlags- und Schlussrechnung, als E-Rechnung (ZUGFeRD, XRechnung)</li>
             <li><Check />Leistungsverzeichnisse aus Ausschreibungen als GAEB-Datei einlesen</li>
             <li><Check />Sehen, wer noch nicht bezahlt hat, und mahnen</li>
           </ul>

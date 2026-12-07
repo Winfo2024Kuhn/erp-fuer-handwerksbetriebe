@@ -194,3 +194,33 @@ Fill the brackets with real facts only.
 ---
 
 *Sources checked: live site, `robots.txt` at host root and subpath, sitemap, GitHub API for repo and profile, web searches on 2026-10-31. Third-party statistics from the audit framework weren't used in the scoring.*
+
+---
+
+## Nachtrag 2026-12-07: Search Console und Anpassungen
+
+**Daten (Search Console, Web, 29.10.–05.12.2026):** 28 Impressionen, 1 Klick, Ø Position 30, nur die Startseite. Deutschland 26, Österreich 1, Schweiz 1. Computer 20, Mobil 8. Kein Rich Result.
+
+| Suchanfrage | Impr. | Position |
+|---|---|---|
+| kalkulationssoftware kostenlos | 3 | 98,7 |
+| rechnungsprogramm elektriker kostenlos | 2 | 63,5 |
+| e rechnung | 1 | 29 |
+| handwerkersoftware kostenlos | 1 | 37 |
+| kalkulationssoftware freeware | 1 | 65 |
+| handwerker rechnungsprogramm kostenlos | 1 | 74 |
+| erp programm handwerk | 1 | 78 |
+
+Zu wenig Daten für Schlüsse über Rankings. Sie zeigen aber, mit welchen Wörtern Betriebe suchen: „Kalkulationssoftware“, „Rechnungsprogramm“, „ERP-Programm“. Diese Wörter kamen auf der Seite kaum oder gar nicht vor.
+
+**Umgesetzt:**
+- Title: „Kostenlose Handwerkersoftware mit E-Rechnung und Kalkulation“; Description beginnt mit „Rechnungsprogramm“.
+- Hero-Lead nennt das Programm „ein ERP-Programm für Handwerksbetriebe“ und zählt Kalkulation mit auf.
+- Funktionsblock „Angebote kalkulieren, Rechnungen schreiben“ beschreibt die echte Zeitprognose (Grundzeit plus Zeit je Einheit aus abgeschlossenen Aufträgen, je Arbeitsgang; im ERP-Repo `analysiereKategorie()`, Dokumenteditor `ServiceBlock`).
+- Zwei neue FAQ: „Kann ich damit Angebote kalkulieren?“ und „Eignet es sich als Rechnungsprogramm, zum Beispiel für Elektriker?“ (auch im FAQPage-Schema).
+- Bewusst weggelassen: IDS-Shop-Anbindung (Würth usw.). Sie ist auf `main`, aber noch in keinem Release.
+
+**Offen (unverändert wichtig):**
+1. Eigene Domain. `https://winfo2024kuhn.github.io/robots.txt` liegt außerhalb dieses Repos, die eigene `robots.txt` samt Sitemap-Zeile wird von Crawlern nicht gelesen. Sitemap bis dahin in Search Console von Hand einreichen.
+2. Erwähnungen von außen (Software-Verzeichnisse, Handwerksforen, Innung). Für „kostenlos“-Anfragen ranken Vergleichsseiten mit vielen Links; eine einzelne neue Seite kommt dort nur über Erwähnungen nach vorne.
+3. `WebPage.dateModified` nimmt das Baudatum. Ehrlicher wäre das Datum der letzten inhaltlichen Änderung.

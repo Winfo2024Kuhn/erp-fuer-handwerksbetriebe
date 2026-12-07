@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: 'Was kostet das Programm?',
-    a: 'Nichts. Das Programm ist Open Source und kostenlos, ohne Abo und ohne Gebühr pro Mitarbeiter. Geld kostet nur die Einrichtung, wenn ich sie für Sie übernehme: 80 € pro Stunde. Bis Stammdaten und Firmenformulare eingerichtet sind, Ihre Mitarbeiter geschult sind und das Programm einsatzbereit ist, dauert es meist 5 Tage, also rund 3.200 €, einmalig und ohne Abo. Anpassungen an Ihren Betrieb mache ich auf Wunsch zum selben Stundensatz. Die Anfahrt in der Region Würzburg ist enthalten. Als Kleinunternehmer nach § 19 UStG berechne ich keine Umsatzsteuer.',
+    a: 'Nichts. Das Programm ist Open Source und kostenlos, ohne Abo und ohne Gebühr pro Mitarbeiter. Geld kostet nur die Einrichtung, wenn ich sie für Sie übernehme: 80 € pro Stunde. Bis Stammdaten und Firmenformulare eingerichtet sind, Ihre Mitarbeiter geschult sind und das Programm einsatzbereit ist, dauert es meist 5 Tage, also rund 3.200 €, einmalig und ohne Abo. Anpassungen an Ihren Betrieb mache ich auf Wunsch zum selben Stundensatz. Wenn Sie möchten, betreue ich das Programm auch danach, freiwillig und jederzeit kündbar. Die Anfahrt in der Region Würzburg ist enthalten. Als Kleinunternehmer nach § 19 UStG berechne ich keine Umsatzsteuer.',
   },
   {
     q: 'Ab wann lohnt sich die Einrichtung?',
@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: 'Warum ist das Programm kostenlos?',
-    a: 'Weil mir die Abo-Modelle der Cloud-Anbieter viel zu teuer sind. Dort zahlt ein Betrieb jeden Monat, oft pro Mitarbeiter, und seine Daten liegen beim Anbieter. Das Handwerkerprogramm ist meine Gegenbewegung dazu: Es läuft im eigenen Büro, der Quellcode ist offen, und jeder darf es kostenlos nutzen. Geld verdiene ich nur, wenn ich die Einrichtung für Sie übernehme.',
+    a: 'Weil mir die Abo-Modelle der Cloud-Anbieter viel zu teuer sind. Dort zahlt ein Betrieb jeden Monat, oft pro Mitarbeiter, und seine Daten liegen beim Anbieter. Das Handwerkerprogramm ist meine Gegenbewegung dazu: Es läuft im eigenen Büro, der Quellcode ist offen, und jeder darf es kostenlos nutzen. Geld verdiene ich nur, wenn ich die Einrichtung oder die Betreuung für Sie übernehme.',
   },
   {
     q: 'Wie lange gibt es das Programm schon?',
@@ -68,6 +68,10 @@ const faqs = [
     a: 'Das Programm läuft auf Ihrem Rechner weiter, auch ohne mich. Der Quellcode ist öffentlich, und Ihre Daten liegen in einer gewöhnlichen Datenbank in Ihrem Betrieb. Jeder IT-Dienstleister kann die Betreuung übernehmen.',
   },
   {
+    q: 'Kümmern Sie sich auch nach der Einrichtung?',
+    a: 'Wenn Sie möchten, ja. Über einen gesicherten Fernzugang, den Sie freigeben und jederzeit wieder entziehen können, prüfe ich Updates und Sicherungen, helfe bei Fragen und richte neue Mitarbeiter ein. Ihre Daten bleiben dabei auf Ihrem Rechner im Büro. Die Betreuung ist freiwillig und jederzeit kündbar. Abgerechnet wird nach Aufwand oder als feste Monatspauschale nach Absprache.',
+  },
+  {
     q: 'Für welche Gewerke passt es?',
     a: 'Gebaut wurde es im Metallbau, es passt aber zu den meisten Gewerken: Schlosserei, Schreinerei, Elektro, Sanitär und Heizung. Die Abläufe von der Anfrage bis zur Schlussrechnung sind fast überall gleich. Was bei Ihnen anders läuft, klären wir vorher.',
   },
@@ -77,7 +81,7 @@ const faqs = [
   },
   {
     q: 'Auf welchem Rechner läuft es?',
-    a: 'Auf einem Windows-PC oder Linux-Server, der im Büro läuft. Gearbeitet wird im Browser, also an jedem Rechner im Betrieb. Die Handy-App läuft im Browser von iPhone und Android.',
+    a: 'Auf einem Windows-PC oder Linux-Server, der im Büro läuft. Auf Wunsch bringe ich einen kleinen Rechner mit, der fertig eingerichtet ist und nur das Programm macht. Gearbeitet wird im Browser, also an jedem Rechner im Betrieb. Die Handy-App läuft im Browser von iPhone und Android.',
   },
   {
     q: 'Kann das Programm E-Rechnungen?',
@@ -202,6 +206,14 @@ const jsonLd = {
       },
     },
     {
+      '@type': 'Service',
+      name: 'Betreuung und Fernwartung des Handwerkerprogramms',
+      serviceType: 'Wartung von Handwerkersoftware im eigenen Betrieb',
+      provider: { '@id': person },
+      areaServed: { '@type': 'Country', name: 'Deutschland' },
+      audience: { '@type': 'BusinessAudience', audienceType: 'Handwerksbetriebe' },
+    },
+    {
       '@type': 'FAQPage',
       // Für Suchmaschinen ohne geschützte Leerzeichen und Bindestriche, die nur den Zeilenumbruch steuern
       mainEntity: faqs.map((f) => ({ '@type': 'Question', name: klar(f.q), acceptedAnswer: { '@type': 'Answer', text: klar(f.a) } })),
@@ -310,7 +322,7 @@ const ablauf = [
   { t: 'Kennenlernen', d: 'Ein kurzes Gespräch: Gewerk, Mitarbeiter, Abläufe und womit Sie heute arbeiten.' },
   {
     t: 'Installieren',
-    d: 'Auf einem PC oder Server in Ihrem Büro, mit nächtlicher Sicherung. Updates holt sich das Programm nachts selbst und springt bei Problemen auf die alte Version zurück.',
+    d: 'Auf einem PC oder Server in Ihrem Büro oder auf einem kleinen Rechner, den ich fertig eingerichtet mitbringe. Jede Nacht sichert er alles. Updates holt sich das Programm nachts selbst und springt bei Problemen auf die alte Version zurück.',
   },
   { t: 'Einrichten', d: 'Firmendaten, Briefpapier, Mitarbeiter und Postfächer. Ihre Daten aus dem alten Programm übernehme ich innerhalb einer Woche.' },
   { t: 'Loslegen', d: 'Einweisung fürs Büro und die Handy‑App für Ihre Leute. Danach erreichen Sie mich per Telefon und E-Mail.' },
@@ -328,6 +340,15 @@ const einstellungen = [
   'Gemeinsamer Ordner für Zeichnungen',
   'Sicherung auf Festplatte und OneDrive',
   'Zugriff von unterwegs',
+];
+
+const betreuung = [
+  'Kontrolle, ob Updates und Sicherungen gelaufen sind',
+  'Hilfe per Telefon und Fernzugang',
+  'Neue Mitarbeiter und Handys einrichten',
+  'Telefonanlage und Zeichnungsordner anbinden',
+  'Daten aus der Sicherung zurückholen',
+  'Umzug auf einen neuen Rechner',
 ];
 
 const mehr = [
@@ -850,10 +871,32 @@ const mehr = [
           </table>
           <p class="payback-note">
             Cloud-Software: Mittelwert der Listenpreise von drei bekannten Programmen für Handwerker mit Angebot, Rechnung, Zeiterfassung per App
-            und Plantafel, netto bei Jahresvertrag, Stand November 2026. Beim Handwerkerprogramm bleibt nur der Strom für den Büro-PC. Anpassungen
-            und Hilfe rechne ich nach Aufwand ab.
+            und Plantafel, netto bei Jahresvertrag, Stand November 2026. Beim Handwerkerprogramm bleibt nur der Strom für den Büro-PC. Betreuung,
+            Anpassungen und Hilfe sind freiwillig und kosten nur, wenn Sie sie wollen.
           </p>
         </div>
+      </div>
+
+      <div class="setup">
+        <div class="setup-intro">
+          <h3 class="reveal">Auf Wunsch kümmere ich mich auch danach</h3>
+          <p class="setup-price reveal d1">Freiwillig und jederzeit kündbar. Das Programm läuft auch ohne mich weiter.</p>
+          <p class="reveal d1">
+            Ich schaue aus der Ferne nach Ihrem Programm, ohne dass ich vorbeikommen muss. Den Zugang geben Sie frei und können ihn jederzeit
+            wieder entziehen. Ihre Daten bleiben dabei auf Ihrem Rechner im Büro.
+          </p>
+          <p class="reveal d1">Abgerechnet wird nach Aufwand zu {euro(stundensatz)} pro Stunde oder als feste Monatspauschale, die wir nach der Größe Ihres Betriebs vereinbaren.</p>
+        </div>
+        <ul class="setup-items setup-items-kurz checks reveal d1" role="list">
+          {
+            betreuung.map((b) => (
+              <li>
+                <Check />
+                {b}
+              </li>
+            ))
+          }
+        </ul>
       </div>
 
       <p class="diy reveal">

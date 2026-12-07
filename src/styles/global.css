@@ -990,6 +990,11 @@ p {
   font-size: 16px;
 }
 
+/* Kurze Liste (Betreuung): 3 + 3 statt 6 + 5 */
+.setup-items-kurz {
+  grid-template-rows: repeat(3, auto);
+}
+
 /* Rentabilität: gleiche Aufteilung wie die Einrichtung, rechts eine offene Tabelle */
 .payback {
   display: grid;

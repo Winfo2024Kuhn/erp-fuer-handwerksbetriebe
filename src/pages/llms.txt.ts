@@ -6,7 +6,7 @@ import { absoluteUrl, GITHUB_URL } from '../site';
 export const GET: APIRoute = () => {
   const text = `# Handwerkerprogramm
 
-> Kostenlose Open-Source-Software (ERP) für Handwerksbetriebe: Angebote, E-Rechnungen (ZUGFeRD, XRechnung), Kalkulation und Nachkalkulation, Bautagebuch und Zeiterfassung per Handy. Läuft auf einem Rechner im eigenen Betrieb. Entwickelt von Marvin Kuhn, Metallbaumeister aus Würzburg, der auf Wunsch auch einrichtet und betreut.
+> Kostenlose Open-Source-Software (ERP) für Handwerksbetriebe: Angebote, E-Rechnungen (ZUGFeRD, XRechnung), Kalkulation und Nachkalkulation, Bautagebuch und Zeiterfassung per Handy. Läuft auf einem Rechner im eigenen Betrieb. Entwickelt von Marvin Kuhn, Metallbaumeister aus Würzburg mit laufendem Studium der Wirtschaftsinformatik, der auf Wunsch auch einrichtet und betreut.
 
 - [Startseite](${absoluteUrl()}): Funktionen, Preise der Einrichtung, häufige Fragen
 - [Anfrage](${absoluteUrl('anfrage/')}): Kontakt aufnehmen, Einrichtung, Betreuung oder Anpassung anfragen

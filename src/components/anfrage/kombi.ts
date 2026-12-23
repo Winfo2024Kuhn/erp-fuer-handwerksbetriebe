@@ -89,7 +89,8 @@ export function kombi<T extends Vorschlag>(feld: HTMLInputElement, o: Optionen<T
         li.id = `${liste.id}-${i}`;
         li.setAttribute('role', 'option');
         li.setAttribute('aria-selected', 'false');
-        if (v.text === feld.value) li.dataset.gewaehlt = '';
+        // Mit Zusatz ist der Text nicht eindeutig: Dieselbe Straße gibt es in vielen Orten.
+        if (!v.zusatz && v.text === feld.value) li.dataset.gewaehlt = '';
         const text = document.createElement('span');
         const [davor, treffer, danach] = trefferTeile(v.text, eingabe);
         const fett = document.createElement('b');

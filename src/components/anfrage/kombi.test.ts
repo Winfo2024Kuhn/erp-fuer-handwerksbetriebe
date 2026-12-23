@@ -81,6 +81,12 @@ describe('Adresse tippen', () => {
     expect(abruf).toHaveBeenCalledTimes(1);
   });
 
+  it('hakt gleichnamige Straßen in verschiedenen Orten nicht als gewählt ab', async () => {
+    await tippe('Musterstraße 5');
+    expect(eintraege()[0].textContent).toContain('Musterstraße 5');
+    expect(eintraege().some((li) => 'gewaehlt' in li.dataset)).toBe(false);
+  });
+
   it('Treffer ohne Nummer behält die getippte', async () => {
     await tippe('Musterstr 7b');
     eintraege()[1].click();

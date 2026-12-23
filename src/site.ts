@@ -1,6 +1,6 @@
 // Zentrale Angaben der Seite. Hier ändern, nicht in den einzelnen Seiten.
 
-export const EMAIL = 'm.kuhn864@gmail.com';
+export const EMAIL = 'info@handwerkerprogramm.com';
 export const GITHUB_URL = 'https://github.com/Winfo2024Kuhn/ERP-System-fuer-Handwerksbetriebe';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/marvin-kuhn-032400169/';
 export const SITE_NAME = 'Handwerkerprogramm';

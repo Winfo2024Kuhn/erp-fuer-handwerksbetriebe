@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "check": "node scripts-check.mjs",
     "bilder": "node scripts-bilder.mjs",
+    "vorschaubild": "node scripts-vorschaubild.mjs",
     "start": "node ./dist/server/entry.mjs",
     "hochladen": "bash scripts-hochladen.sh",
     "webspace": "node scripts-webspace.mjs",

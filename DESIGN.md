@@ -33,7 +33,11 @@ Keine Dropdowns von Browser oder Betriebssystem: kein `<select>`, kein `<datalis
 ## Verboten
 Native Dropdowns, Überzeile über Überschriften, Nummern 01/02/03, Verläufe, Glas, Karten mit Icon, Haarlinien als Schmuck, dunkle Abschnittsflächen, Emojis, Überschriften über mehr als zwei Zeilen.
 
+## Vorschau beim Teilen
+`public/img/teilen.jpg` zeigt das offene Hoftor, davor Laptop und Handy, darüber die Überschrift der Startseite. Die Geräte stehen in der Mitte, damit sie auch im quadratischen Ausschnitt zu sehen sind.
+
 ## Changelog
 - 2026-12-23: Neue Richtung „Hoftor“, ersetzt das bisherige helle Design komplett.
 - 2026-12-23 (Nutzerwunsch): Laptop und Handy stehen hinter dem Tor, Geräterahmen sind nicht mehr verboten.
 - 2026-12-23 (Nutzerwunsch): Die ganze Website ist hell. `--steel` und die dunkle Halle entfallen.
+- 2026-12-23 (Nutzerwunsch): Neues Vorschaubild zum Teilen, ersetzt das Bild der alten Website.

@@ -6,6 +6,12 @@ export const title = 'Kostenlose Handwerkersoftware mit E-Rechnung und Kalkulati
 export const description =
   'Rechnungsprogramm mit E-Rechnung, Kalkulation, Zeiterfassung per Handy und Nachkalkulation. Kostenlos und Open Source, aus dem Metallbau. Einrichtung auf Wunsch.';
 
+/** Erscheint unter dem Vorschaubild, wenn jemand den Link teilt. */
+export const teilen = {
+  titel: 'Handwerkerprogramm – kostenlos für Ihren Betrieb',
+  text: 'Angebote, E-Rechnungen, Zeiterfassung per Handy und Nachkalkulation. Gebaut von einem Metallbaumeister.',
+};
+
 const klar = (text: string) => text.replace(/\u00a0/g, ' ').replace(/\u2011/g, '-');
 
 export function strukturierteDaten(release: Release | null) {
@@ -65,7 +71,7 @@ export function strukturierteDaten(release: Release | null) {
         downloadUrl: GITHUB_URL,
         sameAs: [GITHUB_URL],
         ...(release && { softwareVersion: release.version, dateModified: releaseIso, releaseNotes: release.url }),
-        image: absoluteUrl('img/og-bild.jpg'),
+        image: absoluteUrl('img/teilen.jpg'),
         screenshot: absoluteUrl('img/projekt-nachkalkulation.webp'),
         featureList: [
           'Angebote und Rechnungen',

@@ -44,6 +44,7 @@ Bis der Server steht, läuft die Website auf normalem Webhosting: `npm run websp
 | `public/img/` | Bildschirmfotos und Videos mit Demo-Daten |
 | `server/` | Docker, Caddy und Anleitung für den Server |
 | `scripts-bilder.mjs` | Erzeugt die Bildschirmfotos neu: `npm run bilder [Pfad zu assets]` |
+| `scripts-vorschaubild.mjs` | Erzeugt das Bild, das beim Teilen des Links erscheint: `npm run build`, dann `npm run vorschaubild` |
 | `webhosting/` | PHP-Skripte und Anleitung fürs Webhosting |
 
 Die alte Adresse auf GitHub Pages leitet dauerhaft auf handwerkerprogramm.com weiter (Einstellung „Custom domain“). Projekt und Einstellung deshalb nicht löschen.

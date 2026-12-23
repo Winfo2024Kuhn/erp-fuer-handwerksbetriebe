@@ -1,0 +1,43 @@
+---
+/**
+ * Summen unter den Positionen. Mit Pauschalrabatt steht die Zwischensumme vor der Rabattzeile,
+ * damit der Kunde nachrechnen kann. Ohne ausgewiesene Steuer entfallen Netto- und Steuerzeile.
+ */
+import { PARAGRAF_19, weistSteuerAus, type FreigabeAnsicht } from '../../lib/freigabe-ansicht';
+import { formatiereEuro, formatiereProzent } from '../../lib/freigabe-positionen';
+
+interface Props {
+  summe: FreigabeAnsicht['summe'];
+  mitWahl: boolean;
+}
+const { summe, mitWahl } = Astro.props;
+const mitSteuer = weistSteuerAus(summe.mwstProzent);
+const netto = mitSteuer ? ' (netto)' : '';
+---
+
+<dl class="summe">
+  {
+    summe.rabatt && (
+      <>
+        <div><dt>Zwischensumme{netto}</dt><dd>{formatiereEuro(summe.rabatt.zwischensumme)}</dd></div>
+        <div><dt>Rabatt {formatiereProzent(summe.rabatt.prozent)}</dt><dd>{formatiereEuro(-summe.rabatt.betrag, { mitVorzeichen: true })}</dd></div>
+      </>
+    )
+  }
+  {
+    !summe.rabatt && mitWahl && (
+      <div><dt>Feste Leistungen{netto}</dt><dd>{formatiereEuro(summe.basisNetto)}</dd></div>
+    )
+  }
+  {mitWahl && <div id="zeile-auswahl" hidden><dt>Ihre Auswahl{netto}</dt><dd id="summe-auswahl"></dd></div>}
+  {
+    mitSteuer && (
+      <>
+        <div><dt>Nettobetrag</dt><dd id="summe-netto">{formatiereEuro(summe.netto)}</dd></div>
+        <div><dt>zzgl. {formatiereProzent(summe.mwstProzent)} MwSt.</dt><dd id="summe-steuer">{formatiereEuro(summe.steuer)}</dd></div>
+      </>
+    )
+  }
+  <div class="summe-gesamt"><dt>Gesamtbetrag</dt><dd data-betrag>{formatiereEuro(summe.brutto)}</dd></div>
+</dl>
+{!mitSteuer && <p class="paragraf19">{PARAGRAF_19}</p>}

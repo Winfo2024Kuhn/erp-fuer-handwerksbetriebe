@@ -1,0 +1,57 @@
+---
+/**
+ * Gerüst der Freigabe-Seite. Bewusst ohne Base.astro: Wer hier ist, will ein Angebot prüfen,
+ * Navigation und Vorschaubilder der Website lenken nur ab. Die Kennung im Pfad ist ein
+ * Zugangsschlüssel und darf in keiner Canonical- oder Vorschau-Adresse stehen.
+ */
+import '../../styles/tokens.css';
+import '../../styles/freigabe.css';
+import '../../styles/freigabe-positionen.css';
+import '../../styles/freigabe-formular.css';
+import { ANBIETER, SITE_NAME, url } from '../../site';
+import Anruf from './Anruf.astro';
+
+interface Props {
+  titel: string;
+}
+const { titel } = Astro.props;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel} – {SITE_NAME}</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href={url('favicon.ico')} sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href={url('img/favicon-96.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url('img/apple-touch-icon.png')} />
+  </head>
+  <body>
+    <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+    <header class="leiste">
+      <div class="breite">
+        <a class="marke" href={url()}>
+          <img src={url('img/logo.webp')} alt="" width="30" height="30" />
+          {SITE_NAME}
+        </a>
+        <Anruf class="marke-anruf" />
+      </div>
+    </header>
+    <main id="inhalt">
+      <slot />
+    </main>
+    <footer class="fuss">
+      <div class="breite">
+        <span>{ANBIETER.name}</span>
+        <nav aria-label="Rechtliches">
+          <a href={url('impressum/')} target="_blank" rel="noopener">Impressum</a>
+          <a href={url('datenschutz/')} target="_blank" rel="noopener">Datenschutz</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

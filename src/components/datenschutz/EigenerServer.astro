@@ -1,0 +1,72 @@
+---
+// Abschnitte für den Betrieb auf dem eigenen Server mit ERP, siehe src/betrieb.ts
+import { HOSTER } from '../../site';
+import Pflicht from '../Pflicht.astro';
+import Adressdienst from './Adressdienst.astro';
+---
+
+<h2>Hosting auf eigenem Server</h2>
+<p>
+  Diese Website läuft auf einem Server, den ich selbst verwalte und bei diesem Anbieter gemietet habe:
+  <Pflicht value={HOSTER} label="Anbieter des Servers" />. Beim Aufruf verarbeitet der Server technisch notwendige Daten wie Ihre
+  IP-Adresse, die aufgerufene Seite und die Kennung Ihres Browsers. Ohne sie lässt sich die Seite nicht ausliefern. Ein Protokoll der
+  Seitenaufrufe führe ich nicht.
+</p>
+<p>
+  Der Server hält technische Fehler fest. Senden Sie das Anfrageformular ab, kommt dazu ein kurzer Eintrag: Zeitpunkt, ob die Anfrage
+  angekommen ist, wenn nicht aus welchem Grund, und Art des Geräts und Browsers. Ihre IP-Adresse und Ihre Angaben aus dem Formular stehen
+  dort nicht. Um Missbrauch zu bremsen, zählt der Server Aufrufe von Formular, Adresssuche und Angebotsfreigabe je Anschluss. Die IP-Adresse liegt dafür
+  nur im Arbeitsspeicher und wird nach höchstens einer Viertelstunde nicht mehr verwendet. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1
+  lit.&nbsp;f DSGVO. Mein berechtigtes Interesse ist eine sichere und zuverlässige Website.
+</p>
+
+<h2>Anfrageformular</h2>
+<p>
+  Über das Formular verarbeite ich, was Sie eintragen: Anliegen, Gewerk, Betriebsgröße, Ihr heutiges Programm, Nachricht, Firma, Name,
+  E-Mail-Adresse, Telefonnummer und Adresse. Heutiges Programm, Telefonnummer und Adresse sind freiwillig, die Nachricht auch, außer Sie
+  wählen „Sonstiges“. Die übrigen Angaben brauche ich, um Ihre Anfrage einzuordnen und Ihnen zu antworten. Dazu speichere ich Zeitpunkt, IP-Adresse und die Fassung dieser Erklärung als Nachweis, dass Sie ihr zugestimmt haben.
+  Zum Schutz vor Tippfehlern fragt der Server ab, ob der Teil Ihrer E-Mail-Adresse nach dem @ E-Mails empfangen kann.
+</p>
+<p>
+  Die Anfrage landet in meinem eigenen Handwerkerprogramm auf demselben Server. Ich nutze sie, um Ihnen zu antworten und auf Wunsch ein
+  Angebot zu erstellen. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO (Anbahnung eines Vertrags), für den Nachweis
+  lit.&nbsp;f. Mein berechtigtes Interesse ist, die Zustimmung belegen zu können. Wie lange ich Anfragen aufbewahre, steht im Abschnitt
+  „Kontakt per E-Mail oder Telefon“.
+</p>
+
+<h2>Schutz vor Spam mit Cloudflare Turnstile</h2>
+<p>
+  Damit keine Programme das Anfrageformular mit Werbung füllen, nutze ich Turnstile der Cloudflare, Inc., 101 Townsend St, San Francisco,
+  CA 94107, USA. Erst wenn Sie den letzten Schritt des Formulars öffnen, lädt Ihr Browser dafür ein Skript von
+  <code>challenges.cloudflare.com</code>. Cloudflare erhält dabei Ihre IP-Adresse, die Kennung Ihres Browsers, Merkmale der verschlüsselten
+  Verbindung und die Adresse dieser Website und prüft damit im Hintergrund, ob ein Mensch das Formular ausfüllt. Nur im Zweifel müssen Sie ein Kästchen
+  anhaken. Beim Absenden fragt mein Server das Ergebnis bei Cloudflare ab. Ihre Angaben aus dem Formular gehen nicht an Cloudflare.
+</p>
+<p>
+  Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO. Mein berechtigtes Interesse ist, das Formular vor Missbrauch zu schützen.
+  Für die Prüfung arbeitet Cloudflare in meinem Auftrag. Um die Erkennung von Programmen zu verbessern, verarbeitet Cloudflare die Daten auch in
+  eigener Verantwortung. Dabei können Daten in die USA gelangen. Näheres steht im
+  <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer">Datenschutzhinweis zu Turnstile<span class="sr"> (öffnet neuen Tab)</span></a>
+  (englisch). Möchten Sie das nicht, schreiben Sie mir eine E-Mail oder rufen Sie mich an.
+</p>
+
+<Adressdienst />
+
+<h2>Angebote online freigeben</h2>
+<p>
+  Schicke ich Ihnen ein Angebot mit Freigabe-Link, sehen Sie es auf dieser Website und können den Auftrag dort erteilen. Die Seite lädt das
+  Angebot aus meinem Handwerkerprogramm auf demselben Server. Vor dem Auftrag schickt das Programm einen Code an Ihre E-Mail-Adresse, damit
+  niemand anderes in Ihrem Namen zustimmt.
+</p>
+<p>Erteilen Sie den Auftrag, speichere ich als Nachweis:</p>
+<ul>
+  <li>Ihren Vor- und Nachnamen und Ihre Auswahl im Angebot,</li>
+  <li>Zeitpunkt, IP-Adresse und Kennung Ihres Browsers,</li>
+  <li>eine Prüfsumme des Dokuments, an der jede spätere Änderung auffällt,</li>
+  <li>dass der Code aus Ihrem E-Mail-Postfach eingegeben wurde,</li>
+  <li>welche Texte und Fassungen dabei galten.</li>
+</ul>
+<p>
+  Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO (Vertrag), für den technischen Nachweis lit.&nbsp;f. Mein berechtigtes
+  Interesse ist, den Auftrag belegen zu können. Der Nachweis gehört zum Auftrag und wird so lange aufbewahrt wie dieser.
+</p>

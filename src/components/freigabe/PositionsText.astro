@@ -1,0 +1,18 @@
+---
+/** Text einer Position, dieselbe Quelle wie im PDF. HTML ist hier schon bereinigt. */
+import type { FreigabePosition } from '../../lib/freigabe-positionen';
+import { positionsText } from '../../lib/freigabe-positionstext';
+
+interface Props {
+  position: FreigabePosition;
+}
+const text = positionsText(Astro.props.position);
+---
+
+{
+  text.art === 'html' ? (
+    <div class="pos-text" set:html={text.html} />
+  ) : (
+    <div class:list={['pos-text', { 'pos-leer': text.art === 'platzhalter' }]}>{text.text}</div>
+  )
+}

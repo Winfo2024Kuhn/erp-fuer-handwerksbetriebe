@@ -1,0 +1,139 @@
+---
+// Funktion 3: Der gemeinsame Ordner als großes Regal mit Schubfächern.
+import { url } from '../../site';
+import { dateien, ordner } from '../../data/demo';
+import { symbol } from '../../data/symbole';
+---
+
+<article class="abschnitt">
+  <div class="wrap raster">
+    <figure>
+      <div class="regal" data-ui>
+        {
+          ordner.map((o) => (
+            <p class="ordner">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={symbol.ordner} />
+              </svg>
+              {o.name} ({o.anzahl})
+            </p>
+          ))
+        }
+        <p class="ordner offen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={symbol.ordner}></path></svg>
+          Planungsdokumente ({dateien.length})
+        </p>
+        <ul>
+          {
+            dateien.map((d) => (
+              <li data-ein="schub">
+                <img src={url(`img/${d.logo}.webp`)} alt="" width="56" height="56" loading="lazy" />
+                <b>{d.name}</b>
+                <span>{d.info}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <figcaption class="notiz">Nachgebaut aus dem PC-Programm, mit Demo-Daten</figcaption>
+    </figure>
+    <div class="text">
+      <h3 data-ein>Ein Ordner für alle Zeichnungen</h3>
+      <p data-ein>
+        Excel-Tabellen, HiCAD- und Tenado-Zeichnungen liegen in einem gemeinsamen Ordner auf dem Rechner im Büro. Aus dem Projekt öffnen Sie jede Datei mit
+        einem Klick im passenden Programm. Keine USB-Sticks und keine Kopien per E-Mail: Gearbeitet wird direkt auf dem Rechner im Büro, nicht in einer fremden
+        Cloud.
+      </p>
+      <ul class="punkte">
+        <li data-ein>Öffnet per Klick in Excel, HiCAD oder Tenado, unter Windows und Mac</li>
+        <li data-ein>Für alle im Betrieb gleich, auf Wunsch auch von unterwegs</li>
+        <li data-ein>Jede Nacht mitgesichert, auf Festplatte und in Ihr OneDrive</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<style>
+  article {
+    background: var(--weiss);
+  }
+  .raster {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(40px, 6vw, 104px);
+  }
+  .text p {
+    max-width: 52ch;
+    margin-block: 24px 32px;
+  }
+  .regal {
+    overflow: hidden;
+    border-radius: var(--radius);
+    font-size: var(--step-body);
+  }
+  .ordner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    background: var(--ground);
+    font-weight: 600;
+  }
+  .ordner svg {
+    color: var(--rose);
+  }
+  .ordner.offen {
+    background: var(--rose-tint);
+  }
+  .regal ul {
+    display: grid;
+    gap: 6px;
+    padding: 6px;
+    background: var(--ground-2);
+  }
+  .regal li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 20px;
+    border-radius: 2px;
+    background: #fff;
+  }
+  .regal b {
+    font-size: var(--step-lead);
+    font-stretch: 88%;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .regal span {
+    color: var(--ink-soft);
+    font-size: var(--step-small);
+  }
+  figcaption {
+    margin-top: 14px;
+  }
+  @media (max-width: 1000px) {
+    .raster {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .text {
+      order: -1;
+    }
+  }
+  @media (max-width: 600px) {
+    .regal li {
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 2px 14px;
+      padding: 12px;
+    }
+    .regal img {
+      grid-row: span 2;
+      width: 40px;
+      height: 40px;
+    }
+    .regal span {
+      grid-column: 2;
+    }
+  }
+</style>

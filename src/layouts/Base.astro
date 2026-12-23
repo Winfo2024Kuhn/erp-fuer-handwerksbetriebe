@@ -1,8 +1,12 @@
 ---
 // Grundgerüst jeder Seite: Kopf mit SEO-Angaben, Kopfzeile, Fußzeile.
-// Datenschutz: keine fremden Schriften, kein Tracking, keine Cookies.
+// Datenschutz: Schrift liegt auf dem eigenen Server, kein Tracking, keine Cookies.
 import '../styles/global.css';
-import { GITHUB_URL, LINKEDIN_URL, SITE_NAME, absoluteUrl, url } from '../site';
+import schrift from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import Fuss from '../components/Fuss.astro';
+import Kopf from '../components/Kopf.astro';
+import { KOPF_SKRIPT } from '../kopf-skript.mjs';
+import { SITE_NAME, absoluteUrl, url } from '../site';
 
 interface Props {
   title: string;
@@ -27,7 +31,8 @@ const isHome = path === '';
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
-    <meta name="theme-color" content="#f8fafc" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
     <meta name="author" content="Marvin Kuhn" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
@@ -57,49 +62,22 @@ const isHome = path === '';
     <link rel="apple-touch-icon" sizes="180x180" href={url('img/apple-touch-icon.png')} />
     <link rel="manifest" href={url('site.webmanifest')} />
     <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <link rel="preload" as="font" type="font/woff2" href={schrift} crossorigin />
     <slot name="head" />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline set:html={KOPF_SKRIPT} />
   </head>
   <body>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-    <header class="top">
-      <div class="wrap">
-        <a class="brand" href={url()} aria-label="Handwerkerprogramm, zur Startseite">
-          <img src={url('img/logo.webp')} alt="" width="30" height="30" />
-          Handwerkerprogramm
-        </a>
-        <nav aria-label="Hauptnavigation">
-          <a href={isHome ? '#funktionen' : url('#funktionen')}>Funktionen</a>
-          <a href={isHome ? '#einrichtung' : url('#einrichtung')}>Einrichtung</a>
-          <a href={isHome ? '#fragen' : url('#fragen')}>Fragen</a>
-          <a target="_blank" rel="noopener" class="keep" href={GITHUB_URL}>GitHub<span class="sr"> (öffnet neuen Tab)</span></a>
-        </nav>
-        <a class="btn btn-rose" href={isHome ? '#kontakt' : url('#kontakt')}>Kontakt</a>
-      </div>
-    </header>
+    <Kopf start={isHome} />
 
     <main id="inhalt">
       <slot />
     </main>
 
-    <footer class="foot">
-      <div class="wrap">
-        <a class="brand" href={url()}>
-          <img src={url('img/logo.webp')} alt="" width="30" height="30" loading="lazy" />
-          Handwerkerprogramm
-        </a>
-        <nav aria-label="Rechtliches und Links">
-          <a target="_blank" rel="noopener" href={GITHUB_URL}>GitHub<span class="sr"> (öffnet neuen Tab)</span></a>
-          <a target="_blank" rel="noopener" href={LINKEDIN_URL}>LinkedIn<span class="sr"> (öffnet neuen Tab)</span></a>
-          <a target="_blank" rel="noopener" href={`${GITHUB_URL}/blob/main/LICENSE`}>Lizenz (AGPL v3)<span class="sr"> (öffnet neuen Tab)</span></a>
-          <a href={url('impressum')}>Impressum</a>
-          <a href={url('datenschutz')}>Datenschutz</a>
-        </nav>
-      </div>
-    </footer>
+    <Fuss />
     <script>
       import '../scripts/telefon.js';
     </script>

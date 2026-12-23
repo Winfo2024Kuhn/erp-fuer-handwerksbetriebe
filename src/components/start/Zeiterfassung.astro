@@ -1,0 +1,97 @@
+---
+// Funktion 4: Zwei Handys stehen in verschiedener Höhe im Abschnitt und sind unten angeschnitten.
+import { url } from '../../site';
+import Handy from '../geraete/Handy.astro';
+---
+
+<article>
+  <div class="wrap raster">
+    <h3 data-ein>Zeiterfassung per Handy, auch ohne Netz</h3>
+    <div class="text">
+      <p data-ein>
+        Ihre Leute stempeln auf der Baustelle direkt auf Projekt und Arbeitsgang. Ohne Empfang speichert das Handy und gleicht später
+        ab, es geht keine Stunde verloren.
+      </p>
+      <ul class="punkte">
+        <li data-ein>Läuft auf iPhone und Android</li>
+        <li data-ein>Urlaub, Krankheit und Stundenkonto</li>
+        <li data-ein>Monatsabschluss und Export für die Lohnabrechnung (DATEV)</li>
+      </ul>
+    </div>
+    <div class="handys">
+      <div data-ein>
+        <Handy>
+          <img
+            src={url('img/handy-2.webp')}
+            width="585"
+            height="1266"
+            loading="lazy"
+            alt="Handy-App: Projekt auswählen, mit Suche und Liste der laufenden Projekte"
+          />
+        </Handy>
+      </div>
+      <div data-ein>
+        <Handy>
+          <img
+            src={url('img/handy-3.webp')}
+            width="585"
+            height="1266"
+            loading="lazy"
+            alt="Handy-App: Saldenauswertung mit Urlaubstagen, Soll- und Ist-Stunden und Gesamtsaldo"
+          />
+        </Handy>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  article {
+    background: var(--rose-tint);
+    overflow: clip;
+  }
+  .raster {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 0 clamp(40px, 5vw, 88px);
+    padding-top: var(--section);
+  }
+  h3 {
+    grid-column: 1 / -1;
+    margin-bottom: clamp(36px, 4vw, 72px);
+  }
+  .text {
+    padding-bottom: var(--section);
+  }
+  .text p {
+    max-width: 46ch;
+    margin-bottom: 28px;
+  }
+  /* Laufen unten über die Kante des Abschnitts hinaus */
+  .handys {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 330px));
+    justify-content: end;
+    gap: clamp(20px, 3vw, 56px);
+    align-items: start;
+    height: 0;
+    min-height: 100%;
+  }
+  .handys > :nth-child(2) {
+    margin-top: clamp(64px, 9vw, 150px);
+  }
+  @media (max-width: 860px) {
+    .raster {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .text {
+      padding-bottom: 48px;
+    }
+    .handys {
+      grid-template-columns: 1.35fr 1fr;
+      justify-content: stretch;
+      height: 104vw;
+      min-height: 0;
+    }
+  }
+</style>

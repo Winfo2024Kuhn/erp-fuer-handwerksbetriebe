@@ -1,0 +1,122 @@
+---
+// Alle Fragen als Bänder in zwei Tönen. Frage links, Antwort rechts, öffnet ohne Skript.
+import { url } from '../../site';
+import { faqs } from '../../data/faq';
+---
+
+<section id="fragen" aria-labelledby="fragen-titel">
+  <div class="wrap kopfteil">
+    <h2 id="fragen-titel" data-ein>Häufige Fragen</h2>
+    <p data-ein>Ihre Frage ist nicht dabei? <a href={url('anfrage/?anliegen=sonstiges')}>Schreiben Sie mir</a>, ich antworte persönlich.</p>
+  </div>
+  {
+    faqs.map((f, i) => (
+      <details open={i === 0}>
+        <summary>
+          <span class="wrap">
+            <span class="frage">{f.q}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h16" />
+              <path class="senkrecht" d="M12 4v16" />
+            </svg>
+          </span>
+        </summary>
+        <div class="wrap">
+          <p>{f.a}</p>
+        </div>
+      </details>
+    ))
+  }
+</section>
+
+<style>
+  section {
+    padding-top: var(--section);
+    interpolate-size: allow-keywords;
+  }
+  .kopfteil {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 24px 48px;
+    align-items: end;
+    padding-bottom: clamp(32px, 4vw, 64px);
+  }
+  h2 {
+    font-size: var(--step-display);
+    font-stretch: 62%;
+  }
+  details:nth-of-type(odd) {
+    background: var(--ground-2);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px;
+    gap: 24px;
+    align-items: center;
+    padding-block: clamp(20px, 1.7vw, 28px);
+  }
+  summary:focus-visible {
+    outline-offset: -3px;
+  }
+  .frage {
+    font-size: var(--step-lead);
+    font-stretch: 86%;
+    font-weight: 750;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  svg {
+    width: 28px;
+    fill: none;
+    stroke: var(--rose);
+    stroke-width: 3.5;
+  }
+  .senkrecht {
+    transform-origin: center;
+    transition: transform var(--t-ui) var(--ease-out);
+  }
+  details[open] .senkrecht {
+    transform: scaleY(0);
+  }
+  details p {
+    max-width: 68ch;
+    margin-left: calc(41.6% + 24px);
+    padding-bottom: clamp(28px, 3vw, 48px);
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 260ms var(--ease-out),
+      content-visibility 260ms allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    summary:hover .frage {
+      color: var(--rose-dark);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content,
+    .senkrecht {
+      transition: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .kopfteil {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    details p {
+      margin-left: 0;
+    }
+  }
+</style>

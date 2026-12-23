@@ -7,10 +7,31 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "node scripts-check.mjs",
-    "bilder": "node scripts-bilder.mjs"
+    "bilder": "node scripts-bilder.mjs",
+    "start": "node ./dist/server/entry.mjs",
+    "hochladen": "bash scripts-hochladen.sh",
+    "webspace": "node scripts-webspace.mjs",
+    "typecheck": "astro check",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@astrojs/node": "^11.2.2",
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.4"
+    "@fontsource-variable/archivo": "^5.3.1",
+    "astro": "^7.5.3",
+    "sanitize-html": "^2.19.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "@types/sanitize-html": "^2.16.2",
+    "@types/three": "^0.188.0",
+    "happy-dom": "^21.0.4",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

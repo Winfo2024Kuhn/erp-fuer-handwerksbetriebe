@@ -1,0 +1,215 @@
+/* Anfrageformular. Grundstile kommen aus global.css, Werte aus tokens.css. */
+.anfrage {
+  display: grid;
+  gap: 48px;
+  padding-block: clamp(40px, 6vw, 96px) clamp(80px, 10vw, 160px);
+}
+.anfrage [hidden] {
+  display: none !important;
+}
+.anfrage-lead {
+  max-width: 36ch;
+  margin-top: 24px;
+  font-size: var(--step-lead);
+  line-height: 1.35;
+}
+.anfrage-betriebe {
+  max-width: 40ch;
+  margin-top: 24px;
+  font-weight: 700;
+}
+.anfrage-direkt {
+  max-width: 44ch;
+  margin-top: 24px;
+}
+.anfrage-direkt a {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1000px) {
+  .anfrage {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    gap: 6vw;
+  }
+  .anfrage-kopf {
+    position: sticky;
+    top: calc(var(--kopf) + 48px);
+  }
+}
+
+.anfrage-form {
+  min-width: 0;
+  padding: clamp(20px, 3.2vw, 48px);
+  border-radius: var(--radius);
+  background: var(--ground-2);
+}
+.anfrage form {
+  display: grid;
+  gap: 28px;
+}
+.anfrage .paar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px 16px;
+}
+.anfrage .paar-ort {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.anfrage .feld {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.anfrage .feld > label:not(.haken),
+.anfrage legend {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 700;
+}
+.anfrage .freiwillig {
+  font-weight: 400;
+}
+.anfrage .hilfe {
+  margin-bottom: 8px;
+  font-size: var(--step-small);
+}
+.anfrage :is(.feld, .kombi) > input,
+.anfrage textarea {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1px solid #6b7787;
+  border-radius: var(--radius);
+  background: #fff;
+}
+.anfrage textarea {
+  resize: vertical;
+}
+.anfrage :is(input, textarea)[aria-invalid='true'] {
+  border-color: var(--fehler);
+  box-shadow: inset 0 0 0 1px var(--fehler);
+}
+/* Von selbst ausgefüllt: eigener heller Ton statt Gelb oder Blau des Browsers */
+.anfrage input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  box-shadow: inset 0 0 0 100px #f8fafc;
+}
+.anfrage input[aria-invalid='true']:-webkit-autofill {
+  box-shadow:
+    inset 0 0 0 1px var(--fehler),
+    inset 0 0 0 100px #f8fafc;
+}
+.anfrage .feldfehler {
+  margin-top: 8px;
+  color: var(--fehler);
+  font-size: var(--step-small);
+  font-weight: 600;
+}
+
+/* Auswahl: Das echte Feld liegt über der ganzen Fläche, so bleibt es für Tastatur und Vorlesen da. */
+.anfrage .wahl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.anfrage .wahl label {
+  position: relative;
+  display: inline-flex;
+}
+.anfrage .wahl input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.anfrage .wahl span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 20px;
+  border: 1px solid #6b7787;
+  border-radius: var(--radius);
+  background: #fff;
+  font-weight: 600;
+  transition:
+    transform var(--t-press) var(--ease-out),
+    background-color var(--t-ui) var(--ease-out),
+    box-shadow var(--t-ui) var(--ease-out);
+}
+.anfrage .wahl label:active span {
+  transform: scale(0.97);
+}
+.anfrage .wahl input:checked + span {
+  border-color: var(--rose);
+  background: var(--rose-tint);
+  box-shadow: inset 0 0 0 1px var(--rose);
+}
+.anfrage .wahl input[aria-invalid='true'] + span {
+  border-color: var(--fehler);
+}
+.anfrage .wahl input:focus-visible + span {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+}
+
+.anfrage .haken {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 14px;
+  cursor: pointer;
+}
+.anfrage .haken input {
+  width: 24px;
+  height: 24px;
+  margin: 1px 0 0;
+  accent-color: var(--rose);
+}
+.anfrage .koeder {
+  display: none;
+}
+.anfrage .fehlerblock {
+  padding: 20px;
+  border-radius: var(--radius);
+  background: #fff;
+}
+.anfrage .fehlerblock strong {
+  color: var(--fehler);
+}
+.anfrage .fehlerblock p + p {
+  margin-top: 8px;
+}
+.anfrage .fehlerblock .hilfe {
+  margin-bottom: 0;
+}
+.anfrage .fehlerblock a,
+.anfrage .erfolg strong {
+  overflow-wrap: anywhere;
+}
+.anfrage .btn[aria-disabled='true'] {
+  cursor: progress;
+}
+.anfrage .erfolg:focus,
+.anfrage .fehlerblock:focus {
+  outline: 0;
+}
+.anfrage .erfolg .btn {
+  background: #fff;
+}
+.anfrage noscript {
+  display: block;
+  margin-bottom: 28px;
+}
+.anfrage .tel-schutz {
+  white-space: nowrap;
+}
+.anfrage .erfolg p {
+  margin-top: 24px;
+}

@@ -1,0 +1,224 @@
+---
+// Funktion 1: Projektansicht mit laufender Nachkalkulation, nachgebaut aus dem PC-Programm.
+import { projekt } from '../../data/demo';
+import { symbol } from '../../data/symbole';
+---
+
+<article>
+  <div class="wrap raster">
+    <h3 data-ein>Live sehen, was ein Auftrag einbringt</h3>
+    <div class="text">
+      <p data-ein>
+        Gebuchte Stunden, Material und zugeordnete Lieferantenrechnungen landen sofort beim Projekt. So sehen Sie den Gewinn, während der Auftrag noch
+        läuft, und merken früh, wenn er aus dem Ruder läuft.
+      </p>
+      <p data-ein>
+        Die Stunden sehen Sie nach Arbeitsgang und Mitarbeiter, und aus abgeschlossenen Aufträgen errechnet das Programm Vorgabezeiten für die nächste
+        Kalkulation.
+      </p>
+    </div>
+    <figure data-ein="tor">
+      <div class="projekt" data-ui>
+        <div class="oben">
+          <div>
+            <p class="titel">{projekt.titel} <span>Offen</span></p>
+            <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d={symbol.person}></path></svg>{projekt.kunde}</p>
+            <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d={symbol.ort}></path></svg>{projekt.adresse}</p>
+          </div>
+          <dl>
+            {
+              projekt.kennzahlen.map((z) => (
+                <div class:list={{ gut: z.gut }}>
+                  <dt>{z.name}</dt>
+                  <dd>{z.wert}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+        <div class="zeiten">
+          <p class="zeile gruppe"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={symbol.ordner}></path></svg>{projekt.gruppe.name}</span><b>{projekt.gruppe.stunden}</b><i>{projekt.gruppe.euro}</i></p>
+          {
+            projekt.arbeitsgaenge.map((g) => (
+              <>
+                <p class="zeile">
+                  <span class="gang">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={symbol.hammer} />
+                    </svg>
+                    {g.name}
+                  </span>
+                  <b>{g.stunden}</b>
+                  <i>{g.euro}</i>
+                </p>
+                {g.leute.map((m) => (
+                  <p class="zeile person">
+                    <span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d={symbol.person} />
+                      </svg>
+                      {m.name}
+                    </span>
+                    <b>{m.stunden}</b>
+                    <i>{m.euro}</i>
+                  </p>
+                ))}
+              </>
+            ))
+          }
+        </div>
+      </div>
+      <figcaption class="notiz">Nachgebaut aus dem PC-Programm, mit Demo-Daten</figcaption>
+    </figure>
+  </div>
+</article>
+
+<style>
+  article {
+    background: var(--ground-2);
+    padding-block: var(--section);
+    overflow-x: clip;
+  }
+  .raster {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: clamp(36px, 4vw, 72px) clamp(40px, 5vw, 88px);
+  }
+  h3 {
+    grid-column: 1 / -1;
+  }
+  .text {
+    position: sticky;
+    top: calc(var(--kopf) + 40px);
+    align-self: start;
+  }
+  .text p {
+    max-width: 50ch;
+  }
+  .text p + p {
+    margin-top: 22px;
+  }
+  /* Das Blatt läuft rechts aus dem Bild */
+  figure {
+    margin-right: calc(-1 * var(--margin) - 12px);
+  }
+  figcaption {
+    margin-top: 14px;
+  }
+  .projekt {
+    border-radius: var(--radius) 0 0 var(--radius);
+    font-size: clamp(0.9375rem, 0.4rem + 0.75vw, 1.25rem);
+  }
+  .oben {
+    display: grid;
+    gap: 1.6em;
+    padding: 2em 2em 1.8em;
+  }
+  .oben p {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: 0.35em;
+    color: #475569;
+  }
+  .oben .titel {
+    margin: 0 0 0.4em;
+    color: var(--ink);
+    font-size: 1.6em;
+    font-weight: 750;
+    line-height: 1.1;
+  }
+  .titel span {
+    padding: 0.2em 0.7em;
+    border-radius: 99px;
+    background: #fef9c3;
+    color: #854d0e;
+    font-size: 0.55em;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    gap: 1em;
+  }
+  dt {
+    color: #475569;
+    font-size: 0.875em;
+  }
+  dd {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .gut dd {
+    color: var(--ok);
+  }
+  .zeiten {
+    padding: 0.8em 2em 1.6em;
+    background: #f8fafc;
+  }
+  .zeile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6em 7.5em;
+    align-items: center;
+    padding-block: 0.5em;
+    text-align: right;
+  }
+  .zeile span {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    text-align: left;
+  }
+  .zeile i {
+    color: #475569;
+    font-style: normal;
+  }
+  .gruppe {
+    font-weight: 700;
+  }
+  .gang {
+    padding-left: 1.2em;
+    font-weight: 600;
+  }
+  .gang svg {
+    color: var(--rose);
+  }
+  .person span {
+    padding-left: 3.2em;
+  }
+  .person b {
+    font-weight: 500;
+  }
+  @media (max-width: 1000px) {
+    .raster {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .text {
+      position: static;
+    }
+  }
+  @media (max-width: 600px) {
+    figure {
+      margin-right: 0;
+    }
+    .projekt {
+      border-radius: var(--radius);
+    }
+    .oben,
+    .zeiten {
+      padding-inline: 1.1em;
+    }
+    dl {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .zeile {
+      grid-template-columns: minmax(0, 1fr) 4.4em 6.4em;
+    }
+    .gang {
+      padding-left: 0;
+    }
+    .person span {
+      padding-left: 1.4em;
+    }
+  }
+</style>

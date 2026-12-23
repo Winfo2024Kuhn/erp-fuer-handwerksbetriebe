@@ -1,0 +1,223 @@
+/* Auftrag erteilen, Leiste am unteren Rand und Code-Fenster. */
+.auftrag {
+  padding: clamp(20px, 2.4vw, 32px);
+  border-radius: var(--radius);
+  background: var(--ground-2);
+}
+.auftrag > * + *,
+.auftrag form > * + * {
+  margin-top: 20px;
+}
+.ablauf {
+  display: grid;
+  gap: 6px;
+  padding-left: 1.3em;
+}
+.namen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+.namen + .klein {
+  margin-top: 10px;
+}
+.feld label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.feld input {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid #6b7787;
+  border-radius: var(--radius);
+  background: #fff;
+}
+.feld input[aria-invalid='true'] {
+  border-color: var(--fehler);
+  box-shadow: inset 0 0 0 1px var(--fehler);
+}
+/* Von selbst ausgefüllt: eigener heller Ton statt Gelb oder Blau des Browsers */
+.feld input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  box-shadow: inset 0 0 0 100px #f8fafc;
+}
+.feldfehler {
+  margin-top: 6px;
+}
+.haken label {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  cursor: pointer;
+}
+.haken input {
+  width: 24px;
+  height: 24px;
+  margin: 1px 0 0;
+  accent-color: var(--rose);
+}
+.haken strong {
+  overflow-wrap: anywhere;
+}
+details {
+  font-size: var(--step-small);
+}
+summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details :is(p, ul) + :is(p, ul) {
+  margin-top: 10px;
+}
+details ul {
+  padding-left: 1.3em;
+}
+.auftrag-betrag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  font-weight: 600;
+}
+.auftrag-betrag strong {
+  font-size: var(--step-lead);
+  font-variant-numeric: tabular-nums;
+}
+.auftrag form .knopf {
+  width: 100%;
+}
+.auftrag noscript {
+  display: block;
+}
+.fragen {
+  font-weight: 600;
+}
+
+/* ---------- Leiste am unteren Rand, nur auf schmalen Bildschirmen ---------- */
+.bodenleiste {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px var(--margin) calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid #aeb9c6;
+  background: #fff;
+  transform: translateY(100%);
+  visibility: hidden;
+  transition:
+    transform 240ms var(--ease-out),
+    visibility 240ms;
+}
+.bodenleiste.ist-da {
+  transform: none;
+  visibility: visible;
+}
+.bodenleiste p {
+  display: grid;
+  line-height: 1.25;
+}
+.bodenleiste span {
+  color: var(--ink-soft);
+  font-size: var(--step-small);
+}
+.bodenleiste strong {
+  font-variant-numeric: tabular-nums;
+}
+.bodenleiste .knopf {
+  min-height: 48px;
+  padding: 10px 20px;
+}
+@media (max-width: 1079px) {
+  .bodenleiste {
+    display: flex;
+  }
+}
+
+/* ---------- Code-Fenster ---------- */
+.fenster {
+  width: min(480px, calc(100vw - 2 * var(--margin)));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(22px, 5vw, 36px);
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgb(15 23 42 / 0.35);
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity var(--t-ui) var(--ease-out),
+    transform var(--t-ui) var(--ease-out),
+    overlay var(--t-ui) allow-discrete,
+    display var(--t-ui) allow-discrete;
+}
+.fenster::backdrop {
+  background: rgb(15 23 42 / 0.4);
+}
+.fenster[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .fenster[open] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+html:has(.fenster[open]) {
+  overflow: hidden;
+}
+.fenster form > * + * {
+  margin-top: 16px;
+}
+.fenster .feld input {
+  min-height: 64px;
+  font-size: var(--step-lead);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+}
+.fenster-summe {
+  display: grid;
+  gap: 6px;
+}
+.fenster-summe div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.fenster-summe dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.fenster .knopf {
+  width: 100%;
+}
+.fenster-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 20px;
+}
+.fenster:not(.ist-gesperrt) .nur-gesperrt,
+.fenster.ist-gesperrt .nur-offen {
+  display: none;
+}

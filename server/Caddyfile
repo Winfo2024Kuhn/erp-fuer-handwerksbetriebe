@@ -1,0 +1,27 @@
+# HTTPS-Zertifikate holt Caddy selbst. Ohne "log" schreibt Caddy keine Zugriffe mit. Fehler einzelner
+# Aufrufe stünden trotzdem im Protokoll, samt IP-Adresse und Freigabe-Link, deshalb sind sie ausgenommen.
+{
+	log {
+		exclude http.log.error
+	}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 1MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		?X-Frame-Options SAMEORIGIN
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+	# Setzt X-Forwarded-For/-Host/-Proto selbst und verwirft, was der Besucher mitschickt.
+	reverse_proxy website:4321
+}
+
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}

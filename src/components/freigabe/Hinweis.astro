@@ -1,0 +1,49 @@
+---
+/** Alle Zustände, in denen es nichts freizugeben gibt. Sagt, was los ist und wie es weitergeht. */
+import type { FreigabeAnsicht } from '../../lib/freigabe-ansicht';
+import type { Zustand } from '../../lib/freigabe-laden';
+import { mailto } from '../../site';
+import Anruf from './Anruf.astro';
+
+interface Props {
+  zustand: Exclude<Zustand, 'offen'>;
+  ansicht: FreigabeAnsicht | null;
+  pdf: string;
+}
+const { zustand, ansicht, pdf } = Astro.props;
+const titel = {
+  angenommen: 'Auftrag ist schon erteilt',
+  abgelaufen: 'Dieser Link ist abgelaufen',
+  zurueckgezogen: 'Dieses Angebot wurde zurückgezogen',
+  nicht_gefunden: 'Diesen Link gibt es nicht',
+  nicht_erreichbar: 'Das Angebot lässt sich gerade nicht laden',
+}[zustand];
+---
+
+<section class="hinweis breite" aria-labelledby="titel">
+  <h1 id="titel">{titel}</h1>
+  {
+    zustand === 'angenommen' && ansicht && (
+      <p>
+        <strong>{ansicht.label}</strong> wurde{ansicht.angenommenAm && <> am <strong>{ansicht.angenommenAm} Uhr</strong></>} verbindlich
+        beauftragt. Sie müssen nichts weiter tun.
+      </p>
+    )
+  }
+  {
+    zustand === 'abgelaufen' && ansicht && (
+      <p>
+        <strong>{ansicht.label}</strong> war{ansicht.gueltigBis && <> bis {ansicht.gueltigBis}</>} gültig. Melden Sie sich kurz, dann schicke ich
+        Ihnen einen neuen Link.
+      </p>
+    )
+  }
+  {zustand === 'zurueckgezogen' && ansicht && <p><strong>{ansicht.label}</strong> gilt nicht mehr. Rufen Sie mich an, dann klären wir, wie es weitergeht.</p>}
+  {zustand === 'nicht_gefunden' && <p>Bitte prüfen Sie, ob der Link aus der E-Mail vollständig übernommen wurde. Am sichersten öffnen Sie ihn direkt aus der E-Mail.</p>}
+  {zustand === 'nicht_erreichbar' && <p>Das liegt nicht an Ihnen. Bitte laden Sie die Seite in ein paar Minuten neu. Eilt es, rufen Sie mich an.</p>}
+
+  <p class="hinweis-aktionen">
+    {zustand === 'angenommen' ? <a class="knopf" href={pdf} target="_blank" rel="noopener noreferrer">PDF öffnen</a> : <Anruf class="knopf" vorsatz="Anrufen: " />}
+    <a class="aktion" href={mailto(ansicht ? `Frage zu ${ansicht.label}` : 'Frage zu meinem Angebot')}>E-Mail schreiben</a>
+  </p>
+</section>

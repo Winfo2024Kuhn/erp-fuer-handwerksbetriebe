@@ -1,0 +1,214 @@
+---
+// Preis und Vergleich mit Cloud-Software. Die Stäbe sind auf Länge gesägt:
+// ganzer Stab = fünf Jahre Cloud-Software, dunkles Stück = einmalige Einrichtung, Rest = gespart.
+import { url } from '../../site';
+import { beispiel, einrichtung, euro, rechnung, stundensatz } from '../../data/vergleich';
+
+const laengster = Math.max(...rechnung.map((r) => r.gespart + einrichtung));
+---
+
+<section id="preis" class="abschnitt" aria-labelledby="preis-titel">
+  <div class="wrap">
+    <div class="preis">
+      <div>
+        <h2 id="preis-titel" data-ein>{euro(stundensatz)} pro Stunde</h2>
+        <p class="gross" data-ein>
+          Meist 5 Tage, bis alles eingerichtet ist, Ihre Mitarbeiter geschult sind und das Programm läuft. Das Programm selbst kostet nichts.
+        </p>
+        <a class="btn btn-rose" href={url('anfrage/?anliegen=einrichtung')} data-ein>Einrichtung anfragen</a>
+      </div>
+      <div class="bedingungen">
+        <p data-ein>
+          Auf Wunsch passe ich das Programm darüber hinaus an Ihren Betrieb an, zum selben Stundensatz. Die Anfahrt in der Region Würzburg ist enthalten, bei
+          weiteren Wegen klären wir Fahrt und Übernachtung vorher. Ohne Umsatzsteuer, als Kleinunternehmer nach § 19 UStG.
+        </p>
+        <p data-ein>
+          <strong>Tipp:</strong> Am einfachsten ist der Umstieg zum Jahresanfang. Dann starten Arbeitszeiten und Urlaubskonten frisch im neuen Programm. Unterm
+          Jahr geht es auch, braucht aber etwas mehr Abstimmung.
+        </p>
+      </div>
+    </div>
+
+    <div class="vergleich">
+      <h2 data-ein>Wann hat sich das bezahlt gemacht?</h2>
+      <p class="einleitung" data-ein>
+        Cloud-Software kostet jeden Monat, meist pro Mitarbeiter, und das jedes Jahr wieder. Die Einrichtung zahlen Sie einmal, bei fünf Tagen rund {
+          euro(einrichtung)
+        }. Danach kostet das Programm nichts mehr. <strong>Ein Betrieb mit {beispiel.leute} Leuten hat die Einrichtung nach {beispiel.monate} Monaten wieder drin.</strong>
+      </p>
+      <table>
+        <caption class="sr">Was vergleichbare Cloud-Software kostet und wann sich die Einrichtung bezahlt gemacht hat</caption>
+        <thead>
+          <tr>
+            <th scope="col">Betrieb</th>
+            <th scope="col">Cloud-Software</th>
+            <th scope="col">Bezahlt nach</th>
+            <th scope="col">Nach 5 Jahren gespart</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rechnung.map((r) => (
+              <tr>
+                <th scope="row">
+                  <strong>{r.leute} Leute</strong>
+                  <span>
+                    {r.buero} im Büro, {r.draussen} draußen
+                  </span>
+                </th>
+                <td data-label="Cloud-Software">{euro(r.monat)} im Monat</td>
+                <td data-label="Bezahlt nach">{r.monate} Monaten</td>
+                <td class="spart" data-label="Nach 5 Jahren gespart">
+                  {euro(r.gespart)}
+                  <svg class="stab" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true" data-ein="schub">
+                    <rect class="einmal" width={(einrichtung / laengster) * 1000} height="20" />
+                    <rect class="gespart" x={(einrichtung / laengster) * 1000 + 4} width={(r.gespart / laengster) * 1000 - 4} height="20" />
+                  </svg>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="notiz legende">Dunkles Stück: die einmalige Einrichtung. Rotes Stück: was nach fünf Jahren übrig bleibt.</p>
+      <a class="btn btn-rose fuer-mich" href={url('anfrage/?anliegen=einrichtung')} data-ein>Für meinen Betrieb anfragen</a>
+      <p class="notiz">
+        Cloud-Software: Mittelwert der Listenpreise von drei bekannten Programmen für Handwerker mit Angebot, Rechnung, Zeiterfassung per App und Plantafel, netto
+        bei Jahresvertrag, Stand November 2026. Beim Handwerkerprogramm bleibt nur der Strom für den Büro-PC. Betreuung, Anpassungen und Hilfe sind freiwillig und
+        kosten nur, wenn Sie sie wollen.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    background: var(--weiss);
+  }
+  .preis {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 40px 48px;
+    align-items: end;
+  }
+  .preis h2 {
+    font-size: var(--step-display);
+    font-stretch: 62%;
+    white-space: nowrap;
+  }
+  .gross {
+    max-width: 38ch;
+    margin-block: 24px 32px;
+    font-size: var(--step-lead);
+    line-height: 1.32;
+  }
+  .bedingungen {
+    display: grid;
+    gap: 20px;
+    max-width: 58ch;
+  }
+  .vergleich {
+    margin-top: var(--section);
+  }
+  .einleitung {
+    max-width: 64ch;
+    margin-top: 24px;
+  }
+  table {
+    width: 100%;
+    margin-top: clamp(32px, 4vw, 64px);
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+  thead th {
+    padding: 0 24px 4px;
+    font-size: var(--step-small);
+    font-weight: 600;
+  }
+  tbody th,
+  td {
+    padding: clamp(20px, 2vw, 32px) 24px;
+    background: var(--ground-2);
+    font-weight: 600;
+    vertical-align: top;
+  }
+  tbody th strong {
+    display: block;
+    font-size: var(--step-lead);
+    font-stretch: 88%;
+    line-height: 1.15;
+  }
+  tbody th span {
+    font-size: var(--step-small);
+    font-weight: 400;
+  }
+  .spart {
+    width: 46%;
+    font-size: var(--step-lead);
+    font-weight: 750;
+    line-height: 1.15;
+  }
+  .stab {
+    width: 100%;
+    height: 32px;
+    margin-top: 14px;
+  }
+  .einmal {
+    fill: var(--tor);
+  }
+  .gespart {
+    fill: var(--rose);
+  }
+  .notiz {
+    max-width: 88ch;
+    margin-top: 10px;
+  }
+  .fuer-mich {
+    margin-block: 32px 24px;
+  }
+  @media (max-width: 860px) {
+    .preis {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    thead {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+    table,
+    tbody,
+    tr,
+    tbody th,
+    td {
+      display: block;
+      width: auto;
+    }
+    tr {
+      margin-bottom: 8px;
+      padding: 20px;
+      background: var(--ground-2);
+    }
+    tbody th,
+    td {
+      padding: 0;
+    }
+    td {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 10px;
+    }
+    td::before {
+      content: attr(data-label);
+      font-weight: 400;
+    }
+    .spart {
+      width: auto;
+    }
+    .spart::before {
+      font-size: var(--step-body);
+    }
+  }
+</style>

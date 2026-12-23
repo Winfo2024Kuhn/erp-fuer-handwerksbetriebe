@@ -1,0 +1,60 @@
+---
+// Funktion 6: Jahresauswertung, eng auf die Kundenliste zugeschnitten.
+import { url } from '../../site';
+---
+
+<article>
+  <img
+    data-ein
+    src={url('img/erfolgsanalyse.webp')}
+    srcset={`${url('img/erfolgsanalyse-1280.webp')} 1280w, ${url('img/erfolgsanalyse.webp')} 2880w`}
+    sizes="(max-width: 860px) 180vw, 100vw"
+    width="2880"
+    height="1800"
+    loading="lazy"
+    alt="Erfolgsanalyse mit Umsatz, Kosten und Gewinn im Jahr und den zehn stärksten Kunden"
+  />
+  <div class="text">
+    <h3 data-ein>Das Jahr auf einen Blick</h3>
+    <p data-ein>
+      Umsatz, Kosten und Gewinn je Jahr und je Kunde, mit Vergleich zum Vorjahr. Daran sehen Sie, an welchen Kunden Sie gut verdienen und an welchen kaum.
+    </p>
+  </div>
+</article>
+
+<style>
+  article {
+    background: var(--ground-2);
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+    overflow: clip;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1.42;
+    object-fit: cover;
+    object-position: 5% 100%;
+  }
+  .text {
+    padding: clamp(40px, 4vw, 72px) var(--margin) clamp(40px, 4vw, 72px) clamp(28px, 4vw, 72px);
+  }
+  p {
+    max-width: 40ch;
+    margin-top: 22px;
+  }
+  @media (max-width: 860px) {
+    article {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .text {
+      order: -1;
+      padding: 72px var(--margin) 40px;
+    }
+    img {
+      aspect-ratio: 0.95;
+      object-position: 6% 100%;
+    }
+  }
+</style>

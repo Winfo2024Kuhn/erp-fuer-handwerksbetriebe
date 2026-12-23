@@ -1,0 +1,18 @@
+---
+/** Ein Schritt des Anfrageformulars. Sichtbar und bedienbar ist immer nur der aktuelle. */
+import { SCHRITTE } from '../../lib/anfrage-schritte';
+
+interface Props {
+  nr: number;
+  text?: string;
+}
+const { nr, text } = Astro.props;
+---
+
+<section class:list={['schritt', nr === 0 && 'ist-aktiv']} aria-labelledby={`schritt-${nr}`} inert={nr !== 0}>
+  <div>
+    <h2 id={`schritt-${nr}`} tabindex="-1"><span class="sr">Schritt {nr + 1} von {SCHRITTE.length}: </span>{SCHRITTE[nr].titel}</h2>
+    {text && <p class="schritt-text">{text}</p>}
+  </div>
+  <slot />
+</section>

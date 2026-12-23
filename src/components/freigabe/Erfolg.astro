@@ -1,0 +1,22 @@
+---
+/** Bestätigung nach der Freigabe. Bleibt stehen, bis der Kunde selbst weitergeht. */
+import { url } from '../../site';
+
+interface Props {
+  label: string;
+  pdf: string;
+}
+const { label, pdf } = Astro.props;
+---
+
+<section class="hinweis breite" id="erfolg" aria-labelledby="erfolg-titel" hidden>
+  <h1 id="erfolg-titel" tabindex="-1">Danke, der Auftrag ist erteilt</h1>
+  <p>
+    <strong>{label}</strong> ist verbindlich beauftragt. Die Auftragsbestätigung bekommen Sie als PDF per E-Mail. Ich melde mich
+    bei Ihnen, um den Termin abzustimmen.
+  </p>
+  <p class="hinweis-aktionen">
+    <a class="knopf" href={pdf} target="_blank" rel="noopener noreferrer">Angebot als PDF öffnen</a>
+    <a class="aktion" href={url()}>Zur Startseite</a>
+  </p>
+</section>

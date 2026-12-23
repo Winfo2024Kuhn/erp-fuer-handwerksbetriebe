@@ -1,0 +1,51 @@
+---
+/**
+ * Wählbare Positionen. Mit `name` ist es eine Gruppe von Varianten, aus der genau eine gewählt
+ * wird, ohne `name` sind es zusätzliche Leistungen, die frei dazukommen können.
+ */
+import { mengenZeile, type FreigabePosition } from '../../lib/freigabe-positionen';
+import PositionsPreis from './PositionsPreis.astro';
+import PositionsText from './PositionsText.astro';
+
+interface Props {
+  name?: string;
+  positionen: FreigabePosition[];
+}
+const { name, positionen } = Astro.props;
+const varianten = name !== undefined;
+const kennung = `wahl-${positionen[0]?.blockId ?? ''}`.replace(/[^\w-]/g, '-');
+const titel = varianten
+  ? positionen.length > 1
+    ? `Bitte wählen Sie eine von ${positionen.length} Varianten`
+    : 'Bitte wählen Sie diese Variante aus'
+  : positionen.length > 1
+    ? 'Zusätzliche Leistungen nach Wunsch'
+    : 'Zusätzliche Leistung nach Wunsch';
+---
+
+<fieldset class="wahl" data-varianten={varianten ? '' : undefined} aria-describedby={`${kennung}-text`}>
+  <legend>{titel}</legend>
+  <p class="wahl-text" id={`${kennung}-text`}>
+    {varianten ? <>{name && `${name}: `}Berechnet wird nur die Variante, die Sie auswählen.</> : 'Berechnet wird nur, was Sie ankreuzen.'}
+  </p>
+  <p class="feldfehler" data-wahl-fehler hidden>Diese Entscheidung fehlt noch.</p>
+  {
+    positionen.map((position) => (
+      <label class="option">
+        <input
+          class="option-feld"
+          type={varianten ? 'radio' : 'checkbox'}
+          name={varianten ? `variante-${name}` : `zusatz-${position.blockId}`}
+          value={position.blockId}
+          data-block-id={position.blockId}
+        />
+        <span class="pos-nr">{position.pos}</span>
+        <span class="pos-inhalt">
+          <PositionsText position={position} />
+          {mengenZeile(position) && <span class="pos-menge">{mengenZeile(position)}</span>}
+        </span>
+        <PositionsPreis position={position} mitVorzeichen={!varianten} />
+      </label>
+    ))
+  }
+</fieldset>

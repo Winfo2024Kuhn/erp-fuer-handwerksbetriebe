@@ -1,0 +1,54 @@
+---
+/** Ein fester Block des Angebots: Leistung, Abschnitt, Text, Zwischensumme oder Trennung. */
+import { ersterText } from '../../lib/freigabe-ansicht';
+import { formatiereEuro, gruppiereFuerAnzeige, mengenZeile, type FreigabePosition } from '../../lib/freigabe-positionen';
+import PositionsListe from './PositionsListe.astro';
+import PositionsPreis from './PositionsPreis.astro';
+import PositionsText from './PositionsText.astro';
+
+interface Props {
+  block: FreigabePosition;
+}
+const { block } = Astro.props;
+const menge = mengenZeile(block);
+const beschreibung = ersterText(block.beschreibungHtml);
+---
+
+{
+  block.typ === 'SERVICE' && (
+    <div class="position">
+      <span class="pos-nr">{block.pos}</span>
+      <div class="pos-inhalt">
+        <PositionsText position={block} />
+        {menge && <p class="pos-menge">{menge}</p>}
+      </div>
+      <PositionsPreis position={block} />
+    </div>
+  )
+}
+{
+  block.typ === 'SECTION_HEADER' && (
+    <section class="abschnitt">
+      <h3>{block.sectionLabel ?? block.bezeichnung}</h3>
+      <PositionsListe eintraege={gruppiereFuerAnzeige(block.children ?? [])} />
+    </section>
+  )
+}
+{
+  block.typ === 'TEXT' && (block.bezeichnung?.trim() || beschreibung) && (
+    <div class="erp-text">
+      {block.bezeichnung?.trim() && <p><strong>{block.bezeichnung}</strong></p>}
+      {beschreibung && <Fragment set:html={beschreibung} />}
+    </div>
+  )
+}
+{block.typ === 'CLOSURE' && beschreibung && <div class="erp-text" set:html={beschreibung} />}
+{
+  block.typ === 'SUBTOTAL' && (
+    <p class="zwischensumme">
+      <span>{block.bezeichnung ?? 'Zwischensumme'}</span>
+      <span>{formatiereEuro(block.gesamtpreisNetto)}</span>
+    </p>
+  )
+}
+{block.typ === 'SEPARATOR' && <div class="pos-luft" role="separator" />}

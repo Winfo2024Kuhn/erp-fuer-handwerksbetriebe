@@ -1,0 +1,15 @@
+---
+/** Anruf-Link, vom Server gebaut. Fehlt die Nummer in src/site.ts, wird daraus ein E-Mail-Link. */
+import { EMAIL, mailto, telefonKlartext, telefonLink } from '../../site';
+
+interface Props {
+  class?: string;
+  id?: string;
+  /** Text vor der Nummer, z. B. „Jetzt anrufen: “. */
+  vorsatz?: string;
+}
+const { class: klasse, id, vorsatz = '' } = Astro.props;
+const tel = telefonLink();
+---
+
+<a class={klasse} id={id} href={tel ?? mailto()}>{vorsatz}{tel ? telefonKlartext() : EMAIL}</a>

@@ -1,0 +1,361 @@
+/* Freigabe-Seite: Gerüst, Kopf, Dokument und Hinweise. Farben und Maße aus tokens.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  background: var(--ground);
+  color: var(--ink);
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--step-body);
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  flex: 1;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+fieldset {
+  min-width: 0;
+  border: 0;
+}
+h1 {
+  font-size: var(--step-head);
+  font-stretch: 70%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+h2,
+h3 {
+  font-size: var(--step-lead);
+  font-stretch: 88%;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+h1[tabindex]:focus-visible {
+  outline: 0;
+}
+
+.breite {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+.nur-vorlesen,
+.druck-rahmen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.druck-rahmen {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+}
+.sprung {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 30;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background: #fff;
+  font-weight: 600;
+  transform: translateY(-80px);
+}
+.sprung:focus {
+  transform: none;
+}
+.klein {
+  font-size: var(--step-small);
+}
+
+/* ---------- Leiste oben, Fuß ---------- */
+.leiste {
+  background: #fff;
+}
+.kopf,
+.fuss {
+  background: var(--ground-2);
+}
+.leiste .breite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  min-height: var(--kopf);
+}
+.marke,
+.marke-anruf {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.marke img {
+  border-radius: var(--radius);
+}
+a[href^='tel:'] {
+  white-space: nowrap;
+}
+.marke-anruf {
+  font-size: var(--step-small);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.fuss {
+  padding-block: 20px;
+  font-size: var(--step-small);
+}
+.fuss .breite,
+.fuss nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 28px;
+}
+.fuss .breite {
+  justify-content: space-between;
+}
+.fuss a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- Kopf der offenen Freigabe ---------- */
+.kopf {
+  padding-block: clamp(28px, 4vw, 56px) clamp(32px, 4.5vw, 64px);
+}
+.kopf .breite {
+  display: grid;
+  gap: 32px 64px;
+}
+.kopf-titel p {
+  max-width: 46ch;
+  margin-top: 18px;
+}
+.eckdaten {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.eckdaten dt {
+  color: var(--ink-soft);
+  font-size: var(--step-small);
+}
+.eckdaten dd {
+  overflow-wrap: anywhere;
+}
+.eckdaten dd:not(.noch-offen) {
+  font-weight: 600;
+}
+.eckdaten .eckdaten-betrag [data-betrag] {
+  font-size: var(--step-lead);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.noch-offen {
+  color: var(--ink-soft);
+  font-size: var(--step-small);
+}
+@media (min-width: 900px) {
+  .kopf .breite {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
+    align-items: end;
+  }
+  .eckdaten > div {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .eckdaten .noch-offen {
+    grid-column: 2;
+  }
+}
+
+/* ---------- Zwei Spalten: Dokument links, Auftrag rechts ---------- */
+.spalten {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+  padding-block: clamp(32px, 4vw, 64px) clamp(72px, 8vw, 128px);
+}
+@media (min-width: 1080px) {
+  .spalten {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    align-items: start;
+    gap: 64px;
+  }
+}
+.dokument-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 16px;
+}
+.dokument-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+.aktion {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--step-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.aktion:disabled {
+  color: var(--ink-soft);
+  text-decoration: none;
+  cursor: default;
+}
+.pdf {
+  display: block;
+  width: 100%;
+  height: min(80svh, 960px);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ground-2);
+}
+.pdf-hinweis {
+  margin-top: 12px;
+  font-size: var(--step-small);
+}
+
+/* ---------- Knopf, Meldungen ---------- */
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--rose);
+  color: var(--on-rose);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform var(--t-press) var(--ease-out),
+    background-color 180ms ease;
+}
+.knopf:active {
+  transform: scale(0.97);
+}
+.knopf[aria-disabled='true'] {
+  background: var(--rose-dark);
+  cursor: progress;
+}
+@media (hover: hover) and (pointer: fine) {
+  .knopf:not([aria-disabled='true']):hover {
+    background: var(--rose-dark);
+  }
+}
+.meldung,
+.feldfehler {
+  font-size: var(--step-small);
+  font-weight: 600;
+}
+.meldung:empty {
+  display: none;
+}
+.ist-fehler,
+.feldfehler {
+  color: var(--fehler);
+}
+
+/* ---------- Zustände ohne Formular, Erfolg ---------- */
+.hinweis {
+  padding-block: clamp(56px, 9vw, 140px);
+}
+.hinweis h1 {
+  max-width: 18ch;
+}
+.hinweis p {
+  max-width: 58ch;
+  margin-top: 24px;
+}
+.hinweis .hinweis-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 36px;
+}
+.hinweis-aktionen .aktion {
+  font-size: var(--step-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

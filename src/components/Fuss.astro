@@ -1,0 +1,55 @@
+---
+// Fuß jeder Seite: Rechtliches in einer Zeile, darunter der Name über die volle Breite.
+import { GITHUB_URL, LINKEDIN_URL, url } from '../site';
+---
+
+<footer class="fuss">
+  <div class="wrap">
+    <nav aria-label="Rechtliches und Links">
+      <a target="_blank" rel="noopener" href={GITHUB_URL}>GitHub<span class="sr"> (öffnet neuen Tab)</span></a>
+      <a target="_blank" rel="noopener" href={LINKEDIN_URL}>LinkedIn<span class="sr"> (öffnet neuen Tab)</span></a>
+      <a target="_blank" rel="noopener" href={`${GITHUB_URL}/blob/main/LICENSE`}>Lizenz (AGPL v3)<span class="sr"> (öffnet neuen Tab)</span></a>
+      <a href={url('impressum/')}>Impressum</a>
+      <a href={url('datenschutz/')}>Datenschutz</a>
+    </nav>
+    <a class="name" href={url()} aria-label="Handwerkerprogramm, zur Startseite">Handwerkerprogramm</a>
+  </div>
+</footer>
+
+<style>
+  .fuss {
+    background: var(--ground-2);
+    padding-block: 40px 0;
+    overflow: clip;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--step-small);
+    text-decoration-color: transparent;
+    transition: text-decoration-color 180ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    nav a:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  .name {
+    display: block;
+    width: max-content;
+    margin: 24px 0 -0.16em;
+    color: var(--ground-3);
+    font-size: 12.4vw;
+    font-stretch: 62%;
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-decoration: none;
+  }
+</style>

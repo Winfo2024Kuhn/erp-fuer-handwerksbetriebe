@@ -1,0 +1,189 @@
+/* Positionen des Angebots, wählbare Leistungen und Summen. Texte in .erp-text und .pos-text kommen aus dem ERP. */
+.wahl-hinweis {
+  max-width: 62ch;
+  margin-bottom: 24px;
+}
+.erp-text {
+  max-width: 68ch;
+  margin-block: 20px 28px;
+  overflow-wrap: anywhere;
+}
+.erp-text :is(p, ul, ol) + :is(p, ul, ol),
+.pos-text :is(p, ul, ol) + :is(p, ul, ol) {
+  margin-top: 0.6em;
+}
+.erp-text :is(ul, ol),
+.pos-text :is(ul, ol) {
+  padding-left: 1.3em;
+}
+.erp-text table,
+.pos-text table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Feste und wählbare Positionen teilen sich ein Raster: Nummer, Text, Preis */
+.position,
+.option {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  padding: 16px;
+  border-radius: var(--radius);
+}
+.position {
+  background: #fff;
+}
+.position + .position {
+  margin-top: 4px;
+}
+.pos-nr {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.pos-inhalt {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pos-leer {
+  color: var(--ink-soft);
+}
+.pos-menge {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: var(--step-small);
+  font-variant-numeric: tabular-nums;
+}
+.pos-preis {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pos-rabatt {
+  color: var(--ink-soft);
+  font-size: var(--step-small);
+  font-weight: 400;
+}
+.abschnitt {
+  margin-block: 32px;
+}
+.abschnitt > h3 {
+  margin-bottom: 14px;
+}
+.zwischensumme {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pos-luft {
+  height: 24px;
+}
+
+/* ---------- Varianten und zusätzliche Leistungen ---------- */
+.wahl {
+  margin-block: 32px;
+  padding: 20px 16px 16px;
+  border-radius: var(--radius);
+  background: var(--ground-2);
+}
+.wahl legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: var(--step-lead);
+  font-stretch: 88%;
+  font-weight: 750;
+  line-height: 1.15;
+}
+.wahl-text {
+  clear: both;
+  padding-top: 6px;
+  margin-bottom: 14px;
+}
+.wahl .feldfehler {
+  margin-bottom: 12px;
+}
+.option {
+  grid-template-columns: 24px 1.75rem minmax(0, 1fr) auto;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #8793a3;
+  cursor: pointer;
+  transition: box-shadow var(--t-ui) var(--ease-out);
+}
+.option + .option {
+  margin-top: 8px;
+}
+.option:has(:checked) {
+  box-shadow: inset 0 0 0 3px var(--rose);
+}
+.option:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.option-feld {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--rose);
+}
+.option-feld:focus-visible {
+  outline: 0;
+}
+
+/* ---------- Summen ---------- */
+.summe {
+  display: grid;
+  gap: 8px;
+  max-width: 480px;
+  margin: 36px 0 0 auto;
+  padding-inline: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.summe > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+.summe dd {
+  white-space: nowrap;
+}
+.summe-gesamt {
+  align-items: baseline;
+  margin-top: 8px;
+  font-size: var(--step-lead);
+  font-weight: 750;
+}
+.paragraf19 {
+  max-width: 480px;
+  margin: 8px 0 0 auto;
+  padding-inline: 16px;
+  font-size: var(--step-small);
+}
+
+@media (max-width: 560px) {
+  .position {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+  }
+  .option {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+  .option .pos-nr {
+    display: none;
+  }
+  .pos-preis {
+    grid-column: 2;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 4px;
+  }
+}

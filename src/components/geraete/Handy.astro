@@ -1,0 +1,70 @@
+---
+// Handy, nur HTML und CSS: Metallrahmen, schmaler schwarzer Rand, Bildschirm aus dem Slot (Bild oder Film, 1170 × 2532).
+const { class: klasse = '' } = Astro.props as { class?: string };
+---
+
+<div class:list={['handy', klasse]}>
+  <div class="rahmen" data-ui>
+    <i class="taste links"></i><i class="taste links zwei"></i><i class="taste rechts"></i>
+    <div class="glas"><slot /></div>
+    <i class="linse"></i>
+  </div>
+</div>
+
+<style>
+  .handy {
+    container-type: inline-size;
+  }
+  /* 100cqw = Breite des Handys */
+  .rahmen {
+    position: relative;
+    padding: 4cqw;
+    border-radius: 16.4cqw;
+    background: #07090d;
+    box-shadow: /* taste-skill-ignore: Metallrand des Geräts */
+      inset 0 0 0 1cqw #8d98a5,
+      inset 0 0 0 1.35cqw #39434f,
+      inset 0 1.2cqw 0 0.2cqw #e4eaf0;
+  }
+  .glas {
+    overflow: hidden;
+    aspect-ratio: 1170 / 2532;
+    border-radius: 12.6cqw;
+    background: #fff;
+  }
+  .glas :global(img),
+  .glas :global(video) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .linse {
+    position: absolute;
+    top: 5.7cqw;
+    left: 50%;
+    width: 21cqw;
+    height: 5cqw;
+    border-radius: 4cqw;
+    background: #07090d;
+    transform: translateX(-50%);
+  }
+  .taste {
+    position: absolute;
+    top: 46cqw;
+    width: 1.2cqw;
+    height: 15cqw;
+    border-radius: 0.6cqw;
+    background: #75808d;
+  }
+  .links {
+    left: -0.9cqw;
+  }
+  .zwei {
+    top: 65cqw;
+  }
+  .rechts {
+    right: -0.9cqw;
+    top: 52cqw;
+    height: 24cqw;
+  }
+</style>

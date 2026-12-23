@@ -1,0 +1,75 @@
+---
+// Kopfzeile: bleibt oben stehen.
+import { url } from '../site';
+
+const { start = false } = Astro.props as { start?: boolean };
+const anker = (id: string) => (start ? `#${id}` : url(`#${id}`));
+---
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href={url()} aria-label="Handwerkerprogramm, zur Startseite">
+      <img src={url('img/logo.webp')} alt="" width="32" height="32" />
+      <span>Handwerkerprogramm</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href={anker('funktionen')}>Funktionen</a>
+      <a href={anker('einrichtung')}>Einrichtung</a>
+      <a href={anker('preis')}>Preis</a>
+      <a href={anker('fragen')}>Fragen</a>
+      <a href={anker('kontakt')}>Kontakt</a>
+    </nav>
+    <a class="btn btn-dunkel btn-klein" href={url('anfrage/')}>Anfragen</a>
+  </div>
+</header>
+
+<style>
+  .kopf {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: var(--kopf);
+    background: var(--weiss);
+  }
+  .wrap {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 100%;
+  }
+  .marke {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-right: auto;
+    font-weight: 700;
+    font-size: var(--step-body);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .marke img {
+    border-radius: var(--radius);
+  }
+  nav {
+    display: flex;
+    gap: 28px;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 180ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    nav a:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  @media (max-width: 860px) {
+    nav {
+      display: none;
+    }
+  }
+</style>

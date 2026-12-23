@@ -1,0 +1,115 @@
+---
+// Aufgeklappter Laptop, nur HTML und CSS: Deckel mit Bildschirm, Tastaturfläche in echter Perspektive, Vorderkante.
+// Der Deckel (data-deckel) lässt sich per Skript auf- und zuklappen.
+const { class: klasse = '' } = Astro.props as { class?: string };
+const tasten = [14, 14, 13, 12];
+---
+
+<div class:list={['laptop', klasse]}>
+  <div class="buehnchen" data-ui>
+    <div class="deckel" data-deckel>
+      <div class="glas"><slot /></div>
+    </div>
+    <div class="gelenk"></div>
+    <div class="flaeche" aria-hidden="true">
+      <div class="tastatur">
+        {tasten.map((n) => <div>{Array.from({ length: n }, () => <i />)}</div>)}
+        <div class="leer"><i /><i /><i /><i class="lang" /><i /><i /><i /></div>
+      </div>
+      <div class="tastfeld"></div>
+    </div>
+    <div class="kante" aria-hidden="true"></div>
+  </div>
+</div>
+
+<style>
+  .laptop {
+    container-type: inline-size;
+  }
+  /* 100cqw = Breite des Deckels */
+  .buehnchen {
+    position: relative;
+    height: 74.2cqw;
+    background: none;
+    perspective: 520cqw;
+    perspective-origin: 50% 21.8cqw;
+  }
+  .deckel {
+    position: relative;
+    height: 64.6cqw;
+    padding: 1.15cqw 1.1cqw 1.6cqw;
+    border-radius: 1.7cqw 1.7cqw 0.5cqw 0.5cqw;
+    background: #07090d;
+    /* gefräste Aluminiumkante, oben fängt sie das Licht */
+    box-shadow: /* taste-skill-ignore: Metallrand des Geräts */
+      inset 0 0 0 0.16cqw #6d7885,
+      inset 0 0.22cqw 0 0 #dfe6ee;
+    transform-origin: 50% 100%;
+  }
+  .glas {
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0.7cqw 0.7cqw 0.1cqw 0.1cqw;
+    background: #fff;
+  }
+  .glas :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .gelenk {
+    height: 0.7cqw;
+    margin-inline: 9cqw;
+    background: linear-gradient(#05070a, #333d4a); /* taste-skill-ignore: Metall des Geräts */
+  }
+  /* Fast von vorn gesehen, wie auf einem Tisch in Augenhöhe */
+  .flaeche {
+    position: absolute;
+    top: 65cqw;
+    left: 0;
+    width: 100cqw;
+    height: 62cqw;
+    background: linear-gradient(#8a95a3, #c3ccd6 60%, #dde3ea); /* taste-skill-ignore: Metall des Geräts */
+    transform-origin: 50% 0;
+    transform: rotateX(88.6deg);
+  }
+  .tastatur {
+    display: grid;
+    gap: 0.7cqw;
+    margin: 4cqw 8cqw 0;
+    padding: 0.9cqw;
+    border-radius: 1cqw;
+    background: #6f7b89;
+  }
+  .tastatur div {
+    display: flex;
+    gap: 0.7cqw;
+  }
+  .tastatur i {
+    flex: 1;
+    height: 4.6cqw;
+    border-radius: 0.7cqw;
+    background: #10151d;
+  }
+  .tastatur .lang {
+    flex: 5.4;
+  }
+  .tastfeld {
+    width: 36cqw;
+    height: 20cqw;
+    margin: 3cqw auto 0;
+    border-radius: 1cqw;
+    background: #aab5c1;
+  }
+  /* Vorderkante mit Griffmulde. Breite und Lage folgen aus der Perspektive der Fläche. */
+  .kante {
+    position: absolute;
+    top: 72.4cqw;
+    left: -6.8cqw;
+    width: 113.6cqw;
+    height: 1.7cqw;
+    border-radius: 0.2cqw 0.2cqw 1.4cqw 1.4cqw;
+    background: linear-gradient(#f1f5f9, #a5b0bd 35%, #59646f); /* taste-skill-ignore: Metall des Geräts */
+  }
+</style>

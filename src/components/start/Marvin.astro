@@ -1,0 +1,120 @@
+---
+// Wer dahintersteht: Foto bis an den Rand, daneben die Geschichte, darunter die Stimme eines Metallbauers.
+import { GITHUB_URL, LINKEDIN_URL, url } from '../../site';
+
+const stimmeUrl = `${GITHUB_URL}/discussions/10`;
+const podcastUrl = 'https://www.youtube.com/watch?v=Lj2duC8ZwYc';
+---
+
+<section aria-labelledby="herkunft-titel">
+  <div class="oben">
+    <img
+      src={url('img/marvin-kuhn.webp')}
+      srcset={`${url('img/marvin-kuhn-400.webp')} 400w, ${url('img/marvin-kuhn.webp')} 640w`}
+      sizes="(max-width: 620px) 100vw, 42vw"
+      width="640"
+      height="800"
+      loading="lazy"
+      alt="Marvin Kuhn"
+      data-ein="stab"
+    />
+    <div class="text">
+      <h2 id="herkunft-titel" data-ein>Gebaut im eigenen Betrieb</h2>
+      <p data-ein>
+        Das Programm ist im Metallbaubetrieb meiner Familie entstanden. Seit einem Jahr arbeiten dort sechs Mitarbeiter jeden Tag damit, in Büro, Werkstatt und
+        auf der Baustelle. Ich bin Metallbaumeister, studiere Wirtschaftsinformatik und entwickle es aus der Praxis weiter.
+      </p>
+      <p data-ein>
+        <strong>Warum es nichts kostet:</strong> Fast jede Handwerkersoftware läuft heute in der Cloud und kostet jeden Monat, meist pro Mitarbeiter. Über die
+        Jahre zahlt ein kleiner Betrieb so mehrere tausend Euro, und seine Daten liegen beim Anbieter. Das finde ich viel zu teuer. Das Handwerkerprogramm ist
+        meine Gegenbewegung dazu: Es läuft auf Ihrem eigenen Rechner, und ich stelle es allen frei zur Verfügung.
+      </p>
+      <p data-ein>
+        <strong>Marvin Kuhn</strong>, Metallbaumeister aus Würzburg, auf <a target="_blank" rel="noopener" href={LINKEDIN_URL}
+          >LinkedIn<span class="sr"> (öffnet neuen Tab)</span></a
+        >
+      </p>
+      <p data-ein>
+        Zu Gast im ERP-Podcast „Der ERP Checker“, Mai 2026: <a target="_blank" rel="noopener" href={podcastUrl}
+          >Folge auf YouTube ansehen<span class="sr"> (öffnet neuen Tab)</span></a
+        > (43 Min.)
+      </p>
+    </div>
+  </div>
+  <figure>
+    <div class="wrap">
+      <blockquote cite={stimmeUrl} data-ein>
+        <p>„Das Handwerkerprogramm ist sehr gut gemacht … insgesamt lässt das Programm für einen Handwerksbetrieb sehr wenig Wünsche offen.“</p>
+      </blockquote>
+      <figcaption data-ein>
+        modl00 aus einem Metallbaubetrieb, hat es per Docker auf einer Synology-NAS getestet. <a target="_blank" rel="noopener" href={stimmeUrl}
+          >Ganzer Beitrag auf GitHub<span class="sr"> (öffnet neuen Tab)</span></a
+        >
+      </figcaption>
+    </div>
+  </figure>
+</section>
+
+<style>
+  section {
+    background: var(--weiss);
+  }
+  .oben {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    max-height: 960px;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  .text {
+    align-self: end;
+    padding: var(--section) var(--margin) clamp(48px, 5vw, 88px) clamp(28px, 5vw, 88px);
+  }
+  .text p {
+    max-width: 62ch;
+    margin-top: 20px;
+  }
+  .text h2 + p {
+    margin-top: 32px;
+  }
+  figure {
+    background: var(--rose-tint);
+    padding-block: clamp(56px, 6vw, 104px);
+  }
+  figure .wrap {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 24px 48px;
+    align-items: end;
+  }
+  blockquote {
+    max-width: 46ch;
+    font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
+    font-stretch: 84%;
+    font-weight: 700;
+    line-height: 1.18;
+  }
+  figcaption {
+    max-width: 44ch;
+  }
+  @media (max-width: 860px) {
+    figure .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 620px) {
+    .oben {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    img {
+      aspect-ratio: 1;
+    }
+    .text {
+      padding: 48px var(--margin) 64px;
+    }
+  }
+</style>

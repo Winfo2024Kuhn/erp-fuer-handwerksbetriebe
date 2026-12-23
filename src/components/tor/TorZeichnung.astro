@@ -1,0 +1,117 @@
+---
+// Das Hoftor als Zeichnung: zwei Flügel, die sich per CSS um ihre Bänder drehen.
+// Steht offen, solange kein Skript etwas anderes sagt. Auch Ersatz, wenn es kein WebGL gibt.
+import { FORMATE, PFOSTEN, fluegelTeile, gesamtBreite, type Format } from '../../scripts/tor/teile';
+
+const { format = 'breit' } = Astro.props as { format?: Format };
+const mass = FORMATE[format];
+const B = gesamtBreite(mass);
+const H = mass.hoehe;
+const cm = (m: number) => Math.round(m * 1000) / 10;
+const RAND = 0.06; // Platz links vom Flügel für die Bänder
+const seiten = [
+  { name: 'links', teile: fluegelTeile(mass, true) },
+  { name: 'rechts', teile: fluegelTeile(mass, false) },
+];
+---
+
+<div class:list={['tz', `tz-${format}`]} aria-hidden="true">
+  <svg class="pfosten" viewBox={`0 0 ${cm(B)} ${cm(H)}`}>
+    {
+      [0, B - PFOSTEN].map((x) => (
+        <>
+          <rect class="hell" x={cm(x)} y="0" width={cm(PFOSTEN)} height={cm(H)} />
+          <rect class="dunkel" x={cm(x + PFOSTEN * 0.72)} y="0" width={cm(PFOSTEN * 0.28)} height={cm(H)} />
+        </>
+      ))
+    }
+  </svg>
+  {
+    seiten.map((s) => (
+      <div class:list={['fluegel', s.name]}>
+        <svg viewBox={`${cm(-RAND)} 0 ${cm(mass.fluegel + RAND)} ${cm(H)}`}>
+          {s.teile.map((t) => (
+            <>
+              <rect class={t.art} x={cm(t.x)} y={cm(H - t.y - t.h)} width={cm(t.b)} height={cm(t.h)} />
+              {t.art === 'stab' && <rect class="dunkel" x={cm(t.x + t.b * 0.65)} y={cm(H - t.y - t.h)} width={cm(t.b * 0.35)} height={cm(t.h)} />}
+            </>
+          ))}
+        </svg>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .tz {
+    position: relative;
+    width: 100%;
+    perspective: 1300px;
+  }
+  .tz-breit {
+    aspect-ratio: 435 / 190;
+  }
+  .tz-hoch {
+    aspect-ratio: 265 / 275;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .fluegel {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    /* Achse sitzt am Band, das Bild beginnt 6 cm davor */
+    transform-origin: 2.91% 50%;
+    transform: rotateY(76deg);
+  }
+  .tz-breit .fluegel {
+    width: 47.356%;
+    left: 2.414%;
+  }
+  .tz-hoch .fluegel {
+    width: 45.66%;
+    left: 3.962%;
+    transform-origin: 4.96% 50%;
+  }
+  .fluegel.rechts {
+    transform-origin: 97.09% 50%;
+    transform: rotateY(-76deg);
+  }
+  .tz-hoch .fluegel.rechts {
+    transform-origin: 95.04% 50%;
+  }
+  .rechts svg {
+    transform: scaleX(-1);
+  }
+  .tz-breit .fluegel.rechts {
+    left: auto;
+    right: 2.414%;
+  }
+  .tz-hoch .fluegel.rechts {
+    left: auto;
+    right: 3.962%;
+  }
+  .hell,
+  .rahmen {
+    fill: var(--tor);
+  }
+  .stab {
+    fill: var(--tor-licht);
+  }
+  .dunkel,
+  .band,
+  .schloss {
+    fill: var(--tor-2);
+  }
+  .blech {
+    fill: #263040;
+  }
+  .griff {
+    fill: #aab5c1;
+  }
+</style>

@@ -1,0 +1,49 @@
+/* Gestaltungswerte der Seite. Beschreibung und Regeln: DESIGN.md.
+   Eine Schriftfamilie (Archivo) mit Breiten-Achse: schmal bis breit, wie ein Tor, das man aufzieht. */
+@import '@fontsource-variable/archivo/wdth.css';
+
+:root {
+  /* Flächen: die Seite ist hell wie das Programm selbst */
+  --weiss: #ffffff;
+  --ground: #f3f5f8;
+  --ground-2: #e4e9ef;
+  --ground-3: #cdd6e0; /* große Schrift als Beiwerk */
+  /* Anthrazitstahl, nur für das Tor und kleine Details, nie als Fläche */
+  --tor: #2f3a49;
+  --tor-2: #1b2330;
+  --tor-licht: #526173;
+  --rose: #e11d48;
+  --rose-dark: #be123c;
+  --rose-tint: #ffe4e6;
+
+  /* Schrift */
+  --ink: #0f172a;
+  --ink-soft: #475569; /* nur Nebensachen */
+  --on-rose: #ffffff;
+
+  /* Rückmeldungen */
+  --ok: #15803d;
+  --fehler: #b91c1c;
+
+  --font: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Fünf Größen, mehr gibt es nicht */
+  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2.25rem, 1.2rem + 4.2vw, 5rem);
+  --step-display: clamp(3rem, 1rem + 8vw, 9rem);
+
+  --kopf: 64px;
+  --margin: clamp(16px, 2.4vw, 32px);
+  --section: clamp(80px, 10vw, 160px);
+  --radius: 4px; /* wie eine leicht gebrochene Blechkante, überall gleich */
+
+  /* Bewegung (Emil Kowalski) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --t-press: 140ms;
+  --t-ui: 200ms;
+  --t-enter: 700ms;
+}

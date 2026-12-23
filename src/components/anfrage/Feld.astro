@@ -1,0 +1,56 @@
+---
+/**
+ * Beschriftung, Eingabefeld und Platz für den Fehlertext. Mit `vorschlaege` wird daraus eine
+ * Combobox (WAI-ARIA), die Liste füllt kombi.ts. Der Slot steht unter den Vorschlägen.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import type { Feldname } from '../../lib/anfrage-daten';
+
+interface Props extends Omit<HTMLAttributes<'input'>, 'name'> {
+  name: Feldname;
+  label: string;
+  mehrzeilig?: boolean;
+  hilfe?: string;
+  freiwillig?: boolean;
+  rows?: number;
+  /** Name der Vorschlagsliste für Vorleseprogramme. */
+  vorschlaege?: string;
+  /** Beschriftung des Knopfs, der die ganze Liste zeigt. Ohne Angabe kein Knopf. */
+  aufklappen?: string;
+}
+const { name, label, mehrzeilig = false, hilfe, freiwillig = false, vorschlaege, aufklappen, ...rest } = Astro.props;
+const Eingabe = mehrzeilig ? 'textarea' : 'input';
+const eingabe = {
+  id: name,
+  name,
+  required: !freiwillig,
+  'aria-describedby': [hilfe && `${name}-hilfe`, `${name}-fehler`].filter(Boolean).join(' '),
+  ...(!mehrzeilig && { type: 'text' as const }),
+  ...rest,
+};
+---
+
+<div class="feld" data-feld={name}>
+  <label for={name}>{label}{freiwillig && <span class="freiwillig"> (freiwillig)</span>}</label>
+  {hilfe && <p class="hilfe" id={`${name}-hilfe`}>{hilfe}</p>}
+  {
+    vorschlaege ? (
+      <div class:list={['kombi', aufklappen && 'mit-knopf']}>
+        <input {...eingabe} role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls={`${name}-liste`} />
+        {aufklappen && (
+          <button type="button" class="kombi-knopf" tabindex="-1" aria-label={aufklappen} aria-expanded="false" aria-controls={`${name}-liste`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+        )}
+        <div class="kombi-auswahl" hidden>
+          <ul role="listbox" id={`${name}-liste`} aria-label={vorschlaege} />
+          <slot />
+        </div>
+        <p class="sr" role="status" />
+      </div>
+    ) : (
+      <Eingabe {...eingabe} />
+    )
+  }
+  <p class="feldfehler" id={`${name}-fehler`} hidden></p>
+</div>

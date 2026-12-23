@@ -1,6 +1,6 @@
 # Internetseite: ERP für Handwerksbetriebe
 
-Landingpage für das [Handwerkerprogramm](https://github.com/Winfo2024Kuhn/ERP-System-fuer-Handwerksbetriebe), ein kostenloses Open-Source-ERP für Handwerksbetriebe. Live unter <https://winfo2024kuhn.github.io/erp-fuer-handwerksbetriebe/>.
+Landingpage für das [Handwerkerprogramm](https://github.com/Winfo2024Kuhn/ERP-System-fuer-Handwerksbetriebe), ein kostenloses Open-Source-ERP für Handwerksbetriebe. Live unter <https://handwerkerprogramm.com>.
 
 Gebaut mit [Astro](https://astro.build), rein statisch, ohne Tracking, Cookies oder fremde Server.
 
@@ -28,4 +28,4 @@ Jeder Push auf `main` baut die Seite und stellt sie über GitHub Pages online (`
 | `public/img/` | Bildschirmfotos und Videos mit Demo-Daten |
 | `scripts-bilder.mjs` | Erzeugt die Bildschirmfotos neu aus den Originalen im ERP-Repo: `npm run bilder [Pfad zu assets]` |
 
-Eigene Domain später: in `astro.config.mjs` `site` ändern, `base` entfernen, `public/robots.txt` anpassen.
+Die alte Adresse auf GitHub Pages leitet dauerhaft auf handwerkerprogramm.com weiter (Einstellung „Custom domain“). Projekt und Einstellung deshalb nicht löschen.

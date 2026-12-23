@@ -12,6 +12,7 @@ html {
   color: var(--ink);
   color-scheme: light;
   scroll-padding-top: calc(var(--kopf) + 24px);
+  overflow-x: clip; /* nur Absicherung: Zu breite Teile werden dort behoben, wo sie entstehen */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -336,6 +337,24 @@ strong {
 .notiz {
   color: var(--ink-soft);
   font-size: var(--step-small);
+}
+
+/* Bis 1199 px: Handy und Tablet zeigen Ausschnitte statt ganzer Bildschirmfotos */
+.nur-klein {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  .nur-klein {
+    display: revert;
+  }
+}
+
+/* Nebensätze, die am Handy und am Tablet hochkant wegfallen */
+@media (max-width: 1000px) {
+  .nur-breit {
+    display: none;
+  }
 }
 
 /* Nachgebaute Ausschnitte aus dem Programm behalten dessen Aussehen */

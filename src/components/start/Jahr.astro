@@ -1,22 +1,24 @@
 ---
 // Funktion 6: Jahresauswertung, eng auf die Kundenliste zugeschnitten.
 import { url } from '../../site';
+import JahrDetail from './JahrDetail.astro';
 ---
 
-<article>
+<article class="f-blatt">
   <img
     data-ein
     src={url('img/erfolgsanalyse.webp')}
     srcset={`${url('img/erfolgsanalyse-1280.webp')} 1280w, ${url('img/erfolgsanalyse.webp')} 2880w`}
-    sizes="(max-width: 860px) 180vw, 100vw"
+    sizes="100vw"
     width="2880"
     height="1800"
     loading="lazy"
     alt="Erfolgsanalyse mit Umsatz, Kosten und Gewinn im Jahr und den zehn stärksten Kunden"
   />
-  <div class="text">
-    <h3 data-ein>Das Jahr auf einen Blick</h3>
-    <p data-ein>
+  <div class="nur-klein f-schau"><JahrDetail /></div>
+  <div class="text f-offen">
+    <h3 class="f-titel" data-ein>Das Jahr auf einen Blick</h3>
+    <p class="f-text f-ende" data-ein>
       Umsatz, Kosten und Gewinn je Jahr und je Kunde, mit Vergleich zum Vorjahr. Daran sehen Sie, an welchen Kunden Sie gut verdienen und an welchen kaum.
     </p>
   </div>
@@ -44,17 +46,13 @@ import { url } from '../../site';
     max-width: 40ch;
     margin-top: 22px;
   }
-  @media (max-width: 860px) {
-    article {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .text {
-      order: -1;
-      padding: 72px var(--margin) 40px;
-    }
+  /* Als Feld der Wischreihe: Statt des ganzen Bildschirms ein lesbarer Ausschnitt */
+  @media (max-width: 1199px) {
     img {
-      aspect-ratio: 0.95;
-      object-position: 6% 100%;
+      display: none;
+    }
+    p {
+      margin-top: 0;
     }
   }
 </style>

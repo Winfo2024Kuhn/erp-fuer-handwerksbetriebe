@@ -101,7 +101,7 @@ const podcastUrl = 'https://www.youtube.com/watch?v=Lj2duC8ZwYc';
   figcaption {
     max-width: 44ch;
   }
-  @media (max-width: 860px) {
+  @media (max-width: 700px) {
     figure .wrap {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -111,10 +111,16 @@ const podcastUrl = 'https://www.youtube.com/watch?v=Lj2duC8ZwYc';
       grid-template-columns: minmax(0, 1fr);
     }
     img {
-      aspect-ratio: 1;
+      aspect-ratio: 1.15;
     }
     .text {
       padding: 48px var(--margin) 64px;
+    }
+  }
+  @media (max-width: 1199px) {
+    figcaption a {
+      display: inline-block;
+      padding-block: 12px;
     }
   }
 </style>

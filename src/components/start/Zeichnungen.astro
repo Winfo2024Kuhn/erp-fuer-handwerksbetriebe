@@ -6,8 +6,8 @@ import { symbol } from '../../data/symbole';
 ---
 
 <article class="abschnitt">
-  <div class="wrap raster">
-    <figure>
+  <div class="wrap raster f-blatt">
+    <figure class="f-schau">
       <div class="regal" data-ui>
         {
           ordner.map((o) => (
@@ -37,14 +37,14 @@ import { symbol } from '../../data/symbole';
       </div>
       <figcaption class="notiz">Nachgebaut aus dem PC-Programm, mit Demo-Daten</figcaption>
     </figure>
-    <div class="text">
-      <h3 data-ein>Ein Ordner für alle Zeichnungen</h3>
-      <p data-ein>
+    <div class="text f-offen">
+      <h3 class="f-titel" data-ein>Ein Ordner für alle Zeichnungen</h3>
+      <p class="f-text" data-ein>
         Excel-Tabellen, HiCAD- und Tenado-Zeichnungen liegen in einem gemeinsamen Ordner auf dem Rechner im Büro. Aus dem Projekt öffnen Sie jede Datei mit
-        einem Klick im passenden Programm. Keine USB-Sticks und keine Kopien per E-Mail: Gearbeitet wird direkt auf dem Rechner im Büro, nicht in einer fremden
-        Cloud.
+        einem Klick im passenden Programm. <span class="nur-breit">Keine USB-Sticks und keine Kopien per E-Mail: Gearbeitet wird direkt auf dem Rechner im Büro, nicht in einer fremden
+        Cloud.</span>
       </p>
-      <ul class="punkte">
+      <ul class="punkte f-text f-ende">
         <li data-ein>Öffnet per Klick in Excel, HiCAD oder Tenado, unter Windows und Mac</li>
         <li data-ein>Für alle im Betrieb gleich, auf Wunsch auch von unterwegs</li>
         <li data-ein>Jede Nacht mitgesichert, auf Festplatte und in Ihr OneDrive</li>
@@ -113,27 +113,44 @@ import { symbol } from '../../data/symbole';
   figcaption {
     margin-top: 14px;
   }
-  @media (max-width: 1000px) {
-    .raster {
-      grid-template-columns: minmax(0, 1fr);
+  /* Als Feld der Wischreihe: nur der offene Ordner mit den neuesten Dateien */
+  @media (max-width: 1199px) {
+    .text p {
+      margin-block: 0;
     }
-    .text {
-      order: -1;
+    figcaption,
+    .ordner:not(.offen) {
+      display: none;
     }
-  }
-  @media (max-width: 600px) {
+    .regal {
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .ordner {
+      padding: 12px 16px;
+    }
     .regal li {
-      grid-template-columns: 40px minmax(0, 1fr);
-      gap: 2px 14px;
-      padding: 12px;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 0 14px;
+      padding: 10px 12px;
     }
     .regal img {
       grid-row: span 2;
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
     }
-    .regal span {
+    .regal b {
+      font-size: 1.125rem;
+    }
+    .regal li span {
       grid-column: 2;
+    }
+  }
+  @media (max-width: 700px) {
+    .regal {
+      border-radius: var(--radius);
+    }
+    .regal li:nth-child(n + 5) {
+      display: none;
     }
   }
 </style>

@@ -7,6 +7,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   // Beschnittene Teile (clip-path) sieht der Beobachter nicht, für sie zählt der umgebende Kasten
   const wartende = new Map<Element, HTMLElement[]>();
 
+  const klein = matchMedia('(max-width: 1199px)').matches;
+
   const beobachter = new IntersectionObserver(
     (eintraege) => {
       let i = 0;
@@ -25,6 +27,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 
   for (const el of document.querySelectorAll<HTMLElement>('[data-ein]')) {
     if (el.getBoundingClientRect().top < innerHeight) continue;
+    // In der Wischreihe bewegt der Finger die Felder, da soll nicht noch Text hereinfliegen
+    if (klein && el.closest('[data-bahn]') && !['stab', 'tor'].includes(el.dataset.ein ?? '')) continue;
     el.classList.add('wartet');
     const ziel = ['stab', 'tor'].includes(el.dataset.ein ?? '') ? el.parentElement! : el;
     wartende.set(ziel, [...(wartende.get(ziel) ?? []), el]);

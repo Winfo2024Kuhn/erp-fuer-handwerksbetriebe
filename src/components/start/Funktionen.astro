@@ -1,11 +1,16 @@
 ---
 // Klammer um die sechs Funktionen. Jede hat ihre eigene Datei und ihren eigenen Aufbau.
+// Bis 1199 px liegen sie als gleich gebaute Blätter in einer Wischreihe. Dafür sagt jede Datei mit Klassen, was was ist:
+// f-blatt (Raster), f-titel, f-schau (Ausschnitt aus dem Programm), f-anschnitt (darf unten hinauslaufen), f-text, f-ende (letzter Text) und f-offen (Hülle, die sich auflöst).
+import Wischreihe from '../Wischreihe.astro';
 import Angebote from './Angebote.astro';
 import Bautagebuch from './Bautagebuch.astro';
 import Jahr from './Jahr.astro';
 import Nachkalkulation from './Nachkalkulation.astro';
 import Zeichnungen from './Zeichnungen.astro';
 import Zeiterfassung from './Zeiterfassung.astro';
+
+const namen = ['Gewinn', 'Bautagebuch', 'Zeichnungen', 'Zeiten', 'Angebote', 'Jahr'];
 ---
 
 <section id="funktionen" class="funktionen" aria-labelledby="funktionen-titel">
@@ -13,12 +18,17 @@ import Zeiterfassung from './Zeiterfassung.astro';
     <h2 id="funktionen-titel" data-ein>Von der Anfrage bis zur bezahlten Rechnung</h2>
     <p data-ein>Ein Programm für Büro, Werkstatt und Baustelle. Knöpfe und Listen heißen so, wie man in der Werkstatt redet.</p>
   </div>
-  <Nachkalkulation />
-  <Bautagebuch />
-  <Zeichnungen />
-  <Zeiterfassung />
-  <Angebote />
-  <Jahr />
+  <Wischreihe name="Funktionen" felder={namen}>
+    <div class="blaetter">
+      <Nachkalkulation />
+      <Bautagebuch />
+      <Zeichnungen />
+      <Zeiterfassung />
+      <Angebote />
+      <Jahr />
+    </div>
+  </Wischreihe>
+  <p class="wrap notiz nur-klein">Ausschnitte aus dem Programm, nachgebaut mit Demo-Daten</p>
 </section>
 
 <style>
@@ -30,11 +40,16 @@ import Zeiterfassung from './Zeiterfassung.astro';
     font-size: var(--step-display);
     font-stretch: 62%;
   }
-  p {
+  .intro p {
     max-width: 46ch;
     margin-top: 28px;
     font-size: var(--step-lead);
     line-height: 1.32;
+  }
+  @media (min-width: 1200px) {
+    .blaetter {
+      display: contents;
+    }
   }
   /* Überschriften der Funktionen sind Plakate, keine Zwischentitel */
   .funktionen :global(h3) {
@@ -43,5 +58,123 @@ import Zeiterfassung from './Zeiterfassung.astro';
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 0.98;
+  }
+
+  /* ---------- Blätter der Wischreihe ---------- */
+  @media (max-width: 1199px) {
+    .funktionen {
+      --raus: 0px;
+    }
+    .intro {
+      padding-bottom: 28px;
+    }
+    .intro p {
+      margin-top: 16px;
+    }
+    .notiz {
+      margin-top: 14px;
+    }
+    .blaetter > :global(article) {
+      --ton: var(--ground-2);
+      padding: 0;
+      overflow: clip;
+      border-radius: var(--radius);
+      background: var(--weiss);
+    }
+    .blaetter > :global(article:nth-child(even)) {
+      --ton: var(--rose-tint);
+    }
+    .blaetter :global(.f-blatt) {
+      display: grid;
+      grid-template: auto minmax(270px, 1fr) auto auto / minmax(0, 1fr);
+      gap: 0;
+      align-items: stretch;
+      height: 100%;
+      padding: 0;
+    }
+    .blaetter > :global(article.f-blatt) {
+      height: auto;
+    }
+    .blaetter :global(.f-offen) {
+      display: contents;
+    }
+    .blaetter :global(.f-titel) {
+      grid-area: 1 / 1;
+      max-width: none;
+      min-height: calc(2em + 36px);
+      margin: 0;
+      padding: 20px 20px 16px;
+      background: var(--ton);
+      font-size: 1.875rem;
+      line-height: 1;
+    }
+    /* Der Ausschnitt nimmt den Platz, den der Text übrig lässt, und wird unten abgeschnitten */
+    .blaetter :global(.f-schau) {
+      grid-area: 2 / 1;
+      order: 0;
+      align-content: start;
+      min-width: 0;
+      height: 0;
+      min-height: 100%;
+      margin: 0;
+      padding-inline: 20px;
+      overflow: clip;
+      background: var(--ton);
+    }
+    .blaetter :global(.f-text) {
+      grid-column: 1;
+      max-width: none;
+      margin: 0;
+      padding: 18px 20px 0;
+    }
+    .blaetter :global(.f-ende) {
+      padding-bottom: 24px;
+    }
+    .blaetter :global(.punkte) {
+      gap: 8px;
+      align-content: start;
+    }
+  }
+
+  /* Handy: Der Ausschnitt steht ganz da, keine Zeile wird angeschnitten. Nur das Handybild läuft unten hinaus (f-anschnitt). */
+  @media (max-width: 700px) {
+    .blaetter :global(.f-blatt) {
+      grid-template-rows: auto minmax(min-content, 1fr) auto auto;
+    }
+    .blaetter :global(.f-schau:not(.f-anschnitt)) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+      height: auto;
+      min-height: 0;
+      padding-block: 4px 24px;
+    }
+    .blaetter :global(.f-schau.f-anschnitt) {
+      min-height: max(100%, 300px);
+    }
+  }
+
+  /* Tablet: links lesen, rechts sehen. Der Ausschnitt läuft unten aus dem Blatt. */
+  @media (min-width: 701px) and (max-width: 1199px) {
+    .blaetter :global(.f-blatt) {
+      grid-template: auto auto minmax(180px, 1fr) / minmax(0, 6fr) minmax(0, 7fr);
+      min-height: 540px;
+    }
+    .blaetter :global(.f-titel) {
+      min-height: 0;
+      padding: 32px 28px 0;
+      background: none;
+      font-size: 2.375rem;
+    }
+    .blaetter :global(.f-text) {
+      padding: 20px 28px 0;
+    }
+    .blaetter :global(.f-ende) {
+      padding-bottom: 32px;
+    }
+    .blaetter :global(.f-schau) {
+      grid-area: 1 / 2 / span 3;
+      padding: 32px 28px 0;
+    }
   }
 </style>

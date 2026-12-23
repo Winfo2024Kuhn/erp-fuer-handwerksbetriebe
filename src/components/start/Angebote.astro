@@ -1,29 +1,31 @@
 ---
 // Funktion 5: Der Dokumenteditor über die volle Breite. Geht auf wie das Tor, links Positionen, rechts das PDF.
 import { url } from '../../site';
+import AngebotDetail from './AngebotDetail.astro';
 ---
 
 <article class="abschnitt">
-  <div class="wrap">
-    <h3 data-ein>Angebote kalkulieren, Rechnungen schreiben</h3>
-    <div class="bild">
+  <div class="wrap f-blatt">
+    <h3 class="f-titel" data-ein>Angebote kalkulieren, Rechnungen schreiben</h3>
+    <div class="bild f-schau">
     <img
       data-ein="tor"
       src={url('img/dokumenteditor.webp')}
       srcset={`${url('img/dokumenteditor-1280.webp')} 1280w, ${url('img/dokumenteditor.webp')} 2880w`}
-      sizes="(max-width: 700px) 190vw, 96vw"
+      sizes="96vw"
       width="2880"
       height="1800"
       loading="lazy"
       alt="Dokumenteditor: links die Positionen eines Angebots, rechts die PDF-Vorschau"
     />
+    <div class="nur-klein"><AngebotDetail /></div>
     </div>
-    <div class="text">
-      <p data-ein>
-        Leistungen aus Ihrem Katalog ziehen, Preise anpassen, daneben sehen Sie gleich das fertige PDF auf Ihrem Briefpapier. Für die Kalkulation schlägt das
-        Programm Zeiten aus Ihren abgeschlossenen Aufträgen vor: eine feste Grundzeit plus Zeit je Meter, Quadratmeter oder Stück, getrennt nach Arbeitsgang.
+    <div class="text f-offen">
+      <p class="f-text" data-ein>
+        Leistungen aus Ihrem Katalog ziehen, Preise anpassen, daneben sehen Sie gleich das fertige PDF auf Ihrem Briefpapier. <span class="nur-breit">Für die Kalkulation schlägt das
+        Programm Zeiten aus Ihren abgeschlossenen Aufträgen vor: eine feste Grundzeit plus Zeit je Meter, Quadratmeter oder Stück, getrennt nach Arbeitsgang.</span>
       </p>
-      <ul class="punkte">
+      <ul class="punkte f-text f-ende">
         <li data-ein>Angebot, Auftragsbestätigung, Abschlags- und Schlussrechnung, als E-Rechnung (ZUGFeRD, XRechnung)</li>
         <li data-ein>Leistungsverzeichnisse aus Ausschreibungen als GAEB-Datei einlesen</li>
         <li data-ein>Sehen, wer noch nicht bezahlt hat, und mahnen</li>
@@ -54,16 +56,13 @@ import { url } from '../../site';
   .text p {
     max-width: 62ch;
   }
-  @media (max-width: 860px) {
-    .text {
-      grid-template-columns: minmax(0, 1fr);
+  /* Als Feld der Wischreihe: Statt des ganzen Bildschirms ein lesbarer Ausschnitt */
+  @media (max-width: 1199px) {
+    .bild {
+      margin-block: 0;
     }
-  }
-  /* Am Handy nur die Positionen, dafür lesbar */
-  @media (max-width: 700px) {
     img {
-      aspect-ratio: 0.86;
-      object-position: 0 0;
+      display: none;
     }
   }
 </style>

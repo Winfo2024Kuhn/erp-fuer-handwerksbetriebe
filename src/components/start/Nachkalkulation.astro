@@ -5,9 +5,9 @@ import { symbol } from '../../data/symbole';
 ---
 
 <article>
-  <div class="wrap raster">
-    <h3 data-ein>Live sehen, was ein Auftrag einbringt</h3>
-    <div class="text">
+  <div class="wrap raster f-blatt">
+    <h3 class="f-titel" data-ein>Live sehen, was ein Auftrag einbringt</h3>
+    <div class="text f-text f-ende">
       <p data-ein>
         Gebuchte Stunden, Material und zugeordnete Lieferantenrechnungen landen sofort beim Projekt. So sehen Sie den Gewinn, während der Auftrag noch
         läuft, und merken früh, wenn er aus dem Ruder läuft.
@@ -17,13 +17,13 @@ import { symbol } from '../../data/symbole';
         Kalkulation.
       </p>
     </div>
-    <figure data-ein="tor">
+    <figure class="f-schau" data-ein="tor">
       <div class="projekt" data-ui>
         <div class="oben">
           <div>
             <p class="titel">{projekt.titel} <span>Offen</span></p>
             <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d={symbol.person}></path></svg>{projekt.kunde}</p>
-            <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d={symbol.ort}></path></svg>{projekt.adresse}</p>
+            <p class="adresse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={symbol.ort}></path></svg>{projekt.adresse}</p>
           </div>
           <dl>
             {
@@ -189,36 +189,75 @@ import { symbol } from '../../data/symbole';
   .person b {
     font-weight: 500;
   }
-  @media (max-width: 1000px) {
-    .raster {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  /* Als Feld der Wischreihe: enger gesetzt, Zahlen zuerst */
+  @media (max-width: 1199px) {
     .text {
       position: static;
     }
-  }
-  @media (max-width: 600px) {
+    .text p + p {
+      margin-top: 12px;
+    }
     figure {
       margin-right: 0;
     }
-    .projekt {
-      border-radius: var(--radius);
+    figcaption,
+    .oben .adresse {
+      display: none;
     }
-    .oben,
-    .zeiten {
-      padding-inline: 1.1em;
+    .projekt {
+      border-radius: var(--radius) var(--radius) 0 0;
+      font-size: 1rem;
+    }
+    .oben {
+      gap: 12px;
+      padding: 16px 16px 14px;
+    }
+    .oben .titel {
+      margin: 0;
+      font-size: 1.375em;
     }
     dl {
       grid-template-columns: repeat(2, 1fr);
+      gap: 8px 16px;
+    }
+    /* Der Gewinn ist das, worum es geht */
+    .gut {
+      order: -1;
+      grid-column: 1 / -1;
+    }
+    .gut dd {
+      font-size: 1.5em;
+      line-height: 1.2;
+    }
+    .zeiten {
+      padding: 8px 16px;
     }
     .zeile {
-      grid-template-columns: minmax(0, 1fr) 4.4em 6.4em;
+      grid-template-columns: minmax(0, 1fr) 3.7em 5.2em;
+    }
+    .zeile {
+      font-size: 0.9375rem;
+      font-stretch: 88%;
     }
     .gang {
       padding-left: 0;
     }
     .person span {
       padding-left: 1.4em;
+    }
+  }
+  /* Am Handy reichen die Arbeitsgänge */
+  @media (max-width: 700px) {
+    .projekt {
+      border-radius: var(--radius);
+    }
+    .person {
+      display: none;
+    }
+  }
+  @media (max-width: 389px) {
+    .gruppe svg {
+      display: none;
     }
   }
 </style>

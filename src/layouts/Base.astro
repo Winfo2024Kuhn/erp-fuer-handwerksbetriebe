@@ -14,11 +14,15 @@ interface Props {
   path?: string;
   noindex?: boolean;
   jsonLd?: object;
+  /** Kurze Texte für die Vorschau beim Teilen des Links. Ohne Angabe gelten Titel und Beschreibung der Seite. */
+  teilen?: { titel: string; text: string };
 }
 
-const { title, description, path = '', noindex = false, jsonLd } = Astro.props;
+const { title, description, path = '', noindex = false, jsonLd, teilen = { titel: title, text: description } } = Astro.props;
 const canonical = absoluteUrl(path);
-const ogImage = absoluteUrl('img/og-bild.jpg');
+// Entsteht mit scripts-vorschaubild.mjs
+const ogImage = absoluteUrl('img/teilen.jpg');
+const ogAlt = 'Kostenlose Handwerkersoftware: Vor einem offenen Hoftor stehen Laptop und Handy mit dem Handwerkerprogramm';
 const isHome = path === '';
 ---
 
@@ -39,20 +43,20 @@ const isHome = path === '';
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={teilen.titel} />
+    <meta property="og:description" content={teilen.text} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:secure_url" content={ogImage} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Handwerkerprogramm: kostenlose Software für Handwerksbetriebe, daneben die Projektansicht mit Nachkalkulation" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={teilen.titel} />
+    <meta name="twitter:description" content={teilen.text} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="Handwerkerprogramm: kostenlose Software für Handwerksbetriebe" />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <meta name="application-name" content={SITE_NAME} />
     <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
 

@@ -1,0 +1,91 @@
+---
+// Ausschnitt aus der Erfolgsanalyse für Handy und Tablet: Gewinn zuerst, darunter die stärksten Kunden.
+import { jahr } from '../../data/demo';
+---
+
+<div class="detail" data-ui>
+  <dl>
+    <div class="gewinn">
+      <dt>Gewinn 2026</dt>
+      <dd>{jahr.gewinn}</dd>
+    </div>
+    <div>
+      <dt>Brutto</dt>
+      <dd>{jahr.brutto}</dd>
+    </div>
+    <div>
+      <dt>Netto</dt>
+      <dd>{jahr.netto}</dd>
+    </div>
+    <div>
+      <dt>Arbeit</dt>
+      <dd>{jahr.arbeit}</dd>
+    </div>
+    <div>
+      <dt>Kosten</dt>
+      <dd>{jahr.kosten}</dd>
+    </div>
+  </dl>
+  <p class="titel">Top 10 Kunden (2026) <span>Gewinn</span></p>
+  {jahr.kunden.map((k) => <p><span>{k.name} <small>Netto {k.netto}</small></span> <b>{k.gewinn}</b></p>)}
+</div>
+
+<style>
+  .detail {
+    padding: 12px;
+    border-radius: var(--radius);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  dl div {
+    padding: 8px 12px;
+    border-radius: 2px;
+    background: #f8fafc;
+  }
+  .gewinn {
+    grid-column: 1 / -1;
+    background: #ecfdf5;
+  }
+  dt {
+    color: #475569;
+    font-size: 0.9375rem;
+  }
+  dd {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .gewinn dd,
+  p b {
+    color: var(--ok);
+  }
+  .gewinn dd {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  p {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 4px;
+    font-stretch: 88%;
+  }
+  small {
+    display: block;
+    color: #475569;
+    font-size: 0.875rem;
+  }
+  p b {
+    white-space: nowrap;
+  }
+  .titel {
+    margin-top: 4px;
+    font-weight: 700;
+  }
+  .titel span {
+    color: #475569;
+    font-weight: 400;
+  }
+</style>

@@ -12,14 +12,14 @@ import Norm from '../components/start/Norm.astro';
 import Preis from '../components/start/Preis.astro';
 import Ziehtor from '../components/start/Ziehtor.astro';
 import { heroBild } from '../data/hero';
-import { description, strukturierteDaten, title } from '../data/seo';
+import { description, strukturierteDaten, teilen, title } from '../data/seo';
 import Base from '../layouts/Base.astro';
 import { letztesRelease } from '../site';
 
 const release = await letztesRelease();
 ---
 
-<Base title={title} description={description} jsonLd={strukturierteDaten(release)}>
+<Base title={title} description={description} jsonLd={strukturierteDaten(release)} teilen={teilen}>
   <link
     slot="head"
     rel="preload"

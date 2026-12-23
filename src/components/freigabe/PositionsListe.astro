@@ -1,0 +1,22 @@
+---
+/** Eine Ebene der Positionen. Abschnitte rufen die Liste für ihre Unterpunkte noch einmal auf. */
+import type { AnzeigeEintrag } from '../../lib/freigabe-positionen';
+import PositionsBlock from './PositionsBlock.astro';
+import WahlGruppe from './WahlGruppe.astro';
+
+interface Props {
+  eintraege: AnzeigeEintrag[];
+}
+---
+
+{
+  Astro.props.eintraege.map((eintrag) =>
+    eintrag.art === 'block' ? (
+      <PositionsBlock block={eintrag.block} />
+    ) : eintrag.art === 'gruppe' ? (
+      <WahlGruppe name={eintrag.name} positionen={eintrag.positionen} />
+    ) : (
+      <WahlGruppe positionen={eintrag.positionen} />
+    ),
+  )
+}

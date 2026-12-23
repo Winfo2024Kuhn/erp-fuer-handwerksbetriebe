@@ -1,0 +1,69 @@
+---
+/**
+ * Angebot online prüfen und beauftragen. Läuft auf dem Server und holt die Daten bei jedem Aufruf
+ * frisch aus dem ERP. Der Browser spricht nur mit dieser Website (`/api/freigabe/<uuid>/…`).
+ */
+import CodeFenster from '../../components/freigabe/CodeFenster.astro';
+import Dokument from '../../components/freigabe/Dokument.astro';
+import Erfolg from '../../components/freigabe/Erfolg.astro';
+import Formular from '../../components/freigabe/Formular.astro';
+import Hinweis from '../../components/freigabe/Hinweis.astro';
+import Kopf from '../../components/freigabe/Kopf.astro';
+import Rahmen from '../../components/freigabe/Rahmen.astro';
+import { gebremst } from '../../lib/begrenzung';
+import { anschluss, besucherIp } from '../../lib/besucher';
+import { alsDatenskript, baueAnsicht, rechenDaten } from '../../lib/freigabe-ansicht';
+import { HTTP_STATUS, ladeFreigabe } from '../../lib/freigabe-laden';
+
+export const prerender = false;
+
+// Die Kennung im Pfad ist ein Zugangsschlüssel: nicht speichern, nicht als Referrer weitergeben, nicht indexieren.
+const kopf = {
+  'Cache-Control': 'no-store',
+  'Referrer-Policy': 'no-referrer',
+  'X-Robots-Tag': 'noindex, nofollow',
+  'X-Frame-Options': 'DENY',
+};
+for (const [name, wert] of Object.entries(kopf)) Astro.response.headers.set(name, wert);
+
+if (gebremst('ansicht', anschluss(besucherIp(Astro.clientAddress))) > 0) {
+  return new Response('Zu viele Aufrufe. Bitte warten Sie ein paar Minuten.', {
+    status: 429,
+    headers: { ...kopf, 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}
+
+const { uuid } = Astro.params;
+const geladen = await ladeFreigabe(uuid);
+Astro.response.status = HTTP_STATUS[geladen.zustand];
+
+const dto = 'dto' in geladen ? geladen.dto : null;
+const ansicht = dto && baueAnsicht(dto);
+// Nur eine geprüfte Kennung landet in Adressen auf der Seite.
+const api = dto ? `/api/freigabe/${uuid}` : '';
+---
+
+<Rahmen titel={ansicht?.label ?? 'Freigabe'}>
+  {
+    geladen.zustand === 'offen' && dto && ansicht ? (
+      <>
+        <div id="freigabe">
+          <Kopf ansicht={ansicht} />
+          <div class="spalten breite">
+            <Dokument ansicht={ansicht} pdf={`${api}/pdf`} />
+            <Formular label={ansicht.label} betrag={ansicht.betrag} aktion={`${api}/akzeptieren`} mitWahl={ansicht.mitWahl} />
+          </div>
+        </div>
+        <CodeFenster label={ansicht.label} betrag={ansicht.betrag} aktion={`${api}/code`} />
+        <Erfolg label={ansicht.label} pdf={`${api}/pdf`} />
+        <script type="application/json" id="freigabe-daten" is:inline set:html={alsDatenskript(rechenDaten(dto))} />
+      </>
+    ) : (
+      <Hinweis zustand={geladen.zustand === 'offen' ? 'nicht_erreichbar' : geladen.zustand} ansicht={ansicht} pdf={`${api}/pdf`} />
+    )
+  }
+</Rahmen>
+
+<script>
+  import '../../components/freigabe/skripte/start';
+</script>

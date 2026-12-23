@@ -1,0 +1,287 @@
+/* Schritte, Fortschritt und Vorschlagslisten des Anfrageformulars. */
+.anfrage .fortschritt p {
+  font-size: var(--step-small);
+  font-weight: 600;
+}
+.anfrage .balken {
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--ground-3);
+}
+.anfrage .balken span {
+  display: block;
+  height: 100%;
+  background: var(--rose);
+  transform: scaleX(0.2);
+  transform-origin: left;
+  transition: transform 250ms var(--ease-out);
+}
+
+/* Alle Schritte liegen übereinander. So ist der Kasten immer so hoch wie der längste und nichts springt. */
+.anfrage .schritte {
+  display: grid;
+}
+.anfrage .schritt {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: start;
+  gap: 24px;
+  min-width: 0;
+  visibility: hidden;
+}
+.anfrage .schritt.ist-aktiv {
+  visibility: visible;
+}
+.anfrage .schritt h2 {
+  font-size: var(--step-lead);
+  font-stretch: 88%;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.anfrage .schritt h2:focus {
+  outline: 0;
+}
+.anfrage .schritt-text {
+  margin-top: 8px;
+}
+.anfrage .schritt-knoepfe {
+  display: flex;
+  gap: 12px;
+}
+.anfrage .schritt-knoepfe .btn {
+  background: #fff;
+}
+.anfrage .schritt-knoepfe .btn-rose {
+  flex: 1;
+  background: var(--rose);
+}
+@media (hover: hover) and (pointer: fine) {
+  .anfrage .schritt-knoepfe .btn:hover {
+    background: var(--ground-3);
+  }
+  .anfrage .schritt-knoepfe .btn-rose:hover {
+    background: var(--rose-dark);
+  }
+}
+/* Am Handy bleibt „Weiter“ am unteren Rand stehen, solange der Kasten im Bild ist. */
+@media (max-width: 999px) and (min-height: 560px) {
+  .anfrage .schritt-knoepfe {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin-block: -12px;
+    padding-block: 12px;
+    background: var(--ground-2);
+  }
+  .anfrage .feld,
+  .anfrage .fehlerblock {
+    scroll-margin-bottom: 96px;
+  }
+}
+
+/* Sicherheitsprüfung: nimmt erst Platz ein, wenn Cloudflare einen Klick braucht */
+.anfrage #anfrage-turnstile {
+  min-width: 0;
+}
+.anfrage #anfrage-turnstile:not([data-sichtbar]) {
+  position: absolute;
+}
+
+/* Antworten mit Erklärung: je eine breite Zeile */
+.anfrage .wahl-breit {
+  display: grid;
+}
+.anfrage .wahl-breit span {
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 68px;
+}
+/* Mehrere Antworten möglich: Kästchen rechts, damit man es sieht */
+.anfrage .wahl-mehrere span {
+  position: relative;
+  padding-right: 60px;
+}
+.anfrage .wahl-mehrere span::before,
+.anfrage .wahl-mehrere span::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 20px;
+}
+.anfrage .wahl-mehrere span::before {
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+  border: 1px solid #6b7787;
+  border-radius: var(--radius);
+  background: var(--weiss);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.anfrage .wahl-mehrere span::after {
+  width: 7px;
+  height: 13px;
+  margin: -9px 8px 0 0;
+  border: solid var(--weiss);
+  border-width: 0 2.5px 2.5px 0;
+  opacity: 0;
+  transform: rotate(45deg) scale(0.8);
+  transition: transform 150ms var(--ease-out), opacity 150ms ease;
+}
+.anfrage .wahl-mehrere input:checked + span::before {
+  border-color: var(--rose);
+  background: var(--rose);
+}
+.anfrage .wahl-mehrere input:checked + span::after {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+.anfrage .wahl small {
+  font-size: var(--step-small);
+  font-weight: 400;
+}
+
+/* Vorschlagsliste, selbst gezeichnet statt Browser-Dropdown */
+.anfrage .kombi {
+  position: relative;
+}
+.anfrage .mit-knopf > input {
+  padding-right: 60px;
+}
+.anfrage .kombi-knopf {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.anfrage .kombi-knopf svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--t-ui) var(--ease-out);
+}
+.anfrage .kombi-knopf[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.anfrage .kombi-auswahl {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #6b7787;
+  border-radius: var(--radius);
+  background: #fff;
+  transform-origin: top;
+  animation: kombi-auf 170ms var(--ease-out);
+}
+.anfrage .kombi-auswahl[data-ohne-weg] {
+  animation-name: kombi-blende;
+}
+@keyframes kombi-auf {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes kombi-blende {
+  from {
+    opacity: 0;
+  }
+}
+.anfrage .kombi-auswahl ul {
+  min-height: 0;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.anfrage .kombi-auswahl li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  gap: 0 10px;
+  min-height: 48px;
+  padding: 8px 44px 8px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.anfrage .kombi-auswahl li small {
+  color: var(--ink-soft);
+  font-size: var(--step-small);
+}
+.anfrage .kombi-auswahl li b {
+  font-weight: 750;
+}
+.anfrage .kombi-auswahl li:active {
+  background: var(--ground-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .anfrage .kombi-auswahl li:hover {
+    background: var(--ground);
+  }
+}
+.anfrage .kombi-auswahl li[aria-selected='true'] {
+  background: var(--rose-tint);
+  box-shadow: inset 0 0 0 2px var(--rose);
+}
+.anfrage .kombi-auswahl li[data-gewaehlt] {
+  font-weight: 600;
+}
+.anfrage .kombi-auswahl li[data-gewaehlt]::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 9px);
+  right: 18px;
+  width: 7px;
+  height: 13px;
+  border: solid var(--rose);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.anfrage .kombi-quelle {
+  flex: none;
+  padding: 10px 16px;
+  background: var(--ground);
+  font-size: var(--step-small);
+}
+.anfrage .kombi-hinweis {
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anfrage .kombi-auswahl {
+    animation-name: kombi-blende;
+  }
+  .anfrage .balken span,
+  .anfrage .kombi-knopf svg {
+    transition: none;
+  }
+}
+@media (scripting: none) {
+  .anfrage form {
+    display: none;
+  }
+}

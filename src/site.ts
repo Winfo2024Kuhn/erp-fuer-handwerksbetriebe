@@ -5,11 +5,8 @@ export const GITHUB_URL = 'https://github.com/Winfo2024Kuhn/ERP-System-fuer-Hand
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/marvin-kuhn-032400169/';
 export const SITE_NAME = 'Handwerkerprogramm';
 
-/** Basis-Pfad mit Schrägstrich am Ende, z. B. "/erp-fuer-handwerksbetriebe/". */
-export const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-
 /** Pfad innerhalb der Seite, z. B. url('img/logo.webp'). */
-export const url = (path = '') => BASE + path.replace(/^\//, '');
+export const url = (path = '') => '/' + path.replace(/^\//, '');
 
 /** Volle Adresse für Suchmaschinen und Vorschaubilder. */
 export const absoluteUrl = (path = '') => new URL(url(path), import.meta.env.SITE).href;
@@ -64,8 +61,19 @@ export const ANBIETER = {
   wIdNr: null as string | null,
 };
 
+/**
+ * Anbieter des Servers für die Datenschutzerklärung. Bei `null` bricht `npm run check` ab.
+ */
+export const HOSTER: string | null = 'netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe, Serverstandort Nürnberg';
+
 /** Telefonnummer im Klartext, nur beim Bauen der Seite entschlüsselt. */
 export const telefonKlartext = (): string | null =>
   ANBIETER.telefonVerschluesselt
     ? Buffer.from(ANBIETER.telefonVerschluesselt, 'base64').toString('utf8').split('').reverse().join('')
     : null;
+
+/** Anruf-Link, nur für Seiten, die der Server bei Bedarf baut (Freigabe). Sonst `Telefon.astro` nehmen. */
+export const telefonLink = (): string | null => {
+  const nummer = telefonKlartext();
+  return nummer ? 'tel:' + nummer.replace(/[^+\d]/g, '') : null;
+};

@@ -1,0 +1,127 @@
+---
+/**
+ * Anfrageformular in Schritten (Aufteilung: lib/anfrage-schritte.ts). Browser und Server prüfen
+ * nach denselben Regeln (lib/anfrage-daten.ts).
+ */
+import { ANFRAGE_ZIEL } from '../../betrieb';
+import { ANLIEGEN, LAENGE, MITARBEITER } from '../../lib/anfrage-daten';
+import { SCHRITTE } from '../../lib/anfrage-schritte';
+import { DAUER, KOEDER } from '../../lib/spamschutz';
+import { EMAIL, mailto, url } from '../../site';
+import Telefon from '../Telefon.astro';
+import Feld from './Feld.astro';
+import Schritt from './Schritt.astro';
+import Wahl from './Wahl.astro';
+
+interface Props {
+  /** Öffentlicher Schlüssel für Cloudflare Turnstile, ohne ihn läuft das Formular ohne diese Prüfung. */
+  turnstile?: string;
+}
+const { turnstile } = Astro.props;
+
+const anliegenText: Record<keyof typeof ANLIEGEN, string> = {
+  einrichtung: 'Sie möchten mit dem Programm starten.',
+  betreuung: 'Das Programm läuft, Sie wünschen sich Hilfe dabei.',
+  anpassung: 'Etwas soll anders sein oder dazukommen.',
+  beratung: 'Sie möchten erst einmal Fragen klären.',
+  sonstiges: 'Es geht um etwas anderes.',
+};
+---
+
+<div class="anfrage-form">
+  <noscript>
+    <p class="hinweis">Das Formular braucht JavaScript. Schreiben Sie mir bitte an <a href={mailto('Anfrage')}>{EMAIL}</a>.</p>
+  </noscript>
+
+  <form id="anfrage-formular" method="post" action={ANFRAGE_ZIEL} novalidate aria-labelledby="anfrage-titel">
+    <div class="fortschritt">
+      <p aria-hidden="true" data-fortschritt>Schritt 1 von {SCHRITTE.length}</p>
+      <div class="balken"><span data-balken></span></div>
+    </div>
+
+    <div class="schritte">
+      <Schritt nr={0} text="Sie können mehreres auswählen.">
+        <Wahl name="anliegen" mehrere titelId="schritt-0" werte={ANLIEGEN} erklaerung={anliegenText} />
+      </Schritt>
+
+      <Schritt nr={1}>
+        <Feld
+          name="gewerk"
+          label="Welches Gewerk?"
+          hilfe="Frei eintippen oder aus der Liste wählen."
+          maxlength={LAENGE.gewerk}
+          autocomplete="off"
+          vorschlaege="Gewerke"
+          aufklappen="Alle Gewerke zeigen"
+        />
+        <Wahl name="mitarbeiter" frage="Wie viele Leute sind Sie?" werte={MITARBEITER} />
+      </Schritt>
+
+      <Schritt nr={2}>
+        <Feld name="programm" label="Womit arbeiten Sie?" hilfe="Zum Beispiel Excel, Papier oder ein anderes Programm." maxlength={LAENGE.programm} autocomplete="off" freiwillig />
+        <Feld name="nachricht" label="Was soll leichter werden?" mehrzeilig rows={5} maxlength={LAENGE.nachricht} freiwillig />
+      </Schritt>
+
+      <Schritt nr={3}>
+        <Feld name="firma" label="Firma" maxlength={LAENGE.firma} autocomplete="organization" />
+        <div class="paar">
+          <Feld name="vorname" label="Vorname" maxlength={LAENGE.vorname} autocomplete="given-name" autocapitalize="words" />
+          <Feld name="nachname" label="Nachname" maxlength={LAENGE.nachname} autocomplete="family-name" autocapitalize="words" />
+        </div>
+        <Feld name="email" label="E-Mail" type="email" inputmode="email" maxlength={LAENGE.email} autocomplete="email" spellcheck="false" autocapitalize="off" />
+        <Feld name="telefon" label="Telefon" type="tel" inputmode="tel" maxlength={LAENGE.telefon} autocomplete="tel" freiwillig />
+      </Schritt>
+
+      <Schritt nr={4} text="Die Adresse ist freiwillig. Sie hilft mir, die Anfahrt einzuschätzen.">
+        {/* address-line1 ist Straße und Hausnummer in einer Zeile, street-address wäre ein mehrzeiliger Block. */}
+        <Feld name="strasse" label="Straße und Hausnummer" maxlength={LAENGE.strasse} autocomplete="address-line1" required={false} vorschlaege="Adressen">
+          <p class="kombi-quelle">
+            Adressdaten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap-Mitwirkende<span class="sr"> (öffnet neuen Tab)</span></a>
+          </p>
+        </Feld>
+        <div class="paar paar-ort">
+          <Feld name="plz" label="Postleitzahl" inputmode="numeric" autocomplete="postal-code" required={false} />
+          <Feld name="ort" label="Ort" maxlength={LAENGE.ort} autocomplete="address-level2" required={false} />
+        </div>
+        <div class="feld" data-feld="datenschutz">
+          <label class="haken">
+            <input type="checkbox" name="datenschutz" value="ja" required aria-describedby="datenschutz-fehler" />
+            <span>Ich habe die <a href={url('datenschutz/')} target="_blank" rel="noopener">Datenschutzerklärung<span class="sr"> (öffnet neuen Tab)</span></a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden.</span>
+          </label>
+          <p class="feldfehler" id="datenschutz-fehler" hidden></p>
+        </div>
+        {turnstile && <div id="anfrage-turnstile" data-sitekey={turnstile} />}
+      </Schritt>
+    </div>
+
+    {/* Nur Programme füllen es aus. Per display: none ausgeblendet, so übergeht es auch jedes automatische Ausfüllen. */}
+    <div class="koeder">
+      <label>Bitte leer lassen <input type="text" name={KOEDER} tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <input type="hidden" name={DAUER} />
+
+    <div class="fehlerblock" id="anfrage-fehler" role="alert" tabindex="-1" hidden>
+      <p><strong data-text></strong></p>
+      <p data-ausweg>
+        Ihre Angaben stehen noch im Formular. Sie erreichen mich auch direkt: <Telefon /> oder <a href={mailto('Anfrage')}>{EMAIL}</a>.
+      </p>
+      <p data-mail hidden><a href={mailto('Anfrage')}>Angaben als E-Mail öffnen</a></p>
+      <p data-code class="hilfe"></p>
+    </div>
+
+    <div class="schritt-knoepfe">
+      <button class="btn" type="button" id="anfrage-zurueck" hidden>Zurück</button>
+      <button class="btn btn-rose" type="submit">Weiter</button>
+    </div>
+  </form>
+
+  <div class="erfolg" id="anfrage-erfolg" tabindex="-1" hidden>
+    <h2>Danke, Ihre Anfrage ist da</h2>
+    <p>Ich sehe sie mir an und melde mich persönlich bei Ihnen, per E-Mail an <strong data-email></strong> oder telefonisch.</p>
+    <p><a class="btn" href={url()}>Zur Startseite</a></p>
+  </div>
+</div>
+
+<script>
+  import './formular';
+</script>

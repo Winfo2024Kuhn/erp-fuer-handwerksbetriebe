@@ -1,0 +1,96 @@
+---
+// Worum es geht, in einem Absatz, daneben die vier wichtigsten Antworten.
+import type { Release } from '../../site';
+
+const { release } = Astro.props as { release: Release | null };
+const datum = release?.datum.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' });
+const iso = release?.datum.toISOString().slice(0, 10);
+const fakten = [
+  { t: 'Kostenlos', d: 'Kein Abo, keine Gebühr pro Mitarbeiter.' },
+  { t: 'Ihre Daten bleiben im Betrieb', d: 'Läuft auf einem Rechner in Ihrem Büro, nicht bei einem Software-Anbieter.' },
+  { t: 'E-Rechnung inklusive', d: 'Schreibt und liest E-Rechnungen (ZUGFeRD, XRechnung).' },
+  { t: 'Offener Quellcode', d: 'Jeder kann nachsehen, was das Programm macht. Es läuft auch ohne mich weiter.' },
+];
+---
+
+<section class="abschnitt" aria-label="Das Wichtigste in Kürze">
+  <div class="wrap raster">
+    <div>
+      <p class="aussage" data-ein>
+        Das Handwerkerprogramm ist ein ERP-Programm für Handwerksbetriebe mit offenem Quellcode. Ich, Marvin Kuhn, Metallbaumeister aus Würzburg, habe es für den Betrieb meiner Familie gebaut und
+        richte es auf Wunsch bei Ihnen ein.
+      </p>
+    </div>
+    <ul>
+      {
+        fakten.map((f) => (
+          <li data-ein>
+            <strong>{f.t}</strong>
+            <span>{f.d}</span>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      release && (
+        <p class="notiz" data-ein>
+          Aktuelle Version {release.version} vom <time datetime={iso}>{datum}</time>.{' '}
+          <a target="_blank" rel="noopener" href={release.url}>
+            Was neu ist<span class="sr"> (öffnet neuen Tab)</span>
+          </a>
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  section {
+    background: var(--weiss);
+  }
+  .raster {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    grid-template-rows: auto 1fr;
+    gap: 24px clamp(56px, 8vw, 140px);
+  }
+  .aussage {
+    max-width: 30ch;
+    font-size: var(--step-lead);
+    line-height: 1.32;
+  }
+  .notiz {
+    grid-area: 2 / 1;
+  }
+  ul {
+    grid-area: 1 / 2 / span 2;
+    display: grid;
+    gap: clamp(28px, 3vw, 44px);
+  }
+  strong {
+    display: block;
+    font-size: var(--step-head);
+    font-stretch: 66%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    word-spacing: 0.06em;
+  }
+  span {
+    display: block;
+    margin-top: 8px;
+  }
+  @media (max-width: 860px) {
+    .raster {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 48px;
+    }
+    ul,
+    .notiz {
+      grid-area: auto;
+    }
+    .aussage {
+      max-width: 36ch;
+    }
+  }
+</style>

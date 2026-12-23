@@ -1,0 +1,135 @@
+---
+// Funktion 2: Drei Einträge hängen wie Bleche in verschiedener Höhe, jünger = tiefer.
+import { eintraege } from '../../data/demo';
+import { symbol } from '../../data/symbole';
+---
+
+<article class="abschnitt">
+  <div class="wrap">
+    <div class="text">
+      <h3 data-ein>Bautagebuch vom Handy aus</h3>
+      <p data-ein>
+        Fotos von der Baustelle, Fortschritt, Mängel: Ihre Leute halten alles mit dem Handy im Tagebuch des Projekts fest. Das Büro sieht es sofort, und bei
+        Rückfragen vom Kunden ist alles mit Datum belegt.
+      </p>
+    </div>
+    <ul class="bleche">
+      {
+        eintraege.map((e) => (
+          <li data-ui data-ein="stab">
+            <p class="wer">
+              <b>{e.wer}</b>
+              {e.privat && (
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={symbol.schloss} />
+                </svg>
+              )}
+            </p>
+            <p class="wann">{e.wann}</p>
+            {e.text.map((t) => (
+              <p class="satz">{t}</p>
+            ))}
+            {e.fotos > 0 && (
+              <p class="fotos">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={symbol.bild} />
+                </svg>
+                {e.fotos} Fotos
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="unten">
+      <p class="notiz">Nachgebaut aus der Handy-App, mit Demo-Daten</p>
+      <ul class="punkte">
+        <li data-ein>Fotos direkt mit der Handykamera oder aus der Galerie</li>
+        <li data-ein>Einträge auch per Spracheingabe (mit den freiwilligen KI‑Funktionen)</li>
+        <li data-ein>Fotos aus Website-Anfragen landen gleich mit im Tagebuch</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<style>
+  .text {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 24px 48px;
+    align-items: end;
+  }
+  .text p {
+    max-width: 52ch;
+  }
+  .bleche {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+    margin-top: clamp(40px, 5vw, 80px);
+  }
+  .bleche li {
+    padding: clamp(20px, 2.2vw, 36px);
+    border-radius: var(--radius);
+    font-size: var(--step-body);
+  }
+  .bleche li:nth-child(2) {
+    margin-top: 72px;
+  }
+  .bleche li:nth-child(3) {
+    margin-top: 144px;
+  }
+  .wer,
+  .fotos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .wann {
+    color: var(--ink-soft);
+    font-size: var(--step-small);
+  }
+  .satz {
+    font-size: var(--step-lead);
+    line-height: 1.25;
+  }
+  .wann + .satz {
+    margin-top: clamp(24px, 3vw, 48px);
+  }
+  .fotos {
+    margin-top: 20px;
+    font-weight: 600;
+  }
+  .unten {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 24px 48px;
+    margin-top: 40px;
+  }
+  @media (min-width: 861px) {
+    /* Die Notiz rückt in den freien Platz unter dem ersten Blech */
+    .unten .notiz {
+      margin-top: -96px;
+      max-width: 24ch;
+    }
+  }
+  @media (max-width: 860px) {
+    .text,
+    .unten {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .bleche {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .bleche li:nth-child(n) {
+      margin-top: 0;
+    }
+    .bleche li:nth-child(2) {
+      margin-left: 6vw;
+    }
+    .bleche li:nth-child(3) {
+      margin-left: 12vw;
+    }
+  }
+</style>

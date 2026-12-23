@@ -1,0 +1,9 @@
+node_modules
+dist
+.astro
+.git
+.taste-skill
+**/.env
+**/.DS_Store
+e2e
+webhosting

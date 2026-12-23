@@ -1,31 +1,49 @@
-# Internetseite: ERP für Handwerksbetriebe
+# Internetseite: Handwerkerprogramm
 
-Landingpage für das [Handwerkerprogramm](https://github.com/Winfo2024Kuhn/ERP-System-fuer-Handwerksbetriebe), ein kostenloses Open-Source-ERP für Handwerksbetriebe. Live unter <https://handwerkerprogramm.com>.
+Website für das [Handwerkerprogramm](https://github.com/Winfo2024Kuhn/ERP-System-fuer-Handwerksbetriebe), ein kostenloses Open-Source-ERP für Handwerksbetriebe. Adresse: <https://handwerkerprogramm.com>.
 
-Gebaut mit [Astro](https://astro.build), rein statisch, ohne Tracking, Cookies oder fremde Server.
+Gebaut mit [Astro](https://astro.build), ohne Tracking und Cookies. Der Browser lädt nichts von fremden Servern, außer Cloudflare Turnstile im letzten Schritt des Anfrageformulars. Die Seiten sind statisch. Nur das Anfrageformular und die Angebotsfreigabe laufen über einen kleinen Node-Server, der mit dem ERP spricht. Für Adressvorschläge im Formular fragt dieser Server den offenen Dienst [Photon](https://photon.komoot.io) und schickt nur den getippten Suchtext.
 
 ## Lokal starten
 
-Node.js 22.23.4 oder neuer.
+Node.js 22.12 oder neuer.
 
 ```bash
 npm ci
 npm run dev
 ```
 
+Für Anfrage und Freigabe `.env.example` nach `.env` kopieren. Zum Ausprobieren ohne ERP gibt es einen Nachbau mit erfundenen Daten: `node e2e/mock-erp.mjs`, für die Adressvorschläge `node e2e/mock-photon.mjs`.
+
+## Prüfen
+
+```bash
+npm run typecheck
+npm test
+SITE_URL=https://handwerkerprogramm.com npm run build
+npm run check
+```
+
+`npm run check` bricht ab, wenn in `src/site.ts` eine Pflichtangabe für Impressum oder Datenschutz fehlt.
+
 ## Veröffentlichen
 
-Jeder Push auf `main` baut die Seite und stellt sie über GitHub Pages online (`.github/workflows/deploy.yml`). Vorher prüft `npm run check`, ob Impressum und Datenschutzerklärung vollständig sind; fehlt eine Pflichtangabe in `src/site.ts`, bricht die Veröffentlichung ab.
+Website und ERP laufen in Containern auf einem Server, siehe [server/README.md](server/README.md).
+
+Bis der Server steht, läuft die Website auf normalem Webhosting: `npm run webspace` baut reine Dateien, Anfragen gehen über PHP als E-Mail raus, siehe [webhosting/README.md](webhosting/README.md).
 
 ## Aufbau
 
 | Pfad | Inhalt |
 | --- | --- |
 | `src/site.ts` | E-Mail, GitHub-Link, Anbieterangaben fürs Impressum |
-| `src/pages/` | Startseite, Impressum, Datenschutz |
-| `src/components/` | MacBook- und Handy-Rahmen (nur CSS) |
-| `src/styles/global.css` | Farben und Formen wie in der App (rose/slate) |
+| `src/pages/` | Seiten und die Schnittstellen unter `api/` |
+| `src/components/` | Bausteine der Startseite, des Formulars und der Freigabe |
+| `src/lib/` | Prüfungen, Spamschutz, Adresssuche und Verbindung zum ERP |
+| `src/styles/tokens.css` | Farben, Schriftgrößen, Abstände (Regeln in `DESIGN.md`) |
 | `public/img/` | Bildschirmfotos und Videos mit Demo-Daten |
-| `scripts-bilder.mjs` | Erzeugt die Bildschirmfotos neu aus den Originalen im ERP-Repo: `npm run bilder [Pfad zu assets]` |
+| `server/` | Docker, Caddy und Anleitung für den Server |
+| `scripts-bilder.mjs` | Erzeugt die Bildschirmfotos neu: `npm run bilder [Pfad zu assets]` |
+| `webhosting/` | PHP-Skripte und Anleitung fürs Webhosting |
 
 Die alte Adresse auf GitHub Pages leitet dauerhaft auf handwerkerprogramm.com weiter (Einstellung „Custom domain“). Projekt und Einstellung deshalb nicht löschen.

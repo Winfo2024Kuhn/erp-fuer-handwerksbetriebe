@@ -1,0 +1,39 @@
+# Design
+
+## Idee
+Auf dieser Seite wird **das Hoftor aus dem Demo-Auftrag „Zaun und Hoftor, Familie Mustermann“** zum **Hauptdarsteller**: Es öffnet sich zum Programm, und wer es breiter zieht, sieht die Kalkulation mitrechnen.
+
+Geliehene Kategorie: **Stahlbau-Manufaktur**. Software, gezeigt wie ein gebautes Werkstück.
+
+## Richtung
+Gezogen mit taste-skill: `borrowed-category`, Seed 1201736232, `--keep palette`. Bewusst abgewichen:
+- **Hero:** 3D-Tor statt gekipptem Foto-Ausschnitt, weil die Idee ein Tor braucht, das aufgeht.
+- **Schrift:** Archivo mit Breiten-Achse statt Anton/Work Sans. Lange deutsche Wörter und Umlaute brauchen eine schmale Schrift mit Luft oben, und die Buchstaben werden mit dem Tor breiter.
+
+## Farbe
+Die Seite ist hell, passend zur Oberfläche des Programms (Nutzerwunsch vom 23.12.2026). Weiß, `--ground`, `--ground-2` und zartes Rose tragen die Flächen, auch in Kopf und Fuß. Dunkles Schiefer nur für Schrift, das Tor und kleine Details. Kräftiges Rose als ganze Fläche genau einmal: beim Ziehtor. Sonst nur für die Hauptaktion und kleine Marken. Kein dunkler Modus, keine Farbverläufe auf Flächen, kein Glühen. Werte in `src/styles/tokens.css`.
+
+## Schrift
+Eine Familie, fünf Größen. Display: Gewicht 750–850, `font-stretch` 62–125 %, Laufweite höchstens −0.03em, Zeilenhöhe mindestens 0.95 (Umlaute). Text: 400/600, 100 % Breite, Zeilenhöhe 1.5. Keine Versalien-Etiketten, keine Schreibmaschinenschrift.
+
+## Form
+Ein Radius (4px), Kanten statt Kästen. Trennung durch Tonstufen und Raum, nicht durch Linien oder Schatten.
+
+## Geräte
+Laptop und Handy zeigen das Programm (Nutzerwunsch vom 23.12.2026, geht vor das frühere Verbot von Geräterahmen). Gezeichnet in CSS (`src/components/geraete/`): schmaler Rand, Metall, kein Logo und kein Markenname. Sie stehen hinter dem Tor. Weiter unten darf das Handy bei Zeiterfassung und Bautagebuch wiederkommen, der Laptop höchstens noch einmal. Andere Abschnitte zeigen die Oberfläche ohne Gerät.
+
+## Bewegung
+Ein großer Moment: Das Tor geht auf, dahinter stehen Laptop und Handy und kommen nach vorn. Dazu gestaffelte Eintritte je Abschnitt (60–80 ms), Druckgefühl an jedem Knopf (scale 0.97, 140 ms). Bedienelemente unter 300 ms, `--ease-out`. Nur transform, opacity und clip-path. Bei reduzierter Bewegung steht das Tor offen, die Geräte stehen davor, nichts fährt. Dasselbe gilt ohne JavaScript. Ohne WebGL drehen sich gezeichnete Flügel.
+
+## Formulare
+Das Anfrageformular hat fünf Schritte mit je einer Frage oder einem Block, Fortschritt als Text und Balken. Der Kasten ist so hoch wie der längste Schritt, „Weiter“ bleibt an derselben Stelle. Wechsel 220 ms aus der Laufrichtung, bei Tastatur und reduzierter Bewegung nur Überblenden.
+
+Keine Dropdowns von Browser oder Betriebssystem: kein `<select>`, kein `<datalist>`, keine nativen Auswahlmenüs. Vorschlagslisten sind selbst gestaltet (`src/components/anfrage/kombi.ts`): weiße Fläche mit Kante, Einträge ab 44 px, Treffer fett, aktiver Eintrag in zartem Rose.
+
+## Verboten
+Native Dropdowns, Überzeile über Überschriften, Nummern 01/02/03, Verläufe, Glas, Karten mit Icon, Haarlinien als Schmuck, dunkle Abschnittsflächen, Emojis, Überschriften über mehr als zwei Zeilen.
+
+## Changelog
+- 2026-12-23: Neue Richtung „Hoftor“, ersetzt das bisherige helle Design komplett.
+- 2026-12-23 (Nutzerwunsch): Laptop und Handy stehen hinter dem Tor, Geräterahmen sind nicht mehr verboten.
+- 2026-12-23 (Nutzerwunsch): Die ganze Website ist hell. `--steel` und die dunkle Halle entfallen.

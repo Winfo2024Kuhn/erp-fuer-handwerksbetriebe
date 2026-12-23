@@ -1,0 +1,19 @@
+---
+// Gilt für beide Betriebsarten, siehe src/betrieb.ts
+import { OHNE_SERVER } from '../../betrieb';
+---
+
+<h2>Adressvorschläge im Anfrageformular</h2>
+<p>
+  Tippen Sie im Feld „Straße und Hausnummer“ mindestens drei Zeichen, schickt mein Server diesen Suchtext an den Adressdienst Photon und
+  zeigt Ihnen passende Adressen. Photon betreibt die komoot GmbH, Kienberger Allee 4, 12529 Schönefeld. Dorthin geht nur der Suchtext. Ihre
+  IP-Adresse, die Kennung Ihres Browsers und Ihre übrigen Angaben gehen nicht mit. {
+    OHNE_SERVER
+      ? 'Den Suchtext speichert mein Server nicht.'
+      : 'Mein Server verwendet Suchtext und Vorschläge höchstens zehn Minuten lang aus dem Arbeitsspeicher wieder, damit er nicht zweimal fragen muss.'
+  } Die Adressdaten stammen von OpenStreetMap.
+</p>
+<p>
+  Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO. Mein berechtigtes Interesse ist, dass Sie weniger tippen müssen und die
+  Adresse stimmt. Die Adresse ist freiwillig. Lassen Sie das Feld leer, wird nichts an Photon geschickt.
+</p>

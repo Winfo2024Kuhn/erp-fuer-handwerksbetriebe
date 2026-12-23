@@ -1,0 +1,93 @@
+---
+/** Auftrag erteilen: Name, Bestätigung, Rechtshinweise. */
+import {
+  BESTAETIGUNG_TEXT_NACH,
+  BESTAETIGUNG_TEXT_VOR,
+  DATENSCHUTZ_STAND,
+  KNOPF_TEXT,
+  WEITER_TEXT,
+  formatiereStand,
+} from '../../lib/freigabe-recht';
+import { url } from '../../site';
+import Anruf from './Anruf.astro';
+
+interface Props {
+  label: string;
+  betrag: string | null;
+  aktion: string;
+  mitWahl: boolean;
+}
+const { label, betrag, aktion, mitWahl } = Astro.props;
+---
+
+<section class="auftrag" aria-labelledby="auftrag-titel">
+  <h2 id="auftrag-titel">Auftrag erteilen</h2>
+  <ol class="ablauf">
+    <li>{mitWahl ? 'Angebot prüfen und Auswahl treffen.' : 'Angebot prüfen.'}</li>
+    <li>Name eintragen und „{WEITER_TEXT}“ drücken.</li>
+    <li>Code aus der E-Mail eingeben und mit „{KNOPF_TEXT}“ abschließen.</li>
+  </ol>
+  <p class="klein">Bis zum letzten Schritt können Sie alles ändern oder abbrechen.</p>
+
+  <noscript>
+    <p class="meldung ist-fehler">Für die Online-Freigabe braucht Ihr Browser JavaScript. Sie können mich auch einfach anrufen.</p>
+  </noscript>
+
+  <form id="freigabe-formular" method="post" action={aktion} novalidate>
+    {/* Die Route baut den Bestätigungssatz für das ERP selbst und braucht dafür nur die Bezeichnung. */}
+    <input type="hidden" name="dokumentLabel" value={label} />
+
+    <div class="namen">
+      <div class="feld">
+        <label for="vorname">Vorname</label>
+        <input id="vorname" name="vorname" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="next" required maxlength="80" aria-describedby="vorname-fehler" />
+        <p class="feldfehler" id="vorname-fehler" hidden></p>
+      </div>
+      <div class="feld">
+        <label for="nachname">Nachname</label>
+        <input id="nachname" name="nachname" type="text" autocomplete="family-name" autocapitalize="words" spellcheck="false" enterkeyhint="done" required maxlength="80" aria-describedby="nachname-fehler" />
+        <p class="feldfehler" id="nachname-fehler" hidden></p>
+      </div>
+    </div>
+    <p class="klein">Wer den Auftrag erteilt, muss den Betrieb vertreten dürfen.</p>
+
+    <div class="haken">
+      <label>
+        <input type="checkbox" name="bestaetigung" value="true" required aria-describedby="bestaetigung-fehler" />
+        <span>{BESTAETIGUNG_TEXT_VOR}<strong>{label}</strong>{BESTAETIGUNG_TEXT_NACH}</span>
+      </label>
+      <p class="feldfehler" id="bestaetigung-fehler" hidden></p>
+    </div>
+
+    {betrag && <p class="auftrag-betrag"><span>Gesamtbetrag</span> <strong data-betrag aria-live="polite">{betrag}</strong></p>}
+
+    <p class="klein">
+      Mit „{KNOPF_TEXT}“ erteilen Sie im nächsten Schritt den Auftrag verbindlich. Wie ich Ihre Daten verarbeite, steht in der
+      <a href={url('datenschutz/')} target="_blank" rel="noopener">Datenschutzerklärung</a> (Stand {formatiereStand(DATENSCHUTZ_STAND)}).
+      Vertragssprache ist Deutsch. Der Vertragstext wird gespeichert, die Auftragsbestätigung bekommen Sie als PDF per E-Mail.
+    </p>
+
+    <button class="knopf" type="submit" id="weiter">{WEITER_TEXT}</button>
+    <p class="meldung ist-fehler" id="formular-fehler" role="alert" hidden></p>
+
+    <details>
+      <summary>Was bei der Freigabe gespeichert wird</summary>
+      <p>Damit Ihr Auftrag so belegbar ist wie eine Unterschrift auf Papier, werden zusammen gespeichert:</p>
+      <ul>
+        <li>Datum und Uhrzeit</li>
+        <li>die IP-Adresse, von der Sie freigeben</li>
+        <li>die Kennung Ihres Browsers</li>
+        <li>eine Prüfsumme (SHA-256) des Dokuments, an der jede spätere Änderung auffällt</li>
+        <li>dass der Code aus Ihrem E-Mail-Postfach eingegeben wurde</li>
+      </ul>
+      <p>Diese Daten dienen nur als Nachweis, nicht für Werbung.</p>
+    </details>
+  </form>
+
+  <p class="fragen">Fragen zum Angebot? <Anruf /></p>
+</section>
+
+<div class="bodenleiste" id="bodenleiste">
+  {betrag && <p><span>Gesamtbetrag</span> <strong data-betrag>{betrag}</strong></p>}
+  <button class="knopf" type="button" id="bodenleiste-knopf">Zur Freigabe</button>
+</div>

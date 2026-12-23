@@ -1,0 +1,290 @@
+---
+// Das eine Bedienbare: Tor breiter ziehen, die Kalkulation rechnet mit.
+import { BREITE, STUNDENSATZ, alsEuro, alsMeter, alsStunden, kalkuliere } from '../../scripts/rechner/kalkulation';
+import { FELD, torRechtecke } from '../../scripts/rechner/torflaeche';
+
+const k = kalkuliere(BREITE.start);
+const rund = (n: number) => Math.round(n * 100) / 100;
+---
+
+<section class="ziehtor auf-rose" data-ziehtor aria-labelledby="ziehtor-titel">
+  <div class="wrap kopfteil">
+    <h2 id="ziehtor-titel">Das Tor wird <span data-wort>breiter</span></h2>
+    <p class="nur-js">Ziehen Sie am rechten Pfosten, die Kalkulation rechnet mit.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="feld" data-feld>
+      <svg viewBox={`0 0 ${FELD.b} ${FELD.h}`} preserveAspectRatio="none" aria-hidden="true">
+        <g data-rechtecke>
+          {torRechtecke(BREITE.start).map((r) => <rect class={r.k} x={rund(r.x)} y={rund(r.y)} width={rund(r.b)} height={rund(r.h)} />)}
+        </g>
+      </svg>
+      <div class="griff nur-js" data-griff aria-hidden="true">
+        <span>
+          <svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="werkbank">
+    <div class="wrap">
+      <div class="regler nur-js">
+        <label for="torbreite">Torbreite</label>
+        <input id="torbreite" type="range" min={BREITE.min} max={BREITE.max} step={BREITE.schritt} value={BREITE.start} autocomplete="off" />
+      </div>
+      <dl class="zeiten">
+        <div>
+          <dt>Breite</dt>
+          <dd data-wert="breite">{alsMeter(k.breite)}</dd>
+        </div>
+        {
+          k.gaenge.map((g) => (
+            <div>
+              <dt>{g.name}</dt>
+              <dd data-wert={g.name}>{alsStunden(g.stunden)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <dl class="kosten">
+        <div>
+          <dt><span data-wert="stunden">{alsStunden(k.stunden)}</span> Arbeit zu {STUNDENSATZ} € je Stunde</dt>
+          <dd data-wert="arbeitskosten">{alsEuro(k.arbeitskosten)}</dd>
+        </div>
+        <div>
+          <dt>Material</dt>
+          <dd data-wert="material">{alsEuro(k.material)}</dd>
+        </div>
+        <div class="summe">
+          <dt>Arbeit und Material</dt>
+          <dd data-wert="summe">{alsEuro(k.summe)}</dd>
+        </div>
+      </dl>
+      <p class="erklaerung">
+        So kalkuliert das Programm: eine feste Grundzeit plus Zeit je Meter, getrennt nach Arbeitsgang. Die Zeiten lernt es aus Ihren abgeschlossenen Aufträgen.
+      </p>
+      <p class="hinweis">Demo-Zahlen, angelehnt an den Demo-Auftrag „Zaun und Hoftor, Familie Mustermann“. Kein Angebot.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { starteZiehtor } from '../../scripts/rechner/ziehtor';
+  const el = document.querySelector<HTMLElement>('[data-ziehtor]');
+  if (el) starteZiehtor(el);
+</script>
+
+<style>
+  .ziehtor {
+    padding-top: clamp(48px, 7svh, 104px);
+    overflow: clip;
+  }
+  h2 {
+    font-size: var(--step-display);
+    font-stretch: 62%;
+    line-height: 0.95;
+    word-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .kopfteil p {
+    margin-top: 14px;
+  }
+  h2 span {
+    font-stretch: 89%;
+  }
+  .erklaerung {
+    max-width: 58ch;
+  }
+  .nur-js {
+    display: none;
+  }
+  :global(.js) .nur-js {
+    display: revert;
+  }
+  .feld {
+    position: relative;
+    aspect-ratio: 624 / 160;
+    margin-top: clamp(24px, 4svh, 56px);
+  }
+  .feld > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* Klassen setzt auch scripts/rechner/ziehtor.ts */
+  .feld :global(.rahmen),
+  .feld :global(.stab) {
+    fill: #fff;
+  }
+  .feld :global(.blech) {
+    fill: var(--rose-dark);
+  }
+  .feld :global(.pfosten),
+  .feld :global(.band),
+  .feld :global(.schloss) {
+    fill: var(--tor-2);
+  }
+  .feld :global(.griff) {
+    fill: var(--tor-2);
+  }
+  div.griff {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  div.griff::before {
+    content: '';
+    position: absolute;
+    inset: 0 -36px;
+  }
+  div.griff span {
+    position: absolute;
+    left: -28px;
+    top: calc(50% - 44px);
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 88px;
+    border-radius: var(--radius);
+    background: var(--tor-2);
+    transition: transform var(--t-press) var(--ease-out);
+  }
+  div.griff svg {
+    width: 28px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  div.gefasst {
+    cursor: grabbing;
+  }
+  div.gefasst span {
+    transform: scale(0.95);
+  }
+
+  .werkbank {
+    padding-block: 14px clamp(40px, 5svh, 72px);
+    background: var(--weiss);
+    color: var(--ink);
+  }
+  .werkbank .wrap {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 14px 48px;
+  }
+  .regler {
+    grid-column: 1 / -1;
+  }
+  :global(.js) .regler.nur-js {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  input {
+    flex: 1;
+    height: 44px;
+    margin: 0;
+    background: none;
+    appearance: none;
+    cursor: pointer;
+  }
+  input::-webkit-slider-runnable-track {
+    height: 10px;
+    border-radius: 2px;
+    background: var(--ground-2);
+  }
+  input::-moz-range-track {
+    height: 10px;
+    border-radius: 2px;
+    background: var(--ground-2);
+  }
+  input::-webkit-slider-thumb {
+    width: 28px;
+    height: 36px;
+    margin-top: -13px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--rose);
+    appearance: none;
+  }
+  input::-moz-range-thumb {
+    width: 28px;
+    height: 36px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--rose);
+  }
+  dl {
+    font-variant-numeric: tabular-nums;
+  }
+  .zeiten {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    align-content: start;
+  }
+  .zeiten div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .zeiten dd {
+    font-size: var(--step-head);
+    font-stretch: 66%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .kosten {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+  }
+  .kosten div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .kosten dd {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .summe {
+    margin-top: 6px;
+    font-size: var(--step-lead);
+    font-weight: 750;
+  }
+  .hinweis {
+    color: var(--ink-soft);
+    font-size: var(--step-small);
+  }
+
+  @media (max-width: 860px) {
+    h2 span {
+      display: block;
+    }
+    .werkbank .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .feld {
+      aspect-ratio: 1.55;
+    }
+    div.griff span {
+      left: -22px;
+      width: 44px;
+    }
+    .zeiten {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

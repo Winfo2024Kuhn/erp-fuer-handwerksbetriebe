@@ -1,0 +1,73 @@
+---
+// Freiwillige Betreuung und der Weg für alle, die selbst installieren.
+import { GITHUB_URL, url } from '../../site';
+import { betreuung } from '../../data/einrichtung';
+import { euro, stundensatz } from '../../data/vergleich';
+---
+
+<section aria-labelledby="betreuung-titel">
+  <div class="wrap raster">
+    <h2 id="betreuung-titel" data-ein>Auf Wunsch bin ich auch danach da</h2>
+    <ul>
+      {betreuung.map((b) => <li data-ein="schub">{b}</li>)}
+    </ul>
+    <div class="text">
+      <p data-ein>
+        <strong>Freiwillig und jederzeit kündbar. Das Programm läuft auch ohne mich weiter.</strong> Ich schaue aus der Ferne nach Ihrem Programm, ohne dass ich
+        vorbeikommen muss. Den Zugang geben Sie frei und können ihn jederzeit wieder entziehen. Ihre Daten bleiben dabei auf Ihrem Rechner im Büro.
+      </p>
+      <p data-ein>
+        Abgerechnet wird nach Aufwand zu {euro(stundensatz)} pro Stunde oder als feste Monatspauschale, die wir nach der Größe Ihres Betriebs vereinbaren.
+        <a href={url('anfrage/?anliegen=betreuung')}>Betreuung anfragen</a>
+      </p>
+      <p data-ein>
+        Wer selbst installieren will: Die <a
+          target="_blank"
+          rel="noopener"
+          href={`${GITHUB_URL}/blob/main/deployment/docker-server/EINRICHTEN.md`}>Installationsanleitung<span class="sr"> (öffnet neuen Tab)</span></a
+        > liegt auf GitHub.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: var(--section);
+    background: var(--ground-2);
+  }
+  .raster {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(32px, 4vw, 64px) 48px;
+  }
+  h2 {
+    grid-column: 1 / -1;
+  }
+  .text {
+    display: grid;
+    gap: 18px;
+    align-content: start;
+    max-width: 54ch;
+    order: -1;
+  }
+  h2 {
+    order: -2;
+  }
+  ul {
+    display: grid;
+    gap: clamp(10px, 1vw, 16px);
+    align-content: start;
+  }
+  li {
+    font-size: var(--step-lead);
+    font-stretch: 84%;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  @media (max-width: 860px) {
+    .raster {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

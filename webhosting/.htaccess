@@ -1,0 +1,29 @@
+# Einstellungen fürs Hetzner-Webhosting (Apache)
+Options -Indexes
+# Die Platzhalterseite von Hetzner heißt index.htm und darf nicht vorgehen
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	# Immer https und ohne www. Greift erst, wenn das Zertifikat da ist und der Aufruf erkennbar über http kommt.
+	RewriteCond %{HTTP:X-Forwarded-Proto} =http
+	RewriteRule ^ https://handwerkerprogramm.com%{REQUEST_URI} [R=301,L]
+	RewriteCond %{HTTP_HOST} ^www\. [NC]
+	RewriteRule ^ https://handwerkerprogramm.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+	Header set X-Content-Type-Options nosniff
+	Header set X-Frame-Options SAMEORIGIN
+	Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	# Dateien in _astro tragen eine Prüfsumme im Namen und ändern sich nie.
+	<If "%{REQUEST_URI} =~ m#^/_astro/#">
+		Header set Cache-Control "public, max-age=31536000, immutable"
+	</If>
+</IfModule>
+
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>

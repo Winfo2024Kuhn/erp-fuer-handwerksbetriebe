@@ -1,0 +1,30 @@
+---
+/** Kopf der offenen Freigabe: welches Dokument, für wen, wie viel, wie lange gültig. */
+import type { FreigabeAnsicht } from '../../lib/freigabe-ansicht';
+
+interface Props {
+  ansicht: FreigabeAnsicht;
+}
+const { label, kunde, projekt, gueltigBis, betrag, variantenOffen } = Astro.props.ansicht;
+---
+
+<section class="kopf" aria-labelledby="titel">
+  <div class="breite">
+    <div class="kopf-titel">
+      <h1 id="titel">{label}</h1>
+      <p>Bitte prüfen Sie die Leistungen. Wenn alles passt, erteilen Sie den Auftrag direkt hier.</p>
+    </div>
+    <dl class="eckdaten">
+      {kunde && <div><dt>Für</dt><dd>{kunde}</dd></div>}
+      {projekt && <div><dt>Projekt</dt><dd>{projekt}</dd></div>}
+      {gueltigBis && <div><dt>Gültig bis</dt><dd>{gueltigBis}</dd></div>}
+      {betrag && (
+        <div class="eckdaten-betrag">
+          <dt>Gesamtbetrag</dt>
+          <dd data-betrag>{betrag}</dd>
+          {variantenOffen && <dd class="noch-offen" data-noch-offen>Noch offen, bitte Variante wählen</dd>}
+        </div>
+      )}
+    </dl>
+  </div>
+</section>

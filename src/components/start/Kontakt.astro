@@ -1,0 +1,96 @@
+---
+// Schluss: Das Tor steht offen, dahinter der Kontakt.
+import Telefon from '../Telefon.astro';
+import TorZeichnung from '../tor/TorZeichnung.astro';
+import { ANBIETER, GITHUB_URL, LINKEDIN_URL, url } from '../../site';
+---
+
+<section id="kontakt" aria-labelledby="kontakt-titel">
+  <div class="wrap">
+    <h2 id="kontakt-titel" data-ein>Reden wir über Ihren Betrieb</h2>
+    <div class="einfahrt">
+      <div class="tor"><TorZeichnung format="breit" /></div>
+      <div class="text">
+        <p data-ein>
+          Beantworten Sie ein paar kurze Fragen zu Ihrem Betrieb. Ich melde mich persönlich, und wir schauen gemeinsam, ob das Programm zu Ihnen passt.
+        </p>
+        <a class="btn btn-rose" href={url('anfrage/?anliegen=einrichtung')} data-ein>Jetzt Einrichtung anfragen</a>
+        <ul>
+          {
+            ANBIETER.telefonVerschluesselt && (
+              <li>
+                Anrufen: <Telefon />
+              </li>
+            )
+          }
+          <li>
+            <a target="_blank" rel="noopener" href={GITHUB_URL}>Quellcode auf GitHub<span class="sr"> (öffnet neuen Tab)</span></a> und <a
+              target="_blank"
+              rel="noopener"
+              href={LINKEDIN_URL}>LinkedIn<span class="sr"> (öffnet neuen Tab)</span></a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    background: var(--ground-2);
+    padding-top: var(--section);
+    overflow: clip;
+  }
+  h2 {
+    font-size: var(--step-display);
+    font-stretch: 62%;
+  }
+  .einfahrt {
+    display: grid;
+    align-items: center;
+    margin-top: clamp(32px, 5vw, 80px);
+  }
+  .tor,
+  .text {
+    grid-area: 1 / 1;
+  }
+  .text {
+    position: relative;
+    justify-self: center;
+    width: min(46ch, 52%);
+  }
+  .text p {
+    font-size: var(--step-lead);
+    line-height: 1.32;
+  }
+  .btn {
+    margin-block: 28px;
+  }
+  ul {
+    display: grid;
+    gap: 4px;
+  }
+  li {
+    overflow-wrap: anywhere;
+  }
+  li a,
+  li :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+  @media (max-width: 860px) {
+    .einfahrt {
+      row-gap: 48px;
+    }
+    .text {
+      grid-area: auto;
+      width: auto;
+      justify-self: start;
+    }
+    .tor {
+      grid-area: 2 / 1;
+    }
+  }
+</style>

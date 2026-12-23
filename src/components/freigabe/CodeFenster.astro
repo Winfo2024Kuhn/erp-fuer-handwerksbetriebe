@@ -1,0 +1,41 @@
+---
+/**
+ * Letzter Schritt: Code aus der E-Mail eingeben. Der Knopf hier gibt den Auftrag ab, deshalb trägt er
+ * die Beschriftung nach § 312j Abs. 3 BGB, und Dokument und Gesamtbetrag stehen direkt darüber.
+ */
+import { KNOPF_TEXT } from '../../lib/freigabe-recht';
+import Anruf from './Anruf.astro';
+
+interface Props {
+  label: string;
+  betrag: string | null;
+  aktion: string;
+}
+const { label, betrag, aktion } = Astro.props;
+---
+
+<dialog class="fenster" id="code-fenster" aria-labelledby="code-titel" aria-describedby="code-text" data-code-url={aktion}>
+  <form id="code-formular" novalidate>
+    <h2 id="code-titel">Code eingeben</h2>
+    <p id="code-text">Sie haben einen 6-stelligen Code per E-Mail bekommen.</p>
+
+    <div class="feld nur-offen">
+      <label for="code">6-stelliger Code</label>
+      <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required spellcheck="false" autocapitalize="off" enterkeyhint="done" aria-describedby="code-meldung" />
+    </div>
+    <p class="meldung" id="code-meldung" role="status"></p>
+
+    <dl class="fenster-summe nur-offen">
+      <div><dt>Dokument</dt><dd>{label}</dd></div>
+      {betrag && <div><dt>Gesamtbetrag</dt><dd data-betrag>{betrag}</dd></div>}
+    </dl>
+
+    <button class="knopf nur-offen" type="submit" id="code-bestaetigen">{KNOPF_TEXT}</button>
+    <Anruf class="knopf nur-gesperrt" id="code-anruf" vorsatz="Jetzt anrufen: " />
+    <div class="fenster-aktionen">
+      <button class="aktion nur-offen" type="button" id="code-neu" disabled>Neuen Code anfordern</button>
+      <button class="aktion" type="button" id="code-schliessen">Abbrechen</button>
+    </div>
+    <p class="klein nur-offen">Keine E-Mail da? Bitte sehen Sie auch im Spam-Ordner nach oder rufen Sie mich an: <Anruf /></p>
+  </form>
+</dialog>

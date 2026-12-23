@@ -1,0 +1,23 @@
+---
+/** Preisspalte. Mit Rabatt stehen Satz und durchgestrichener Listenpreis darüber. */
+import { formatiereEuro, formatiereProzent, listenpreisNetto, type FreigabePosition } from '../../lib/freigabe-positionen';
+
+interface Props {
+  position: FreigabePosition;
+  /** Zusätzliche Leistungen stehen als Aufpreis da („+ 320,00 €“). */
+  mitVorzeichen?: boolean;
+}
+const { position, mitVorzeichen = false } = Astro.props;
+const listenpreis = listenpreisNetto(position);
+---
+
+<span class="pos-preis">
+  {
+    listenpreis != null && (
+      <span class="pos-rabatt">
+        −{formatiereProzent(position.rabattProzent)} <s>{formatiereEuro(listenpreis)}</s>
+      </span>
+    )
+  }
+  <span>{formatiereEuro(position.gesamtpreisNetto, { mitVorzeichen })}</span>
+</span>

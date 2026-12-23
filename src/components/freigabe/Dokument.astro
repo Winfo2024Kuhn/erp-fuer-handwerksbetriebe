@@ -1,0 +1,42 @@
+---
+/** Das Angebot: Positionen mit Summe oder, bei älteren Freigaben ohne Positionen, das PDF. */
+import type { FreigabeAnsicht } from '../../lib/freigabe-ansicht';
+import { gruppiereFuerAnzeige } from '../../lib/freigabe-positionen';
+import PositionsListe from './PositionsListe.astro';
+import Summe from './Summe.astro';
+
+interface Props {
+  ansicht: FreigabeAnsicht;
+  pdf: string;
+}
+const { ansicht, pdf } = Astro.props;
+const dateiname = `${ansicht.label}.pdf`.replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, '-');
+---
+
+<section class="dokument" aria-labelledby="leistungen">
+  <div class="dokument-kopf">
+    <h2 id="leistungen">{ansicht.mitPositionen ? 'Leistungen' : 'Dokument'}</h2>
+    <div class="dokument-aktionen">
+      <a class="aktion" href={pdf} download={dateiname}>PDF speichern</a>
+      <a class="aktion" href={pdf} target="_blank" rel="noopener noreferrer">PDF öffnen<span class="nur-vorlesen"> (neuer Tab)</span></a>
+      <button class="aktion" type="button" id="drucken" data-pdf={pdf}>Drucken</button>
+    </div>
+  </div>
+
+  {
+    ansicht.mitPositionen ? (
+      <>
+        {ansicht.wahlHinweis && <p class="wahl-hinweis">{ansicht.wahlHinweis}</p>}
+        {ansicht.vortext && <div class="erp-text" set:html={ansicht.vortext} />}
+        <PositionsListe eintraege={gruppiereFuerAnzeige(ansicht.positionen)} />
+        {ansicht.nachtext && <div class="erp-text" set:html={ansicht.nachtext} />}
+        <Summe summe={ansicht.summe} mitWahl={ansicht.mitWahl} />
+      </>
+    ) : (
+      <>
+        <iframe class="pdf" id="pdf-rahmen" src={`${pdf}#view=FitH`} title={`${ansicht.label} als PDF`} />
+        <p class="pdf-hinweis">Wird das Dokument hier nicht angezeigt, öffnen Sie es bitte über „PDF öffnen“.</p>
+      </>
+    )
+  }
+</section>

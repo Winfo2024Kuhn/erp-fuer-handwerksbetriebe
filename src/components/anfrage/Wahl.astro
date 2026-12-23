@@ -1,0 +1,34 @@
+---
+/** Auswahl, bei der alle Möglichkeiten sofort zu sehen sind. Eine Antwort, mit `mehrere` beliebig viele. */
+import type { Feldname } from '../../lib/anfrage-daten';
+
+interface Props {
+  name: Feldname;
+  werte: Record<string, string>;
+  /** Kurze Erklärung je Wert. Damit steht jede Antwort in einer eigenen, breiten Zeile. */
+  erklaerung?: Record<string, string>;
+  /** Eigene Frage, oder mit `titelId` die Überschrift, die sie schon stellt. */
+  frage?: string;
+  titelId?: string;
+  mehrere?: boolean;
+}
+const { name, frage, titelId, werte, erklaerung, mehrere = false } = Astro.props;
+---
+
+<fieldset class="feld" data-feld={name} aria-labelledby={titelId} aria-describedby={`${name}-fehler`}>
+  {frage && <legend>{frage}</legend>}
+  <div class:list={['wahl', erklaerung && 'wahl-breit', mehrere && 'wahl-mehrere']}>
+    {
+      Object.entries(werte).map(([wert, text]) => (
+        <label>
+          <input type={mehrere ? 'checkbox' : 'radio'} name={name} value={wert} required={!mehrere} />
+          <span>
+            {text}
+            {erklaerung && <small>{erklaerung[wert]}</small>}
+          </span>
+        </label>
+      ))
+    }
+  </div>
+  <p class="feldfehler" id={`${name}-fehler`} hidden></p>
+</fieldset>

@@ -1,0 +1,47 @@
+---
+// Klammer um die sechs Funktionen. Jede hat ihre eigene Datei und ihren eigenen Aufbau.
+import Angebote from './Angebote.astro';
+import Bautagebuch from './Bautagebuch.astro';
+import Jahr from './Jahr.astro';
+import Nachkalkulation from './Nachkalkulation.astro';
+import Zeichnungen from './Zeichnungen.astro';
+import Zeiterfassung from './Zeiterfassung.astro';
+---
+
+<section id="funktionen" class="funktionen" aria-labelledby="funktionen-titel">
+  <div class="wrap intro">
+    <h2 id="funktionen-titel" data-ein>Von der Anfrage bis zur bezahlten Rechnung</h2>
+    <p data-ein>Ein Programm für Büro, Werkstatt und Baustelle. Knöpfe und Listen heißen so, wie man in der Werkstatt redet.</p>
+  </div>
+  <Nachkalkulation />
+  <Bautagebuch />
+  <Zeichnungen />
+  <Zeiterfassung />
+  <Angebote />
+  <Jahr />
+</section>
+
+<style>
+  .intro {
+    padding-block: var(--section) clamp(48px, 6vw, 96px);
+  }
+  h2 {
+    max-width: 14em;
+    font-size: var(--step-display);
+    font-stretch: 62%;
+  }
+  p {
+    max-width: 46ch;
+    margin-top: 28px;
+    font-size: var(--step-lead);
+    line-height: 1.32;
+  }
+  /* Überschriften der Funktionen sind Plakate, keine Zwischentitel */
+  .funktionen :global(h3) {
+    font-size: var(--step-head);
+    font-stretch: 68%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+</style>

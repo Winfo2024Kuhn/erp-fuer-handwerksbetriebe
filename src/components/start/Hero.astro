@@ -1,0 +1,352 @@
+---
+// Erster Abschnitt: Das Hoftor geht auf, dahinter stehen Laptop und Handy mit dem Programm.
+// Ohne Skript oder mit reduzierter Bewegung steht das Tor offen, die Geräte stehen davor, nichts ist angepinnt.
+import { url } from '../../site';
+import Handy from '../geraete/Handy.astro';
+import Laptop from '../geraete/Laptop.astro';
+import TorZeichnung from '../tor/TorZeichnung.astro';
+import { heroBild } from '../../data/hero';
+---
+
+<section class="hero" data-hero aria-labelledby="titel">
+  <div class="buehne" data-buehne>
+    <div class="text" data-hero-text>
+      <h1 id="titel">Kostenlose <span>Handwerkersoftware</span></h1>
+      <p>
+        Angebote, Rechnungen, Zeiten und Nachkalkulation in einem Programm, das ich als Metallbaumeister für den Betrieb meiner Familie gebaut habe.
+      </p>
+      <a class="btn btn-rose" href={url('anfrage/?anliegen=einrichtung')}>Einrichtung anfragen</a>
+    </div>
+    <div class="boden" data-hero-boden></div>
+    <figure>
+      <div class="torfeld" data-hero-torfeld>
+        <div class="tor" data-hero-tor>
+          <TorZeichnung format="breit" />
+          <TorZeichnung format="hoch" />
+          {/* Standbild des 3D-Tors, bis three.js geladen ist (scripts-torbild.mjs) */}
+          <picture class="stand">
+            <source media="(max-aspect-ratio: 1/1)" srcset={url('img/tor-hoch.webp')} width="1400" height="1105" />
+            <img src={url('img/tor-breit.webp')} width="2700" height="903" alt="" fetchpriority="high" />
+          </picture>
+        </div>
+      </div>
+      <div class="hof" data-hero-hof>
+        <div class="geraete" data-hero-geraete>
+          <div class="schatten"></div>
+          <div class="laptop" data-hero-laptop>
+            <Laptop>
+              <img
+                src={heroBild.pc}
+                srcset={heroBild.pcSrcset}
+                sizes={heroBild.sizes}
+                width="2880"
+                height="1800"
+                fetchpriority="high"
+                alt="Projekt „Neubau Wohnanlage“ im Handwerkerprogramm am PC: Brutto, Netto, Arbeitskosten, Material und Gewinn oben, darunter die Stunden je Arbeitsgang und Mitarbeiter"
+              />
+            </Laptop>
+          </div>
+          <div class="handy" data-hero-handy>
+            <Handy>
+              <video
+                data-hero-film
+                src={url('img/rundgang-mobil.mp4')}
+                poster={url('img/rundgang-mobil-poster.webp')}
+                width="1170"
+                height="2532"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="Kurzer Rundgang durch die Handy-App: ein Mitarbeiter stempelt auf ein Projekt"></video>
+            </Handy>
+          </div>
+        </div>
+      </div>
+      <figcaption data-hero-unterschrift>
+        <span>Alle Namen und Zahlen sind Demo-Daten.</span>
+        <button type="button" data-hero-filmknopf hidden>Film anhalten</button>
+      </figcaption>
+    </figure>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<script>
+  import { starteHero } from '../../scripts/tor/hero';
+  import { richteFilmEin } from '../../scripts/video';
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) {
+    const film = richteFilmEin(hero.querySelector('[data-hero-film]')!, hero.querySelector('[data-hero-filmknopf]')!);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) starteHero(hero, film);
+  }
+</script>
+
+<style>
+  .hero {
+    /* Seitenverhältnis der Gerätegruppe und des Tors */
+    --gruppe: 1.7;
+    --torseite: 2.289;
+    background: var(--weiss);
+    overflow-x: clip;
+  }
+  .buehne {
+    position: relative;
+    display: grid;
+    padding: clamp(16px, 2.6svh, 32px) var(--margin) 24px;
+    row-gap: clamp(20px, 3.4svh, 44px);
+    overflow: clip;
+  }
+  .text {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: clamp(12px, 2.2svh, 24px) 48px;
+  }
+  h1 {
+    grid-column: 1 / -1;
+    font-size: min(9.15vw, 17svh, 10.4rem);
+    font-stretch: 62%;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
+    word-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .text p {
+    max-width: 62ch;
+  }
+  .boden {
+    position: absolute;
+    inset: auto 0 0;
+    height: 150px;
+    background: var(--ground-2);
+  }
+  figure {
+    position: relative;
+    display: grid;
+    justify-items: center;
+  }
+  .torfeld,
+  .hof {
+    grid-area: 1 / 1;
+  }
+  .torfeld,
+  .tor {
+    width: 100%;
+    align-self: end;
+  }
+  .tor :global(.tz-hoch) {
+    display: none;
+  }
+  .hof {
+    align-self: end;
+    width: min(100%, 74svh * var(--gruppe), 1200px);
+    padding-bottom: 20px;
+  }
+
+  /* 100cqw = Breite der Gruppe */
+  .geraete {
+    position: relative;
+    aspect-ratio: var(--gruppe);
+    container-type: inline-size;
+  }
+  .geraete > * {
+    position: absolute;
+  }
+  .laptop {
+    left: 5.4cqw;
+    bottom: 0;
+    width: 78cqw;
+  }
+  .handy {
+    right: 1cqw;
+    bottom: -1.2cqw;
+    width: 19.4cqw;
+  }
+  .schatten {
+    inset: auto 0 -1.4cqw;
+    height: 3.2cqw;
+    border-radius: 50%;
+    background: var(--tor-2);
+    filter: blur(1.6cqw);
+    opacity: 0.38;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0 18px;
+    min-height: 44px;
+    margin-top: 12px;
+    color: var(--ink-soft);
+    font-size: var(--step-small);
+  }
+  button {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  canvas,
+  .stand {
+    display: none;
+  }
+
+  /* Hochkant: Handy vorn, Laptop dahinter angeschnitten */
+  @media (max-aspect-ratio: 1/1) {
+    .hero {
+      --gruppe: 0.57;
+      --torseite: 0.9636;
+    }
+    .text {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    h1 {
+      font-size: min(12.9vw, 11svh);
+    }
+    h1 span {
+      display: block;
+    }
+    .tor :global(.tz-breit) {
+      display: none;
+    }
+    .tor :global(.tz-hoch) {
+      display: block;
+    }
+    .laptop {
+      left: 2cqw;
+      bottom: 26cqw;
+      width: 200cqw;
+    }
+    .handy {
+      right: 5cqw;
+      bottom: 0;
+      width: 67cqw;
+    }
+    .schatten {
+      inset-inline: 20cqw 0;
+      height: 6cqw;
+      filter: blur(3cqw);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .hero {
+      height: 250svh;
+      overflow: visible;
+    }
+    :global(.js) .buehne {
+      position: sticky;
+      top: var(--kopf);
+      height: calc(100svh - var(--kopf));
+      grid-template-rows: auto minmax(0, 1fr);
+      padding-bottom: clamp(28px, 6svh, 64px);
+    }
+    :global(.js) figure {
+      position: static;
+      min-height: 0;
+      grid-template-rows: minmax(0, 1fr);
+    }
+    :global(.js) .torfeld {
+      height: 100%;
+      container-type: size;
+      display: grid;
+      place-items: end center;
+    }
+    :global(.js) .tor {
+      width: min(100cqw, 100cqh * var(--torseite));
+      position: relative;
+      transform-origin: 50% 40%;
+    }
+    /* Steht das Tor zu, zeigt das Standbild es. Sobald es sich ohne 3D bewegt, übernimmt die Zeichnung. */
+    :global(.js) .tor:not(.bewegt) :global(.tz) {
+      visibility: hidden;
+    }
+    :global(.js) .tor:not(.bewegt) .stand {
+      display: block;
+    }
+    /* Lage wie von scripts-torbild.mjs ausgegeben */
+    .stand img {
+      position: absolute;
+      left: -23.892%;
+      top: -3.759%;
+      width: 147.783%;
+      max-width: none;
+      height: auto;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      .stand img {
+        left: -28.212%;
+        top: -5.384%;
+        width: 156.425%;
+      }
+    }
+    :global(.js) .tor :global(.fluegel) {
+      transform: rotateY(0deg);
+    }
+    /* Hof hinter dem Tor. Das Skript gibt ihn vom Torausschnitt bis zur ganzen Bühne frei. */
+    :global(.js) .hof {
+      position: absolute;
+      grid-area: auto; /* sonst bezieht sich inset auf die Rasterzelle */
+      place-self: stretch;
+      inset: 0;
+      width: auto;
+      padding: 0;
+    }
+    :global(.js) .geraete {
+      --hoch: min(100svh - var(--kopf) - 84px, (100vw - 2 * var(--margin)) / var(--gruppe));
+      position: absolute;
+      bottom: 64px;
+      left: calc(50% - var(--hoch) * var(--gruppe) / 2);
+      width: calc(var(--hoch) * var(--gruppe));
+      transform-origin: 50% 100%;
+      /* Unsichtbar, bis das Skript sie hinter das Tor gestellt hat. Fällt es aus, erscheinen sie trotzdem. */
+      opacity: 0;
+      animation: geraete-notfalls 0s 4s forwards;
+    }
+    :global(.js) .torfeld {
+      position: relative;
+      z-index: 1;
+    }
+    :global(.js) figcaption {
+      position: absolute;
+      grid-area: auto;
+      z-index: 3;
+      inset: auto 0 6px;
+      margin: 0;
+      visibility: hidden;
+      opacity: 0;
+    }
+    :global(.js) canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease;
+    }
+    :global(.js) .hat-szene canvas {
+      opacity: 1;
+    }
+    :global(.js) .hat-szene .tor {
+      opacity: 0 !important;
+      transition: opacity 200ms ease 220ms;
+    }
+  }
+  @keyframes geraete-notfalls {
+    to {
+      opacity: 1;
+    }
+  }
+</style>

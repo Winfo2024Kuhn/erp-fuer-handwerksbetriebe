@@ -1,0 +1,38 @@
+---
+import '../styles/anfrage.css';
+import '../styles/anfrage-schritte.css';
+import Formular from '../components/anfrage/Formular.astro';
+import Telefon from '../components/Telefon.astro';
+import Base from '../layouts/Base.astro';
+import { turnstileSchluessel } from '../lib/umgebung';
+
+// Läuft auf dem Server, damit ein neuer Turnstile-Schlüssel ohne neues Bauen gilt.
+export const prerender = false;
+
+const turnstile = turnstileSchluessel()?.oeffentlich;
+if (turnstile) {
+  // Nur diese Seite darf etwas von Cloudflare laden.
+  // Die eigene Quelle muss mit, eine Angabe hier ersetzt Astros Vorgabe 'self'.
+  Astro.csp?.insertScriptResource("'self'");
+  Astro.csp?.insertScriptResource('https://challenges.cloudflare.com');
+  Astro.csp?.insertDirective('frame-src https://challenges.cloudflare.com');
+}
+---
+
+<Base
+  title="Einrichtung und Betreuung anfragen – Handwerkerprogramm"
+  description="Einrichtung, Betreuung oder Anpassung des Handwerkerprogramms anfragen. Marvin Kuhn antwortet persönlich. Nur für Betriebe und Selbstständige."
+  path="anfrage/"
+>
+  <div class="wrap anfrage">
+    <div class="anfrage-kopf">
+      <h1 id="anfrage-titel">Erzählen Sie von Ihrem Betrieb</h1>
+      <p class="anfrage-lead">Ein paar Angaben genügen. Ich lese jede Anfrage selbst und melde mich persönlich bei Ihnen.</p>
+      <p class="anfrage-betriebe">Mein Angebot richtet sich nur an Betriebe und Selbstständige, nicht an Privatpersonen.</p>
+      <p class="anfrage-direkt">
+        Lieber direkt? Rufen Sie an unter <Telefon />.
+      </p>
+    </div>
+    <Formular turnstile={turnstile} />
+  </div>
+</Base>

@@ -1,0 +1,121 @@
+---
+// Einrichtung in vier Schritten als Stahltreppe: Jede Stufe rückt weiter ein.
+import { ablauf, einstellungen } from '../../data/einrichtung';
+import { url } from '../../site';
+---
+
+<section id="einrichtung" class="abschnitt" aria-labelledby="einrichtung-titel">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="einrichtung-titel" data-ein>Ich richte es für Sie ein</h2>
+      <p data-ein>
+        Ich installiere das Programm in Ihrem Betrieb und stelle es auf Ihre Abläufe ein. Sie arbeiten danach gleich damit, ohne sich vorher durch Anleitungen zu
+        lesen.
+      </p>
+    </div>
+    <ol class="treppe">
+      {
+        ablauf.map((s) => (
+          <li data-ein="schub">
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="liste">
+      <div>
+        <h3 data-ein>Was ich für Sie einstelle</h3>
+        <a class="btn btn-rose" href={url('anfrage/?anliegen=einrichtung')} data-ein>Einrichtung anfragen</a>
+      </div>
+      <ul class="punkte">
+        {einstellungen.map((e) => <li data-ein>{e}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    background: var(--ground);
+    overflow: clip;
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 24px 48px;
+    align-items: end;
+  }
+  h2 {
+    font-size: var(--step-display);
+    font-stretch: 62%;
+  }
+  .treppe {
+    margin-top: clamp(56px, 7vw, 120px);
+  }
+  .treppe li {
+    position: relative;
+    width: calc(100% - var(--stufe) * 3);
+    padding: 24px 0 clamp(36px, 4vw, 64px);
+    --stufe: 13.5%;
+  }
+  /* Trittstufe */
+  .treppe li::before {
+    content: '';
+    display: block;
+    width: 62%;
+    height: 14px;
+    margin-bottom: 20px;
+    border-radius: 2px;
+    background: var(--tor);
+  }
+  .treppe li:nth-child(2) {
+    margin-left: var(--stufe);
+  }
+  .treppe li:nth-child(3) {
+    margin-left: calc(var(--stufe) * 2);
+  }
+  .treppe li:nth-child(4) {
+    margin-left: calc(var(--stufe) * 3);
+  }
+  .treppe li:nth-child(4)::before {
+    background: var(--rose);
+  }
+  .treppe h3 {
+    font-size: var(--step-head);
+    font-stretch: 68%;
+    line-height: 1;
+  }
+  .treppe p {
+    max-width: 56ch;
+    margin-top: 12px;
+  }
+  .liste {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: 24px 48px;
+    margin-top: clamp(40px, 5vw, 80px);
+  }
+  .btn {
+    margin-top: 28px;
+  }
+  .liste ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+  @media (max-width: 860px) {
+    .intro,
+    .liste {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .treppe li {
+      width: auto;
+      --stufe: 5.5vw;
+    }
+  }
+  @media (max-width: 600px) {
+    .liste ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

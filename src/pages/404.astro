@@ -1,13 +1,31 @@
 ---
-// Eigene Fehlerseite. GitHub Pages liefert sie bei unbekannten Adressen mit Status 404 aus.
+// Eigene Fehlerseite bei unbekannten Adressen.
 import Base from '../layouts/Base.astro';
+import TorZeichnung from '../components/tor/TorZeichnung.astro';
 import { url } from '../site';
 ---
 
 <Base title="Seite nicht gefunden – Handwerkerprogramm" description="Diese Seite gibt es nicht. Zurück zur Startseite des Handwerkerprogramms." path="404" noindex>
-  <article class="wrap legal">
-    <h1>Seite nicht gefunden</h1>
-    <p>Unter dieser Adresse gibt es keine Seite. Vielleicht hat sich ein Tippfehler eingeschlichen, oder der Link ist veraltet.</p>
-    <p><a class="btn btn-rose" href={url()}>Zur Startseite</a></p>
-  </article>
+  <section class="zu">
+    <div class="wrap">
+      <h1>Hier geht es nicht weiter</h1>
+      <p>Unter dieser Adresse gibt es keine Seite. Vielleicht hat sich ein Tippfehler eingeschlichen, oder der Link ist veraltet.</p>
+      <a class="btn btn-rose" href={url()}>Zur Startseite</a>
+      <div class="tor"><TorZeichnung format="breit" /></div>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .zu {
+    padding-top: clamp(48px, 7vw, 104px);
+    background: var(--weiss);
+  }
+  p {
+    max-width: 52ch;
+    margin: 24px 0 32px;
+  }
+  .tor {
+    margin-top: clamp(48px, 7vw, 96px);
+  }
+</style>

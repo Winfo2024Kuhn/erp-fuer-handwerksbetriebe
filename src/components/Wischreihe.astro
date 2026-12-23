@@ -1,0 +1,190 @@
+---
+// Die eine Wischreihe der Seite, für Handy und Tablet. Im Slot steht genau eine Liste, ihre Kinder sind die Felder.
+// Ab 1200 px löst sich die Hülle auf (display: contents), dann gilt nur noch der Stil des Abschnitts.
+// Stellschrauben des Abschnitts: --feld (Breite eines Felds), --raus (wie weit die Bahn über den Rand läuft).
+// Passen alle Felder nebeneinander, verschwindet die Steuerung. Ohne Skript lässt sich trotzdem wischen.
+interface Props {
+  /** Sagt Vorleseprogrammen, was hier liegt */
+  name: string;
+  /** Namen der Felder: ergibt Knöpfe über der Bahn statt der Schiene darunter */
+  felder?: string[];
+}
+const { name, felder } = Astro.props;
+---
+
+<div class="wischreihe" data-wischreihe>
+  {
+    felder && (
+      <div class="wahl" role="group" aria-label={`${name}, auswählen`}>
+        {felder.map((f, i) => (
+          <button type="button" data-wahl aria-current={i === 0 ? 'true' : undefined}>
+            {f}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <div class="bahn" data-bahn role="group" aria-label={name}><slot /></div>
+  {
+    !felder && (
+      <div class="steuer" data-steuer hidden>
+        <div class="schiene" aria-hidden="true">
+          <i data-block />
+        </div>
+        <button type="button" data-richtung="-1" aria-label={`${name}: zurück`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <button type="button" data-richtung="1" aria-label={`${name}: weiter`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  import { starteWischreihe } from '../scripts/wischreihe';
+  document.querySelectorAll<HTMLElement>('[data-wischreihe]').forEach(starteWischreihe);
+</script>
+
+{/* Bewusst schwach gewichtet: Der Stil des Abschnitts darf Liste und Felder umstellen */}
+<style is:global>
+  @media (max-width: 1199px) {
+    [data-bahn] > * {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      min-width: 100%;
+      padding-inline: var(--margin);
+    }
+    /* Das nächste Feld schaut immer ein Stück herein */
+    [data-bahn] > * > * {
+      flex: none;
+      width: var(--feld, calc(100cqw - 2 * var(--margin) - 22px));
+      scroll-snap-align: start;
+    }
+  }
+</style>
+
+<style>
+  .wischreihe,
+  .bahn {
+    display: contents;
+  }
+  .wahl,
+  .steuer {
+    display: none;
+  }
+
+  @media (max-width: 1199px) {
+    .wischreihe {
+      display: block;
+      container-type: inline-size;
+      margin-inline: calc(-1 * var(--raus, var(--margin)));
+    }
+    .bahn {
+      display: block;
+      overflow: auto hidden;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: var(--margin);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .bahn::-webkit-scrollbar {
+      display: none;
+    }
+    .bahn:focus-visible {
+      outline-offset: -3px;
+    }
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--ground-2);
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition:
+        transform var(--t-press) var(--ease-out),
+        background-color 180ms ease,
+        color 180ms ease;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .steuer:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-inline: var(--margin);
+    }
+    /* Laufschiene mit einem Stück Vierkantstahl, das mit dem Finger mitläuft */
+    .schiene {
+      flex: 1;
+      height: 6px;
+      margin-right: 16px;
+      overflow: clip;
+      border-radius: 1px;
+      background: var(--ground-3);
+    }
+    .schiene i {
+      display: block;
+      height: 100%;
+      border-radius: 1px;
+      background: var(--rose);
+    }
+    .steuer button {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+    }
+    .steuer button[aria-disabled='true'] svg {
+      opacity: 0.3;
+    }
+    svg {
+      width: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    :global(.js) .wahl {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-inline: var(--margin);
+    }
+    .wahl button {
+      padding: 6px 4px;
+      font-size: var(--step-small);
+      font-stretch: 84%;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .wahl button[aria-current] {
+      background: var(--ink);
+      color: #fff;
+    }
+  }
+  @media (min-width: 701px) and (max-width: 1199px) {
+    :global(.js) .wahl {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 340px) {
+    .wahl button {
+      font-stretch: 70%;
+    }
+  }
+</style>

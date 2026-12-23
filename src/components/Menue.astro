@@ -1,0 +1,108 @@
+---
+// Menü am Handy: klappt unter der Kopfzeile auf. Geht ohne Skript, das Skript schließt nur bequemer.
+const { links } = Astro.props as { links: { name: string; href: string }[] };
+---
+
+<details class="menue" data-menue>
+  <summary aria-label="Menü">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="oben" d="M3 8h18"></path>
+      <path class="unten" d="M3 16h18"></path>
+    </svg>
+  </summary>
+  <nav aria-label="Hauptnavigation">
+    {links.map((l) => <a href={l.href}>{l.name}</a>)}
+  </nav>
+</details>
+
+<script>
+  const menue = document.querySelector<HTMLDetailsElement>('[data-menue]');
+  if (menue) {
+    document.addEventListener('click', (e) => {
+      const ziel = e.target as Element;
+      if (menue.open && (!menue.contains(ziel) || ziel.closest('a'))) menue.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menue.open) return;
+      menue.open = false;
+      menue.querySelector('summary')!.focus();
+    });
+  }
+</script>
+
+<style>
+  .menue {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .menue {
+      display: block;
+      margin-right: -10px;
+    }
+  }
+  summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    list-style: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  svg {
+    width: 26px;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+  }
+  path {
+    transform-origin: center;
+    transition: transform var(--t-ui) var(--ease-out);
+  }
+  [open] .oben {
+    transform: translateY(4px) rotate(45deg);
+  }
+  [open] .unten {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+  nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    max-height: calc(100svh - var(--kopf));
+    padding: 8px var(--margin) 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--ground-2);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    font-size: var(--step-lead);
+    font-stretch: 84%;
+    font-weight: 750;
+    text-decoration: none;
+  }
+  a:active {
+    color: var(--rose-dark);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [open] nav {
+      animation: menue-auf 220ms var(--ease-out);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    path {
+      transition: none;
+    }
+  }
+  @keyframes menue-auf {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+</style>

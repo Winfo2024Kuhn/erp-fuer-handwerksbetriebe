@@ -135,7 +135,7 @@ const rund = (n: number) => Math.round(n * 100) / 100;
     inset: 0 auto 0 0;
     width: 0;
     cursor: grab;
-    touch-action: none;
+    touch-action: pan-y; /* hoch und runter scrollt weiter die Seite */
     user-select: none;
   }
   div.griff::before {
@@ -269,12 +269,25 @@ const rund = (n: number) => Math.round(n * 100) / 100;
     font-size: var(--step-small);
   }
 
+  /* Tablet hochkant */
   @media (max-width: 860px) {
-    h2 span {
-      display: block;
+    .feld {
+      aspect-ratio: 2.3;
+    }
+    .zeiten {
+      grid-column: 1 / -1;
     }
     .werkbank .wrap {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 40px;
+    }
+    .hinweis {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 700px) {
+    h2 span {
+      display: block;
     }
     .feld {
       aspect-ratio: 1.55;
@@ -283,8 +296,19 @@ const rund = (n: number) => Math.round(n * 100) / 100;
       left: -22px;
       width: 44px;
     }
+    .werkbank .wrap {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
     .zeiten {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .zeiten dt {
+      font-size: var(--step-small);
+      font-stretch: 90%;
+    }
+    .zeiten dd {
+      font-size: 1.875rem;
     }
   }
 </style>

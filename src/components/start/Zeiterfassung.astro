@@ -5,9 +5,9 @@ import Handy from '../geraete/Handy.astro';
 ---
 
 <article>
-  <div class="wrap raster">
-    <h3 data-ein>Zeiterfassung per Handy, auch ohne Netz</h3>
-    <div class="text">
+  <div class="wrap raster f-blatt">
+    <h3 class="f-titel" data-ein>Zeiterfassung per Handy, auch ohne Netz</h3>
+    <div class="text f-text f-ende">
       <p data-ein>
         Ihre Leute stempeln auf der Baustelle direkt auf Projekt und Arbeitsgang. Ohne Empfang speichert das Handy und gleicht später
         ab, es geht keine Stunde verloren.
@@ -18,7 +18,7 @@ import Handy from '../geraete/Handy.astro';
         <li data-ein>Monatsabschluss und Export für die Lohnabrechnung (DATEV)</li>
       </ul>
     </div>
-    <div class="handys">
+    <div class="handys f-schau f-anschnitt">
       <div data-ein>
         <Handy>
           <img
@@ -80,18 +80,18 @@ import Handy from '../geraete/Handy.astro';
   .handys > :nth-child(2) {
     margin-top: clamp(64px, 9vw, 150px);
   }
-  @media (max-width: 860px) {
-    .raster {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .text {
-      padding-bottom: 48px;
+  /* Als Feld der Wischreihe: das erste Handy groß und lesbar, das zweite schaut dahinter hervor */
+  @media (max-width: 1199px) {
+    .text p {
+      margin-bottom: 14px;
     }
     .handys {
-      grid-template-columns: 1.35fr 1fr;
-      justify-content: stretch;
-      height: 104vw;
-      min-height: 0;
+      grid-template-columns: repeat(2, 236px);
+      justify-content: start;
+      gap: 16px;
+    }
+    .handys > :nth-child(2) {
+      margin-top: 56px;
     }
   }
 </style>

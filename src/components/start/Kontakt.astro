@@ -80,17 +80,47 @@ import { ANBIETER, GITHUB_URL, LINKEDIN_URL, url } from '../../site';
     align-items: center;
     min-height: 32px;
   }
-  @media (max-width: 860px) {
+  @media (max-width: 1199px) {
+    li a,
+    li :global(a) {
+      min-height: 44px;
+    }
+  }
+  @media (min-width: 701px) and (max-width: 1000px) {
+    .text {
+      width: 58%;
+    }
+  }
+  /* Handy: Der Knopf steht in der offenen Einfahrt */
+  @media (max-width: 700px) {
     .einfahrt {
-      row-gap: 48px;
+      justify-items: center;
+      margin-top: 20px;
     }
     .text {
-      grid-area: auto;
-      width: auto;
+      display: contents;
+    }
+    .text p {
+      grid-area: 1 / 1;
       justify-self: start;
     }
     .tor {
       grid-area: 2 / 1;
+      width: 100%;
+      margin-top: 28px;
+    }
+    .btn {
+      position: relative;
+      grid-area: 2 / 1;
+      width: max-content;
+      margin-block: 28px 0;
+      padding-inline: 16px;
+      white-space: nowrap;
+    }
+    ul {
+      grid-area: 3 / 1;
+      justify-self: start;
+      margin-block: 16px 24px;
     }
   }
 </style>

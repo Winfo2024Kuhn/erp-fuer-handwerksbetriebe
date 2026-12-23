@@ -12,6 +12,31 @@ const misch = (a: number, b: number, t: number) => a + (b - a) * t;
 /** So viel näher kommt die Kamera mindestens. Ist die Bühne breiter als das Tor, noch näher, bis die Pfosten aus dem Bild sind. */
 const NAEHE = 1.42;
 
+/** Wann was passiert, als Anteil am Scrollweg. Der kurze Weg auf Touch-Geräten beginnt sofort und lässt keine leere Strecke. */
+type Takt = Record<'offen' | 'fahrt' | 'vor' | 'frei' | 'klapp' | 'dreh' | 'text' | 'zeigen' | 'torWeg', [number, number]>;
+const TAKT_GROSS: Takt = {
+  offen: [0.03, 0.7],
+  fahrt: [0.16, 0.8],
+  vor: [0.14, 0.76],
+  frei: [0.14, 0.46],
+  klapp: [0.12, 0.6],
+  dreh: [0.26, 0.74],
+  text: [0.04, 0.18],
+  zeigen: [0.76, 0.88],
+  torWeg: [0.55, 0.75],
+};
+const TAKT_TOUCH: Takt = {
+  offen: [0, 0.66],
+  fahrt: [0.1, 0.82],
+  vor: [0.06, 0.82],
+  frei: [0.08, 0.4],
+  klapp: [0.04, 0.5],
+  dreh: [0.14, 0.78],
+  text: [0.08, 0.34],
+  zeigen: [0.8, 0.92],
+  torWeg: [0.5, 0.75],
+};
+
 export function starteHero(hero: HTMLElement, film: Film) {
   const finde = <T extends Element>(s: string) => hero.querySelector<T>(s)!;
   const buehne = finde<HTMLElement>('[data-buehne]');
@@ -28,6 +53,7 @@ export function starteHero(hero: HTMLElement, film: Film) {
   const leinwand = finde<HTMLCanvasElement>('canvas');
   const fluegel = [...hero.querySelectorAll<HTMLElement>('.fluegel')];
   const hochkant = matchMedia('(max-aspect-ratio: 1/1)');
+  const klein = matchMedia('(max-width: 1199px)');
   const maus = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   let masse = messen();
@@ -68,10 +94,12 @@ export function starteHero(hero: HTMLElement, film: Film) {
 
   function zeichnen() {
     const { f, licht, breite, hoehe, format } = masse;
-    const offen = sanft(phase(p, 0.03, 0.7));
-    const fahrt = sanft(phase(p, 0.16, 0.8));
+    const takt = klein.matches ? TAKT_TOUCH : TAKT_GROSS;
+    const anteil = (name: keyof Takt) => phase(p, ...takt[name]);
+    const offen = sanft(anteil('offen'));
+    const fahrt = sanft(anteil('fahrt'));
     const naehe = misch(1, Math.max(NAEHE, (breite / licht.b) * 1.14), fahrt);
-    const vor = sanft(phase(p, 0.14, 0.76));
+    const vor = sanft(anteil('vor'));
 
     // Die Geräte stehen erst klein auf dem Hofboden hinter dem Tor
     const s0 = format === 'hoch' ? (licht.h * 0.86) / f.h : Math.min((licht.b * 0.92) / f.b, (licht.h * 0.94) / f.h);
@@ -82,26 +110,26 @@ export function starteHero(hero: HTMLElement, film: Film) {
     geraete.style.opacity = '1';
 
     // Zu sehen ist nur, was in der Toröffnung liegt, bis das Tor den Blick freigibt
-    const frei = sanft(phase(p, 0.14, 0.46));
+    const frei = sanft(anteil('frei'));
     const rand = [licht.y, breite - licht.x - licht.b, hoehe - licht.y - licht.h, licht.x].map((n) => `${n * (1 - frei)}px`);
     hof.style.clipPath = frei < 1 ? `inset(${rand.join(' ')})` : 'none';
     // Bodenlinie: erst knapp hinter dem Tor, am Ende unter den Geräten
     const linie = misch(hoehe - licht.y - licht.h + 14, hoehe * 0.17, vor);
     boden.style.transform = `translateY(${boden.offsetHeight - linie}px)`;
 
-    const klapp = 1 - sanft(phase(p, 0.12, 0.6));
+    const klapp = 1 - sanft(anteil('klapp'));
     deckel.style.transform = klapp > 0 ? `rotateX(${-58 * klapp}deg)` : 'none';
-    const dreh = 1 - sanft(phase(p, 0.26, 0.74));
+    const dreh = 1 - sanft(anteil('dreh'));
     const nah = f.b / 100;
     laptop.style.transform = `translate(${-m.x * 0.35 * nah}px, 0)`;
     const drehung = -34 * dreh + m.x * 3 * vor;
     handy.style.transform = `perspective(1400px) translate(${-m.x * 0.9 * nah}px, 0) rotateY(${drehung.toFixed(3)}deg)`;
 
-    const weg = phase(p, 0.04, 0.18);
+    const weg = anteil('text');
     text.style.opacity = String(1 - weg);
     text.style.transform = `translateY(${-56 * weg}px)`;
     text.style.visibility = weg === 1 ? 'hidden' : 'visible';
-    const zeigen = phase(p, 0.76, 0.88);
+    const zeigen = anteil('zeigen');
     unterschrift.style.opacity = String(zeigen);
     unterschrift.style.visibility = zeigen > 0 ? 'visible' : 'hidden';
     film.zeige(sichtbar && !document.hidden && p > 0.3);
@@ -110,7 +138,7 @@ export function starteHero(hero: HTMLElement, film: Film) {
     else {
       tor.classList.toggle('bewegt', offen > 0);
       tor.style.transform = `scale(${naehe})`;
-      tor.style.opacity = String(1 - phase(p, 0.55, 0.75));
+      tor.style.opacity = String(1 - anteil('torWeg'));
       fluegel.forEach((el, i) => (el.style.transform = `rotateY(${(i % 2 ? 100 : -100) * offen}deg)`));
     }
   }

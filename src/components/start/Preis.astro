@@ -10,7 +10,7 @@ const laengster = Math.max(...rechnung.map((r) => r.gespart + einrichtung));
 <section id="preis" class="abschnitt" aria-labelledby="preis-titel">
   <div class="wrap">
     <div class="preis">
-      <div>
+      <div class="angebot">
         <h2 id="preis-titel" data-ein>{euro(stundensatz)} pro Stunde</h2>
         <p class="gross" data-ein>
           Meist 5 Tage, bis alles eingerichtet ist, Ihre Mitarbeiter geschult sind und das Programm läuft. Das Programm selbst kostet nichts.
@@ -168,47 +168,93 @@ const laengster = Math.max(...rechnung.map((r) => r.gespart + einrichtung));
   .fuer-mich {
     margin-block: 32px 24px;
   }
-  @media (max-width: 860px) {
+  /* Tablet hochkant: Überschrift über beide Spalten, darunter Preis und Bedingungen nebeneinander */
+  @media (min-width: 701px) and (max-width: 1000px) {
+    .preis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto auto 1fr;
+      gap: 0 40px;
+      align-items: start;
+    }
+    .angebot {
+      display: contents;
+    }
+    .preis h2 {
+      grid-column: 1 / -1;
+    }
+    .preis .btn {
+      justify-self: start;
+    }
+    .bedingungen {
+      grid-area: 2 / 2 / span 2;
+      margin-top: 24px;
+    }
+  }
+  /* Handy: die drei Beispiele untereinander, damit man die Stäbe vergleichen kann */
+  @media (max-width: 700px) {
     .preis {
       grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
     }
+    .preis .btn,
+    .fuer-mich {
+      width: 100%;
+    }
+    /* Die Spaltennamen stehen in data-label an jedem Wert. Nur unsichtbar gemacht, wäre die Kopfzeile breiter als das Handy. */
     thead {
-      position: absolute;
-      clip-path: inset(50%);
+      display: none;
     }
     table,
-    tbody,
-    tr,
-    tbody th,
-    td {
+    tbody {
       display: block;
-      width: auto;
     }
     tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2px 16px;
       margin-bottom: 8px;
-      padding: 20px;
+      padding: 16px;
+      border-radius: var(--radius);
       background: var(--ground-2);
     }
     tbody th,
     td {
+      display: block;
       padding: 0;
     }
-    td {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-top: 10px;
+    tbody th {
+      grid-row: span 2;
     }
-    td::before {
-      content: attr(data-label);
+    tbody th span {
+      display: block;
+      margin-top: 2px;
+    }
+    td {
+      text-align: right;
+    }
+    td[data-label='Bezahlt nach'] {
+      font-size: var(--step-small);
+    }
+    td[data-label='Bezahlt nach']::before {
+      content: 'bezahlt nach ';
       font-weight: 400;
     }
     .spart {
+      grid-column: 1 / -1;
       width: auto;
+      margin-top: 10px;
+      text-align: left;
     }
     .spart::before {
-      font-size: var(--step-body);
+      content: attr(data-label);
+      float: right;
+      font-size: var(--step-small);
+      font-weight: 400;
+      line-height: 1.6;
+    }
+    .stab {
+      height: 24px;
+      margin-top: 8px;
     }
   }
 </style>

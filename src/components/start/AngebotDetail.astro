@@ -1,0 +1,96 @@
+---
+// Ausschnitt aus dem Dokumenteditor für Handy und Tablet: Positionen in lesbarer Größe, darunter das PDF.
+import { angebot } from '../../data/demo';
+---
+
+<div class="detail" data-ui>
+  {
+    angebot.positionen.map((p, i) => (
+      <p class="position">
+        <i>{i + 1}</i>
+        <b>{p.name}</b>
+        <span>{p.preis}</span>
+      </p>
+    ))
+  }
+  <p class="summe"><b>Gesamtsumme netto</b><span>{angebot.netto}</span></p>
+</div>
+<div class="blatt" data-ui>
+  <p class="titel">Angebot</p>
+  <p><b>Nettosumme</b><span>{angebot.netto}</span></p>
+  <p><b>Umsatzsteuer 19 %</b><span>{angebot.umsatzsteuer}</span></p>
+  <p class="brutto"><b>Gesamtsumme</b><span>{angebot.brutto}</span></p>
+</div>
+
+<style>
+  .detail {
+    display: grid;
+    gap: 8px;
+    padding: 8px;
+    border-radius: var(--radius);
+  }
+  p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  span {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .position {
+    padding: 8px;
+    border-radius: 2px;
+    background: #f8fafc;
+  }
+  .position b {
+    flex: 1;
+    font-stretch: 80%;
+    line-height: 1.2;
+  }
+  .position i {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius);
+    background: var(--rose-tint);
+    color: var(--rose-dark);
+    font-style: normal;
+    font-weight: 700;
+  }
+  .summe {
+    padding: 10px 12px;
+    border-radius: 2px;
+    background: var(--rose-tint);
+    color: var(--rose-dark);
+  }
+  .summe b {
+    font-stretch: 88%;
+  }
+  .summe span {
+    color: var(--ink);
+  }
+  /* Das fertige PDF schiebt sich darunter hervor */
+  .blatt {
+    margin: 12px 0 0 28px;
+    padding: 16px 16px 40px;
+  }
+  .blatt p + p {
+    margin-top: 8px;
+  }
+  .blatt b {
+    font-weight: 400;
+  }
+  .blatt .titel,
+  .blatt .brutto b {
+    font-weight: 700;
+  }
+  /* Am Handy steht daneben der längste Text, da reichen die Positionen */
+  @media (max-width: 700px) {
+    .blatt {
+      display: none;
+    }
+  }
+</style>

@@ -238,6 +238,49 @@ import { heroBild } from '../../data/hero';
     }
   }
 
+  /* Handy: das Telefon so groß, dass man es lesen kann, der Laptop schaut dahinter hervor */
+  @media (max-aspect-ratio: 1/1) and (max-width: 700px) {
+    .laptop {
+      left: -4cqw;
+      bottom: 27cqw;
+    }
+    .handy {
+      right: 1cqw;
+      width: 76cqw;
+    }
+    figcaption {
+      gap: 0 12px;
+      font-stretch: 82%;
+    }
+  }
+  @media (max-aspect-ratio: 1/1) and (max-width: 350px) {
+    figcaption {
+      gap: 0 8px;
+      font-stretch: 66%;
+    }
+  }
+  /* Tablet hochkant: ganzer Laptop, das Handy steht rechts davor */
+  @media (max-aspect-ratio: 1/1) and (min-width: 701px) {
+    .hero {
+      --gruppe: 0.78;
+    }
+    .btn {
+      justify-self: start;
+    }
+    .laptop {
+      left: 6cqw;
+      bottom: 56cqw;
+      width: 88cqw;
+    }
+    .handy {
+      right: 4cqw;
+      width: 47cqw;
+    }
+    .schatten {
+      inset-inline: 48cqw 0;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .hero {
       height: 250svh;
@@ -322,6 +365,7 @@ import { heroBild } from '../../data/hero';
       z-index: 3;
       inset: auto 0 6px;
       margin: 0;
+      padding-inline: var(--margin);
       visibility: hidden;
       opacity: 0;
     }
@@ -342,6 +386,12 @@ import { heroBild } from '../../data/hero';
     :global(.js) .hat-szene .tor {
       opacity: 0 !important;
       transition: opacity 200ms ease 220ms;
+    }
+  }
+  /* Auf Touch-Geräten öffnet ein kräftiger Wisch das Tor ganz */
+  @media (prefers-reduced-motion: no-preference) and (max-width: 1199px) {
+    :global(.js) .hero {
+      height: 175svh;
     }
   }
   @keyframes geraete-notfalls {

@@ -29,6 +29,11 @@ import { faqs } from '../../data/faq';
   }
 </section>
 
+<script>
+  // Am Handy schiebt eine offene Antwort die übrigen Fragen aus dem Bild
+  if (matchMedia('(max-width: 700px)').matches) document.querySelector<HTMLDetailsElement>('#fragen details[open]')?.removeAttribute('open');
+</script>
+
 <style>
   section {
     padding-top: var(--section);
@@ -117,6 +122,16 @@ import { faqs } from '../../data/faq';
     }
     details p {
       margin-left: 0;
+    }
+  }
+  @media (max-width: 700px) {
+    summary .wrap {
+      gap: 16px;
+      min-height: 64px;
+      padding-block: 14px;
+    }
+    .frage {
+      font-size: 1.1875rem;
     }
   }
 </style>

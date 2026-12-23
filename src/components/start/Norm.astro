@@ -69,9 +69,17 @@ import { url } from '../../site';
   .btn {
     margin-top: 28px;
   }
-  @media (max-width: 860px) {
+  @media (max-width: 700px) {
     .tafeln {
       grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-top: 28px;
+    }
+    .tafeln > div {
+      padding: 20px;
+    }
+    .drin {
+      gap: 20px;
     }
   }
 </style>

@@ -5,15 +5,15 @@ import { symbol } from '../../data/symbole';
 ---
 
 <article class="abschnitt">
-  <div class="wrap">
-    <div class="text">
-      <h3 data-ein>Bautagebuch vom Handy aus</h3>
-      <p data-ein>
+  <div class="wrap f-blatt">
+    <div class="text f-offen">
+      <h3 class="f-titel" data-ein>Bautagebuch vom Handy aus</h3>
+      <p class="f-text" data-ein>
         Fotos von der Baustelle, Fortschritt, Mängel: Ihre Leute halten alles mit dem Handy im Tagebuch des Projekts fest. Das Büro sieht es sofort, und bei
         Rückfragen vom Kunden ist alles mit Datum belegt.
       </p>
     </div>
-    <ul class="bleche">
+    <ul class="bleche f-schau">
       {
         eintraege.map((e) => (
           <li data-ui data-ein="stab">
@@ -41,9 +41,9 @@ import { symbol } from '../../data/symbole';
         ))
       }
     </ul>
-    <div class="unten">
+    <div class="unten f-offen">
       <p class="notiz">Nachgebaut aus der Handy-App, mit Demo-Daten</p>
-      <ul class="punkte">
+      <ul class="punkte f-text f-ende">
         <li data-ein>Fotos direkt mit der Handykamera oder aus der Galerie</li>
         <li data-ein>Einträge auch per Spracheingabe (mit den freiwilligen KI‑Funktionen)</li>
         <li data-ein>Fotos aus Website-Anfragen landen gleich mit im Tagebuch</li>
@@ -107,29 +107,45 @@ import { symbol } from '../../data/symbole';
     gap: 24px 48px;
     margin-top: 40px;
   }
-  @media (min-width: 861px) {
+  @media (min-width: 1200px) {
     /* Die Notiz rückt in den freien Platz unter dem ersten Blech */
     .unten .notiz {
       margin-top: -96px;
       max-width: 24ch;
     }
   }
-  @media (max-width: 860px) {
-    .text,
-    .unten {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  /* Als Feld der Wischreihe: Bleche hängen untereinander, jedes rückt weiter ein */
+  @media (max-width: 1199px) {
     .bleche {
       grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .bleche li {
+      padding: 14px 16px;
     }
     .bleche li:nth-child(n) {
       margin-top: 0;
     }
     .bleche li:nth-child(2) {
-      margin-left: 6vw;
+      margin-left: 16px;
     }
     .bleche li:nth-child(3) {
-      margin-left: 12vw;
+      margin-left: 32px;
+    }
+    .satz {
+      font-size: 1.125rem;
+    }
+    .wann + .satz,
+    .fotos {
+      margin-top: 8px;
+    }
+    .unten .notiz {
+      display: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .bleche li:nth-child(3) {
+      display: none;
     }
   }
 </style>

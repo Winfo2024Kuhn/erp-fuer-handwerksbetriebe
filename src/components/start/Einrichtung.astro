@@ -2,6 +2,7 @@
 // Einrichtung in vier Schritten als Stahltreppe: Jede Stufe rückt weiter ein.
 import { ablauf, einstellungen } from '../../data/einrichtung';
 import { url } from '../../site';
+import Wischreihe from '../Wischreihe.astro';
 ---
 
 <section id="einrichtung" class="abschnitt" aria-labelledby="einrichtung-titel">
@@ -13,6 +14,7 @@ import { url } from '../../site';
         lesen.
       </p>
     </div>
+    <Wischreihe name="Ablauf der Einrichtung">
     <ol class="treppe">
       {
         ablauf.map((s) => (
@@ -23,6 +25,7 @@ import { url } from '../../site';
         ))
       }
     </ol>
+    </Wischreihe>
     <div class="liste">
       <div>
         <h3 data-ein>Was ich für Sie einstelle</h3>
@@ -108,14 +111,55 @@ import { url } from '../../site';
     .liste {
       grid-template-columns: minmax(0, 1fr);
     }
-    .treppe li {
-      width: auto;
-      --stufe: 5.5vw;
+  }
+  /* Handy und Tablet: Die Stufen stoßen aneinander, beim Wischen steigt man die Treppe hinauf */
+  @media (max-width: 1199px) {
+    .treppe {
+      --feld: 264px;
+      gap: 0;
+      margin-top: 12px;
+    }
+    .treppe li:nth-child(n) {
+      width: var(--feld);
+      margin-left: 0;
+      padding: calc((4 - var(--nr)) * 26px) 0 0;
+    }
+    .treppe li:nth-child(1) {
+      --nr: 1;
+    }
+    .treppe li:nth-child(2) {
+      --nr: 2;
+    }
+    .treppe li:nth-child(3) {
+      --nr: 3;
+    }
+    .treppe li:nth-child(4) {
+      --nr: 4;
+    }
+    .treppe li::before {
+      width: 100%;
+      margin-bottom: 16px;
+      border-radius: 0;
+    }
+    .treppe h3,
+    .treppe p {
+      padding-right: 20px;
+    }
+    .treppe h3 {
+      font-size: 2rem;
+    }
+  }
+  /* Tablet quer: alle vier Stufen passen nebeneinander */
+  @media (min-width: 1000px) and (max-width: 1199px) {
+    .treppe {
+      --feld: calc((100cqw - 2 * var(--margin)) / 4);
+      margin-top: 56px;
     }
   }
   @media (max-width: 600px) {
     .liste ul {
       grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
     }
   }
 </style>

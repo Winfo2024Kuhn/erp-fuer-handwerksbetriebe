@@ -25,6 +25,19 @@ Laptop und Handy zeigen das Programm (Nutzerwunsch vom 23.12.2026, geht vor das 
 ## Bewegung
 Ein großer Moment: Das Tor geht auf, dahinter stehen Laptop und Handy und kommen nach vorn. Dazu gestaffelte Eintritte je Abschnitt (60–80 ms), Druckgefühl an jedem Knopf (scale 0.97, 140 ms). Bedienelemente unter 300 ms, `--ease-out`. Nur transform, opacity und clip-path. Bei reduzierter Bewegung steht das Tor offen, die Geräte stehen davor, nichts fährt. Dasselbe gilt ohne JavaScript. Ohne WebGL drehen sich gezeichnete Flügel.
 
+## Handy und Tablet
+Eigene Komposition, keine verkleinerte Desktop-Seite. Drei Bereiche: Handy bis 700 px, Tablet 701 bis 1199 px, Desktop ab 1200 px. Feinere Stufen (860, 1000 px) nur dort, wo ein Abschnitt sie braucht.
+
+- **Seite steht seitlich fest.** Nichts darf breiter sein als das Fenster. Zu breite Teile werden dort behoben, wo sie entstehen. `overflow-x: clip` auf `html` ist nur Absicherung, `hidden` ist tabu (bricht `position: sticky`). Unsichtbare Teile mit `display: none` oder `.sr` verstecken, nie nur mit `clip-path`: Sie behalten sonst ihre Breite.
+- **Seitwärts wischen** nur bei gleichrangigen Dingen und nur mit `src/components/Wischreihe.astro`: normales Scrollen mit Einrasten, das nächste Feld schaut herein, kein Autoplay. Darunter eine Schiene mit rosa Block, der mit dem Finger läuft, und zwei Knöpfe; oder Knöpfe mit den Namen der Felder darüber. Passen alle Felder nebeneinander, verschwindet die Steuerung. Preis und Anfrageknopf stehen nie nur in einer Wischreihe.
+- **Funktionen** liegen bis 1199 px als sechs gleich gebaute Blätter in einer Wischreihe: am Handy Überschrift, Ausschnitt, Text untereinander, am Tablet Text links, Ausschnitt rechts. Der Ausschnitt nimmt den Platz, den der Text übrig lässt, und wird unten abgeschnitten.
+- **Einrichtung** ist eine Treppe: Die Stufen stoßen aneinander, beim Wischen geht es hinauf. Quer am Tablet passen alle vier nebeneinander.
+- **Preisbeispiele** bleiben untereinander, damit man die Stäbe vergleichen kann.
+- **Ausschnitte statt Bildschirmfotos:** Ganze PC-Ansichten sind am Handy unlesbar. Stattdessen nachgebaute Ausschnitte (`[data-ui]`) mit denselben Demo-Daten.
+- **Tor:** Hochkant steht das Handy groß vorn, am Tablet der ganze Laptop dahinter. Der Scrollweg ist auf 175svh gekürzt, ein kräftiger Wisch öffnet das Tor.
+- **Schluss:** Am Handy steht der Anfrageknopf in der offenen Einfahrt.
+- **Bedienung:** Tippflächen ab 44 px, Fließtext ab 17 px, Nebensachen 15 px. „Anfragen“ bleibt in der Kopfzeile, unter 768 px klappen die Links als Menü auf. Was sich ziehen lässt, bekommt `touch-action: pan-y`, damit die Seite weiter scrollt. In einer Wischreihe fliegt kein Text herein, der Finger bewegt schon genug.
+
 ## Formulare
 Das Anfrageformular hat fünf Schritte mit je einer Frage oder einem Block, Fortschritt als Text und Balken. Der Kasten ist so hoch wie der längste Schritt, „Weiter“ bleibt an derselben Stelle. Wechsel 220 ms aus der Laufrichtung, bei Tastatur und reduzierter Bewegung nur Überblenden.
 
@@ -40,4 +53,5 @@ Native Dropdowns, Überzeile über Überschriften, Nummern 01/02/03, Verläufe, 
 - 2026-12-23: Neue Richtung „Hoftor“, ersetzt das bisherige helle Design komplett.
 - 2026-12-23 (Nutzerwunsch): Laptop und Handy stehen hinter dem Tor, Geräterahmen sind nicht mehr verboten.
 - 2026-12-23 (Nutzerwunsch): Die ganze Website ist hell. `--steel` und die dunkle Halle entfallen.
+- 2026-12-23 (Nutzerwunsch): Eigene Gestaltung für Handy und Tablet mit Wischreihen und Menü. Seitliches Wackeln behoben: Ursache war die nur unsichtbar gemachte Kopfzeile der Preistabelle, bei 320 px auch die Kopfzeile der Seite.
 - 2026-12-23 (Nutzerwunsch): Neues Vorschaubild zum Teilen, ersetzt das Bild der alten Website.

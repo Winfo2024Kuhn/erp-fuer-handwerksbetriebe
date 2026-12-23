@@ -54,3 +54,26 @@ export const dateien = [
   { logo: 'datei-excel', name: 'Kalkulation.xlsx', info: '28.9.2026 · Jonas Beispiel' },
   { logo: 'datei-pdf', name: 'Architektenplan.pdf', info: '20.9.2026' },
 ];
+
+// Angebot und Jahreszahlen wie auf den Bildschirmfotos dokumenteditor.webp und erfolgsanalyse.webp
+export const angebot = {
+  positionen: [
+    { name: 'Vordach Stahl/VSG 2,0 x 1,2 m', preis: '2.380,00 €' },
+    { name: 'Edelstahl-Handlauf Ø 42,4 mm', preis: '145,00 €' },
+  ],
+  netto: '2.525,00 €',
+  umsatzsteuer: '479,75 €',
+  brutto: '3.004,75 €',
+};
+export const jahr = {
+  gewinn: '13.175,60 €',
+  brutto: '131.459,60 €',
+  netto: '110.470,25 €',
+  arbeit: '62.919,65 €',
+  kosten: '97.294,65 €',
+  kunden: [
+    { name: 'Wohnbau Exempel GmbH', netto: '21.123,99 €', gewinn: '5.143,09 €' },
+    { name: 'Autohaus Platzhalter', netto: '7.812,00 €', gewinn: '192,60 €' },
+    { name: 'Anna Exempel', netto: '4.335,00 €', gewinn: '1.332,50 €' },
+  ],
+};

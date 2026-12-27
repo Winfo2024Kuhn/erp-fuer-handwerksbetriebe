@@ -1,0 +1,44 @@
+---
+// Bildschirmfoto über die volle Breite, bis 1199 px stattdessen der lesbare Ausschnitt aus dem Slot.
+import { url } from '../../site';
+const { bild, alt } = Astro.props as { bild: string; alt: string };
+---
+
+<div class="wrap">
+  <img
+    src={url(`img/${bild}.webp`)}
+    srcset={`${url(`img/${bild}-1280.webp`)} 1280w, ${url(`img/${bild}.webp`)} 2880w`}
+    sizes="96vw"
+    width="2880"
+    height="1800"
+    alt={alt}
+  />
+  <div class="nur-klein"><slot /></div>
+  <p class="notiz">Alle Namen und Zahlen sind Demo-Daten.</p>
+</div>
+
+<style>
+  .wrap {
+    padding-block: clamp(24px, 3vw, 48px);
+  }
+  img {
+    width: 100%;
+    aspect-ratio: 2;
+    border-radius: var(--radius);
+    object-fit: cover;
+    object-position: top;
+  }
+  .notiz {
+    margin-top: 14px;
+  }
+  .nur-klein {
+    max-width: 640px;
+    overflow: clip;
+    border-radius: var(--radius);
+  }
+  @media (max-width: 1199px) {
+    img {
+      display: none;
+    }
+  }
+</style>

@@ -8,7 +8,7 @@ export const faqs = [
   },
   {
     q: 'Kann ich damit Angebote kalkulieren?',
-    a: 'Ja. Ihre Leistungen legen Sie einmal im Leistungskatalog an, sortiert nach Kategorien wie Geländer oder Treppe, mit Einheit (Meter, Quadratmeter, Stück) und Stundensätzen je Arbeitsgang. Aus abgeschlossenen Aufträgen rechnet das Programm aus, wie lange eine Kategorie wirklich dauert: eine feste Grundzeit plus Zeit je Einheit, getrennt nach Fertigung, Montage und Planung. Diese Werte schlägt es beim nächsten Angebot vor. Nach dem Auftrag zeigt die Nachkalkulation, ob die Rechnung aufgegangen ist.',
+    a: 'Zum Teil. Ihre Leistungen legen Sie einmal im Leistungskatalog an, mit Einheit und festem Preis, und ziehen sie ins Angebot. Dazu schätzt das Programm die Stunden aus Ihren abgeschlossenen Aufträgen: eine feste Grundzeit plus Zeit je Meter, Quadratmeter oder Stück. Eine Leistung aus einzelnen Artikeln, Zuschnitt und Zeit durchrechnen kann es noch nicht. Nach dem Auftrag zeigt die Nachkalkulation, ob die Rechnung aufgegangen ist.',
   },
   {
     q: 'Eignet es sich als Rechnungsprogramm, zum Beispiel für Elektriker?',

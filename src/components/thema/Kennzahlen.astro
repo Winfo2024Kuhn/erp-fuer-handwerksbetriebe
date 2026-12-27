@@ -1,0 +1,48 @@
+---
+// Kennzahlen eines Projekts wie im PC-Programm, für Handy und Tablet.
+import { projekt } from '../../data/demo';
+---
+
+<div class="projekt" data-ui>
+  <p class="titel">{projekt.titel}</p>
+  <p>{projekt.kunde}</p>
+  <dl>
+    {
+      projekt.kennzahlen.map((z) => (
+        <div class:list={{ gut: z.gut }}>
+          <dt>{z.name}</dt>
+          <dd>{z.wert}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<style>
+  .projekt {
+    padding: 20px;
+  }
+  .titel {
+    font-size: 1.375rem;
+    font-weight: 750;
+  }
+  dl {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  dt {
+    color: var(--ink-soft);
+  }
+  dd {
+    font-weight: 700;
+  }
+  .gut dd {
+    color: var(--ok);
+  }
+</style>

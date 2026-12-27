@@ -1,7 +1,9 @@
 ---
-// Alle Fragen als Bänder in zwei Tönen. Frage links, Antwort rechts, öffnet ohne Skript.
+// Fragen (ohne Angabe die der Startseite) als Bänder in zwei Tönen. Frage links, Antwort rechts, öffnet ohne Skript.
 import { url } from '../../site';
 import { faqs } from '../../data/faq';
+
+const { liste = faqs } = Astro.props as { liste?: { q: string; a: string }[] };
 ---
 
 <section id="fragen" aria-labelledby="fragen-titel">
@@ -10,7 +12,7 @@ import { faqs } from '../../data/faq';
     <p data-ein>Ihre Frage ist nicht dabei? <a href={url('anfrage/?anliegen=sonstiges')}>Schreiben Sie mir</a>, ich antworte persönlich.</p>
   </div>
   {
-    faqs.map((f, i) => (
+    liste.map((f, i) => (
       <details open={i === 0}>
         <summary>
           <span class="wrap">

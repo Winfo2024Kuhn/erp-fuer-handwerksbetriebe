@@ -2,9 +2,9 @@
 import { GITHUB_URL, LINKEDIN_URL, absoluteUrl, type Release } from '../site';
 import { faqs } from './faq';
 
-export const title = 'Kostenlose Handwerkersoftware mit E-Rechnung und Kalkulation';
+export const title = 'Kostenlose Handwerkersoftware mit E-Rechnung und Zeiterfassung';
 export const description =
-  'Rechnungsprogramm mit E-Rechnung, Kalkulation, Zeiterfassung per Handy und Nachkalkulation. Kostenlos und Open Source, aus dem Metallbau. Einrichtung auf Wunsch.';
+  'Rechnungsprogramm mit E-Rechnung, Zeiterfassung per Handy, Bautagebuch und Nachkalkulation. Kostenlos und Open Source, aus dem Metallbau. Einrichtung auf Wunsch.';
 
 /** Erscheint unter dem Vorschaubild, wenn jemand den Link teilt. */
 export const teilen = {

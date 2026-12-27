@@ -1,10 +1,14 @@
 ---
 // Fuß jeder Seite: Rechtliches in einer Zeile, darunter der Name über die volle Breite.
+import { themen } from '../data/themen';
 import { GITHUB_URL, LINKEDIN_URL, url } from '../site';
 ---
 
 <footer class="fuss">
   <div class="wrap">
+    <nav aria-label="Für Metallbauer">
+      {themen.map((t) => <a href={url(t.pfad)}>{t.name}</a>)}
+    </nav>
     <nav aria-label="Rechtliches und Links">
       <a target="_blank" rel="noopener" href={GITHUB_URL}>GitHub<span class="sr"> (öffnet neuen Tab)</span></a>
       <a target="_blank" rel="noopener" href={LINKEDIN_URL}>LinkedIn<span class="sr"> (öffnet neuen Tab)</span></a>

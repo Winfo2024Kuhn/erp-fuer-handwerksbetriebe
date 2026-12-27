@@ -1,0 +1,12 @@
+---
+import AngebotDetail from '../components/start/AngebotDetail.astro';
+import Bildschirm from '../components/thema/Bildschirm.astro';
+import Thema from '../components/thema/Thema.astro';
+import { rechnung } from '../data/themen';
+---
+
+<Thema thema={rechnung}>
+  <Bildschirm bild="dokumenteditor" alt="Dokumenteditor: links die Positionen für Vordach und Handlauf, rechts die PDF-Vorschau">
+    <AngebotDetail />
+  </Bildschirm>
+</Thema>

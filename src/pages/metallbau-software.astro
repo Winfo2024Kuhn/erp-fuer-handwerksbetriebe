@@ -1,0 +1,12 @@
+---
+import Bildschirm from '../components/thema/Bildschirm.astro';
+import Kennzahlen from '../components/thema/Kennzahlen.astro';
+import Thema from '../components/thema/Thema.astro';
+import { metallbau } from '../data/themen';
+---
+
+<Thema thema={metallbau}>
+  <Bildschirm bild="projekt-nachkalkulation" alt="Projekt Zaun und Hoftor im Handwerkerprogramm: Arbeitskosten, Material und Gewinn, darunter die Stunden nach Tätigkeit">
+    <Kennzahlen />
+  </Bildschirm>
+</Thema>

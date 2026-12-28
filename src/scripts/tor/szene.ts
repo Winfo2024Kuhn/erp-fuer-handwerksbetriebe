@@ -40,6 +40,8 @@ export interface Stand {
   offen: number;
   /** 1 = Ausgangsabstand, größer = näher dran */
   naehe: number;
+  /** So weit steht die Tormitte rechts von der Bühnenmitte, in px */
+  versatz: number;
   mausX: number;
   mausY: number;
 }
@@ -190,7 +192,7 @@ export function baueSzene(leinwand: HTMLCanvasElement, mass: Tormass, pixelMax: 
       abstand = a.hoehe / pxJeMeter / (2 * Math.tan((BLICKWINKEL * Math.PI) / 360));
       augen = (a.tor.y + a.tor.h - a.hoehe / 2) / pxJeMeter;
     },
-    zeichnen({ offen, naehe, mausX, mausY }) {
+    zeichnen({ offen, naehe, versatz, mausX, mausY }) {
       if (!ansicht) return;
       links.rotation.y = -OEFFNUNG * offen;
       rechts.rotation.y = OEFFNUNG * offen;
@@ -199,7 +201,7 @@ export function baueSzene(leinwand: HTMLCanvasElement, mass: Tormass, pixelMax: 
       kamera.position.set(dx, Math.max(0.35, augen + dy), abstand / naehe);
       // Verschobenes Objektiv: Die Torebene bleibt stehen, nur die Tiefe wandert
       const k = pxJeMeter * naehe;
-      kamera.setViewOffset(ansicht.breite, ansicht.hoehe, -dx * k, (kamera.position.y - augen) * k, ansicht.breite, ansicht.hoehe);
+      kamera.setViewOffset(ansicht.breite, ansicht.hoehe, -dx * k - versatz, (kamera.position.y - augen) * k, ansicht.breite, ansicht.hoehe);
       renderer.render(welt, kamera);
     },
     weg() {

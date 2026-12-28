@@ -57,7 +57,7 @@ document.querySelector('.platz')!.append(geraete);
 const c = document.querySelector('canvas')!;
 const s = baueSzene(c, FORMATE.breit, ${DICHTE});
 s.anpassen({ breite: ${BREITE}, hoehe: ${HOEHE}, tor: ${JSON.stringify(TOR)} });
-s.zeichnen({ offen: 0.5, naehe: 1, mausX: 0, mausY: 0 });
+s.zeichnen({ offen: 0.5, naehe: 1, versatz: 0, mausX: 0, mausY: 0 });
 const bild = new Image();
 bild.src = c.toDataURL('image/png');
 bild.style.cssText = 'inset:0;width:100%;height:100%';

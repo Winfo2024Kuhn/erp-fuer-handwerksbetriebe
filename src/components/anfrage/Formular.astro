@@ -119,7 +119,8 @@ const anliegenText: Record<keyof typeof ANLIEGEN, string> = {
 
   <div class="erfolg" id="anfrage-erfolg" tabindex="-1" hidden>
     <h2>Danke, Ihre Anfrage ist da</h2>
-    <p>Ich sehe sie mir an und melde mich persönlich bei Ihnen, per E-Mail an <strong data-email></strong> oder telefonisch.</p>
+    <p data-erfolg="allgemein">Ich sehe sie mir an und melde mich persönlich bei Ihnen, per E-Mail an <strong data-email></strong> oder telefonisch.</p>
+    <p data-erfolg="demo" hidden>Ich schalte Ihre Demo frei und schicke Ihnen den Zugang per E-Mail an <strong data-email></strong>. Er gilt 30 Tage.</p>
     <p><a class="btn" href={url()}>Zur Startseite</a></p>
   </div>
 </div>

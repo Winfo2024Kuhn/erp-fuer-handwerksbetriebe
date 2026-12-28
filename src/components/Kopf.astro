@@ -4,7 +4,7 @@ import { url } from '../site';
 import Menue from './Menue.astro';
 
 const { start = false } = Astro.props as { start?: boolean };
-const links = ['Funktionen', 'Einrichtung', 'Preis', 'Fragen', 'Kontakt'].map((name) => {
+const links = ['Funktionen', 'Demo', 'Einrichtung', 'Preis', 'Fragen', 'Kontakt'].map((name) => {
   const anker = `#${name.toLowerCase()}`;
   return { name, href: start ? anker : url(anker) };
 });
@@ -68,7 +68,7 @@ const links = ['Funktionen', 'Einrichtung', 'Preis', 'Fragen', 'Kontakt'].map((n
       text-decoration-color: currentColor;
     }
   }
-  @media (max-width: 960px) {
+  @media (max-width: 1080px) {
     .wrap {
       gap: 18px;
     }
@@ -76,8 +76,9 @@ const links = ['Funktionen', 'Einrichtung', 'Preis', 'Fragen', 'Kontakt'].map((n
       font-stretch: 88%;
     }
     nav {
-      gap: 16px;
+      gap: 13px;
       font-size: var(--step-small);
+      font-stretch: 82%;
     }
   }
   @media (max-width: 767px) {

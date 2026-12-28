@@ -15,6 +15,10 @@ export const faqs = [
     a: 'Ja. Angebote, Auftragsbestätigungen, Abschlags- und Schlussrechnungen schreiben Sie auf Ihrem Briefpapier, als E-Rechnung nach EN 16931 (ZUGFeRD oder XRechnung). Offene Rechnungen sehen Sie auf einen Blick, Zahlungserinnerung und Mahnungen gehen auf Wunsch von selbst raus. Entstanden ist das Programm im Metallbau, die Abläufe passen aber genauso für Elektro, Schreinerei, Sanitär und Heizung.',
   },
   {
+    q: 'Kann ich das Programm vorher testen?',
+    a: 'Ja, kostenlos und ohne etwas zu installieren. Über das Anfrageformular fordern Sie einen Demo-Zugang an, ich schalte Ihre E-Mail-Adresse frei. Sie melden sich mit einem Code an, der an diese Adresse kommt, und probieren das Programm am PC und die Zeiterfassung am Handy aus. In der Demo arbeiten Sie mit erfundenen Kunden und Aufträgen. Bitte geben Sie keine echten Daten ein, denn auch andere Interessenten nutzen dieselbe Demo.',
+  },
+  {
     q: 'Was kostet das Programm?',
     a: 'Nichts. Das Programm ist Open Source und kostenlos, ohne Abo und ohne Gebühr pro Mitarbeiter. Geld kostet nur die Einrichtung, wenn ich sie für Sie übernehme: 80 € pro Stunde. Bis Stammdaten und Firmenformulare eingerichtet sind, Ihre Mitarbeiter geschult sind und das Programm einsatzbereit ist, dauert es meist 5 Tage, also rund 3.200 €, einmalig und ohne Abo. Anpassungen an Ihren Betrieb mache ich auf Wunsch zum selben Stundensatz. Wenn Sie möchten, betreue ich das Programm auch danach, freiwillig und jederzeit kündbar. Die Anfahrt in der Region Würzburg ist enthalten. Als Kleinunternehmer nach § 19 UStG berechne ich keine Umsatzsteuer.',
   },

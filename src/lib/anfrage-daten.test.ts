@@ -82,10 +82,17 @@ describe('mehrere Anliegen', () => {
     expect(service(anliegen)).toBe('Einrichtung, Betreuung, Anpassung');
   });
 
-  it('bleibt auch mit allen Anliegen in der Länge, die das ERP annimmt', () => {
-    const alle = Object.keys(ANLIEGEN).join(',');
-    expect(service(alle).length).toBeLessThanOrEqual(ERP_SERVICE_MAX);
-    for (const name of Object.values(ANLIEGEN)) expect(service(alle)).toContain(name);
+  it('kürzt zu viele Anliegen auf die Länge des ERP und nennt alle in der Nachricht', () => {
+    const { serviceTyp, nachricht } = baueErpAnfrage({ ...gut, anliegen: Object.keys(ANLIEGEN).join(',') }, nachweis);
+    expect(serviceTyp).toBe('Demo-Zugang, Einrichtung, Betreuung u. a.');
+    expect(serviceTyp.length).toBeLessThanOrEqual(ERP_SERVICE_MAX);
+    expect(nachricht).toContain(`Anliegen: ${Object.values(ANLIEGEN).join(', ')}\n`);
+  });
+
+  it('gibt die Bitte um einen Demo-Zugang ans ERP, ohne die Nachricht zu verlangen', () => {
+    expect(pruefeEingabe({ ...gut, anliegen: 'demo', nachricht: '' })).toEqual({});
+    expect(service('demo')).toBe('Demo-Zugang');
+    expect(baueErpAnfrage({ ...gut, anliegen: 'demo' }, nachweis).nachricht).not.toContain('Anliegen:');
   });
 
   it('will die Nachricht auch, wenn „Sonstiges“ nur eines von mehreren ist', () => {

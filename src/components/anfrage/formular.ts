@@ -80,9 +80,11 @@ function zeigeErfolg(email: string) {
   erfolg.focus({ preventScroll: true });
 }
 
-/** Bei „Sonstiges“ ist die Nachricht Pflicht, sonst freiwillig. */
-function passeNachrichtAn() {
-  const pflicht = brauchtNachricht(lies().anliegen);
+/** Bei „Sonstiges“ ist die Nachricht Pflicht, sonst freiwillig. Bei „Demo-Zugang“ steht bei der E-Mail, wofür sie gebraucht wird. */
+function passeAnliegenAn() {
+  const { anliegen } = lies();
+  form.querySelector<HTMLElement>('[data-demo-hinweis]')!.hidden = !anliegen.split(',').includes('demo');
+  const pflicht = brauchtNachricht(anliegen);
   huelle('nachricht').querySelector<HTMLElement>('.freiwillig')!.hidden = pflicht;
   eingaben('nachricht')[0].required = pflicht;
 }
@@ -91,7 +93,7 @@ function passeNachrichtAn() {
 // die der Browser von selbst einträgt: Manche melden nur `change`.
 function nachEingabe(e: Event) {
   const geaendert = (e.target as HTMLInputElement).name as Feldname;
-  if (geaendert === 'anliegen') passeNachrichtAn();
+  if (geaendert === 'anliegen') passeAnliegenAn();
   if (!FELDER.includes(geaendert)) return;
   const fehler = pruefeEingabe(lies());
   for (const name of FELDER) {
@@ -167,5 +169,5 @@ const wunsch = new URLSearchParams(location.search).get('anliegen');
 if (wunsch && Object.hasOwn(ANLIEGEN, wunsch) && !new FormData(form).get('anliegen')) {
   form.querySelector<HTMLInputElement>(`input[name="anliegen"][value="${wunsch}"]`)!.checked = true;
 }
-passeNachrichtAn();
-window.addEventListener('pageshow', passeNachrichtAn);
+passeAnliegenAn();
+window.addEventListener('pageshow', passeAnliegenAn);

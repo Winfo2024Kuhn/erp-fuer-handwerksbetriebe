@@ -1,0 +1,75 @@
+---
+// Demo-Zugang: erst ausprobieren, dann entscheiden. Der zweite und letzte Laptop der Seite.
+import { url } from '../../site';
+import Laptop from '../geraete/Laptop.astro';
+
+const bild = url('img/dokumenteditor.webp');
+---
+
+<section id="demo" class="abschnitt" aria-labelledby="demo-titel">
+  <div class="wrap raster">
+    <div class="text">
+      <h2 id="demo-titel" data-ein>Probieren Sie es erst selbst aus</h2>
+      <p data-ein>
+        In der Demo schreiben Sie Angebote und Rechnungen, sehen die Nachkalkulation und stempeln mit dem Handy. Kostenlos und ohne etwas zu
+        installieren, mit erfundenen Kunden und Aufträgen.
+      </p>
+      <p data-ein>
+        Sie fordern den Zugang über das Formular an, ich schalte Ihre E‑Mail-Adresse frei. Zum Anmelden bekommen Sie einen Code per E‑Mail.
+      </p>
+      <a class="btn btn-rose" href={url('anfrage/?anliegen=demo')} data-ein>Demo-Zugang anfordern</a>
+      <p class="notiz" data-ein>
+        Alle Interessenten nutzen dieselbe Demo, sie wird regelmäßig zurückgesetzt. Bitte geben Sie keine echten Daten ein.
+      </p>
+    </div>
+    <div class="geraet" data-ein>
+      <Laptop>
+        <img
+          src={bild}
+          srcset={`${url('img/dokumenteditor-1280.webp')} 1280w, ${bild} 2880w`}
+          sizes="(min-width: 1000px) 50vw, 90vw"
+          width="2880"
+          height="1800"
+          loading="lazy"
+          alt="Angebot im Handwerkerprogramm am PC schreiben"
+        />
+      </Laptop>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    background: var(--rose-tint);
+    overflow: clip;
+  }
+  .raster {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: 40px clamp(56px, 7vw, 120px);
+  }
+  .text {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+  }
+  .text p {
+    max-width: 50ch;
+  }
+  .btn {
+    margin-top: 10px;
+  }
+  .notiz {
+    font-size: var(--step-small);
+  }
+  /* Die Vorderkante des Laptops steht beiderseits 7 % über */
+  .geraet {
+    padding-inline: 6%;
+  }
+  @media (max-width: 999px) {
+    .raster {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -13,6 +13,11 @@ Gezogen mit taste-skill: `borrowed-category`, Seed 1201736232, `--keep palette`.
 ## Farbe
 Die Seite ist hell, passend zur Oberfläche des Programms (Nutzerwunsch vom 23.12.2026). Weiß, `--ground`, `--ground-2` und zartes Rose tragen die Flächen, auch in Kopf und Fuß. Dunkles Schiefer nur für Schrift, das Tor und kleine Details. Kräftiges Rose als ganze Fläche genau einmal: beim Ziehtor. Sonst nur für die Hauptaktion und kleine Marken. Kein dunkler Modus, keine Farbverläufe auf Flächen, kein Glühen. Werte in `src/styles/tokens.css`.
 
+## Erster Abschnitt
+Quer stehen zwei Spalten: links oben die Überschrift in zwei Zeilen, so breit wie die Spalte, links unten ein Satz und direkt darunter beide Knöpfe, rechts das hohe Hoftor. Die Mitte der linken Spalte bleibt leer. Text und Knöpfe stehen knapp über der Bodenlinie, auf der auch das Tor steht, die Kanten sind bündig mit der Kopfzeile. Beim Scrollen rückt das Tor in die Mitte und geht dabei auf. Ein Satz mit höchstens zwei Aussagen, mehr Text gehört in die Abschnitte darunter. Hochkant steht alles untereinander.
+
+Die Startseite nutzt nur das hohe Tor (`FORMATE.hoch`), das breite steht im Schluss, auf der 404-Seite und im Vorschaubild. Die Standbilder `tor-quer.webp` und `tor-hoch.webp` zeigen dasselbe Tor aus zwei Abständen. Ändern sich Torgröße oder Szene, `node scripts-torbild.mjs` laufen lassen und die Prozentwerte in `Hero.astro` übernehmen.
+
 ## Schrift
 Eine Familie, fünf Größen. Display: Gewicht 750–850, `font-stretch` 62–125 %, Laufweite höchstens −0.03em, Zeilenhöhe mindestens 0.95 (Umlaute). Text: 400/600, 100 % Breite, Zeilenhöhe 1.5. Keine Versalien-Etiketten, keine Schreibmaschinenschrift.
 
@@ -56,3 +61,4 @@ Native Dropdowns, Überzeile über Überschriften, Nummern 01/02/03, Verläufe, 
 - 2026-12-23 (Nutzerwunsch): Eigene Gestaltung für Handy und Tablet mit Wischreihen und Menü. Seitliches Wackeln behoben: Ursache war die nur unsichtbar gemachte Kopfzeile der Preistabelle, bei 320 px auch die Kopfzeile der Seite.
 - 2026-12-23 (Nutzerwunsch): Neues Vorschaubild zum Teilen, ersetzt das Bild der alten Website.
 - 2026-12-28 (Nutzerwunsch): Abschnitt „Demo“ auf zartem Rose zwischen „Außerdem dabei“ und „Einrichtung“, mit dem zweiten Laptop. Im ersten Abschnitt steht „Demo-Zugang anfordern“ als ruhiger zweiter Knopf neben der Hauptaktion.
+- 2026-12-28 (Nutzerwunsch): Erster Abschnitt neu aufgeteilt, zwei Spalten statt Überschrift über die volle Breite. Der Anfrageknopf steht links beim Satz statt allein rechts, der Satz ist halb so lang, das Tor steht hoch rechts und rückt beim Öffnen in die Mitte.

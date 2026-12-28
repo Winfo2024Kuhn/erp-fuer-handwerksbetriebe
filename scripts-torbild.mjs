@@ -13,7 +13,7 @@ const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/M
 const OBEN = 20;
 // Bühne wie bei 1440 × 900 und 390 × 844, seitlich breiter, damit der Schatten nicht abreißt
 const FORMATE = [
-  { name: 'breit', breite: 1800, hoehe: 836, tor: { x: 291, y: 254, b: 1218, h: 532 }, dichte: 1.5 },
+  { name: 'quer', breite: 1080, hoehe: 836, tor: { x: 201.6, y: 97.5, b: 676.8, h: 702.4 }, dichte: 2 },
   { name: 'hoch', breite: 560, hoehe: 780, tor: { x: 101, y: 358, b: 358, h: 371.5 }, dichte: 2.5 },
 ];
 
@@ -27,9 +27,9 @@ import { FORMATE } from ${JSON.stringify(resolve('src/scripts/tor/teile.ts'))};
 for (const f of ${JSON.stringify(FORMATE)}) {
   Object.defineProperty(window, 'devicePixelRatio', { value: f.dichte, configurable: true });
   const c = document.createElement('canvas');
-  const s = baueSzene(c, FORMATE[f.name], 4);
+  const s = baueSzene(c, FORMATE.hoch, 4);
   s.anpassen(f);
-  s.zeichnen({ offen: 0, naehe: 1, mausX: 0, mausY: 0 });
+  s.zeichnen({ offen: 0, naehe: 1, versatz: 0, mausX: 0, mausY: 0 });
   const p = document.createElement('p');
   p.id = f.name;
   p.textContent = c.toDataURL('image/png');

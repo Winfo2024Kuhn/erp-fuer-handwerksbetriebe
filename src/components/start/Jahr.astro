@@ -1,21 +1,15 @@
 ---
 // Funktion 6: Jahresauswertung, eng auf die Kundenliste zugeschnitten.
-import { url } from '../../site';
-import JahrDetail from './JahrDetail.astro';
+import Aufnahme from '../Aufnahme.astro';
 ---
 
 <article class="f-blatt">
-  <img
-    data-ein
-    src={url('img/erfolgsanalyse.webp')}
-    srcset={`${url('img/erfolgsanalyse-1280.webp')} 1280w, ${url('img/erfolgsanalyse.webp')} 2880w`}
-    sizes="100vw"
-    width="2880"
-    height="1800"
-    loading="lazy"
-    alt="Erfolgsanalyse mit Umsatz, Kosten und Gewinn im Jahr und den zehn stärksten Kunden"
-  />
-  <div class="nur-klein f-schau"><JahrDetail /></div>
+  <div class="ganz" data-ein>
+    <Aufnahme name="jahr" sizes="67vw" alt="Erfolgsanalyse mit Gewinn, Umsatz und Ausgaben im Jahr, dem aktuellen Monat und den stärksten Kunden" />
+  </div>
+  <div class="nur-klein f-schau">
+    <Aufnahme name="jahr-klein" sizes="(min-width: 701px) 48vw, 80vw" alt="Jahreszahlen 2026: Gewinn, Umsatz, Ausgaben, Einkauf, Löhne und feste Kosten" />
+  </div>
   <div class="text f-offen">
     <h3 class="f-titel" data-ein>Das Jahr auf einen Blick</h3>
     <p class="f-text f-ende" data-ein>
@@ -34,10 +28,6 @@ import JahrDetail from './JahrDetail.astro';
   }
   img {
     width: 100%;
-    height: 100%;
-    aspect-ratio: 1.42;
-    object-fit: cover;
-    object-position: 5% 100%;
   }
   .text {
     padding: clamp(40px, 4vw, 72px) var(--margin) clamp(40px, 4vw, 72px) clamp(28px, 4vw, 72px);
@@ -48,8 +38,11 @@ import JahrDetail from './JahrDetail.astro';
   }
   /* Als Feld der Wischreihe: Statt des ganzen Bildschirms ein lesbarer Ausschnitt */
   @media (max-width: 1199px) {
-    img {
+    .ganz {
       display: none;
+    }
+    img {
+      border-radius: var(--radius);
     }
     p {
       margin-top: 0;

@@ -5,6 +5,7 @@ import { url } from '../../site';
 import Handy from '../geraete/Handy.astro';
 import Laptop from '../geraete/Laptop.astro';
 import TorZeichnung from '../tor/TorZeichnung.astro';
+import { filme } from '../../data/aufnahmen';
 import { heroBild } from '../../data/hero';
 ---
 
@@ -38,11 +39,11 @@ import { heroBild } from '../../data/hero';
           <div class="laptop" data-hero-laptop>
             <Laptop>
               <img
-                src={heroBild.pc}
-                srcset={heroBild.pcSrcset}
+                src={heroBild.src}
+                srcset={heroBild.srcset}
                 sizes={heroBild.sizes}
-                width="2880"
-                height="1800"
+                width={heroBild.breite}
+                height={heroBild.hoehe}
                 fetchpriority="high"
                 alt="Projekt „Neubau Wohnanlage“ im Handwerkerprogramm am PC: Brutto, Netto, Arbeitskosten, Material und Gewinn oben, darunter die Stunden je Arbeitsgang und Mitarbeiter"
               />
@@ -52,10 +53,7 @@ import { heroBild } from '../../data/hero';
             <Handy>
               <video
                 data-hero-film
-                src={url('img/rundgang-mobil.mp4')}
-                poster={url('img/rundgang-mobil-poster.webp')}
-                width="1170"
-                height="2532"
+                {...filme.handy}
                 muted
                 loop
                 playsinline
@@ -67,7 +65,7 @@ import { heroBild } from '../../data/hero';
       </div>
       <figcaption data-hero-unterschrift>
         <span>Alle Namen und Zahlen sind Demo-Daten.</span>
-        <button type="button" data-hero-filmknopf hidden>Film anhalten</button>
+        <button type="button" class="filmknopf" data-hero-filmknopf hidden>Film anhalten</button>
       </figcaption>
     </figure>
     <canvas aria-hidden="true"></canvas>
@@ -209,17 +207,6 @@ import { heroBild } from '../../data/hero';
     margin-top: 12px;
     color: var(--ink-soft);
     font-size: var(--step-small);
-  }
-  button {
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    cursor: pointer;
   }
   canvas,
   .stand {

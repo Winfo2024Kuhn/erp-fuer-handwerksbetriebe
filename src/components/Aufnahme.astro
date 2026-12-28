@@ -1,0 +1,17 @@
+---
+// Echtes Bildschirmfoto aus dem Programm, aufgenommen von scripts/aufnahmen/bilder.mjs. Größen stehen in aufnahmen.json.
+import { aufnahme, type Name } from '../data/aufnahmen';
+
+interface Props {
+  name: Name;
+  alt: string;
+  sizes: string;
+  /** Steht im ersten Bildschirm: sofort laden */
+  sofort?: boolean;
+  [attribut: `data-${string}`]: string | undefined;
+}
+const { name, alt, sizes, sofort = false, ...rest } = Astro.props;
+const a = aufnahme(name);
+---
+
+<img src={a.src} srcset={a.srcset} sizes={sizes} width={a.breite} height={a.hoehe} loading={sofort ? undefined : 'lazy'} decoding="async" alt={alt} {...rest} />

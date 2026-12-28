@@ -21,7 +21,7 @@ interface Props {
 const { title, description, path = '', noindex = false, jsonLd, teilen = { titel: title, text: description } } = Astro.props;
 const canonical = absoluteUrl(path);
 // Entsteht mit scripts-vorschaubild.mjs
-const ogImage = absoluteUrl('img/teilen.jpg');
+const ogImage = absoluteUrl('img/teilen-2.jpg');
 const ogAlt = 'Kostenlose Handwerkersoftware: Vor einem offenen Hoftor stehen Laptop und Handy mit dem Handwerkerprogramm';
 const isHome = path === '';
 ---

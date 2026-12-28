@@ -28,4 +28,5 @@ WCAG 2.2 AA, volle Tastaturbedienung, reduzierte Bewegung, ohne JavaScript und o
 - 23.12.2026: Mac und Handy mit der App darauf gefallen ihm und sollen bleiben.
 - 23.12.2026: Helle Website, passend zur hellen Oberfläche des Programms.
 - 23.12.2026: Alle Wege führen zum Anfrageformular. Die E-Mail-Adresse steht nur in Impressum und Datenschutz und dort, wo das Formular ausfällt.
+- 28.12.2026: Nichts nachbauen, immer scharfe Bildschirmfotos und Filme aus dem Programm. Ausnahme: das Tor, das sich breiter ziehen lässt.
 - 23.12.2026: „Metallbauer“ steht bei den Gewerken ganz oben.

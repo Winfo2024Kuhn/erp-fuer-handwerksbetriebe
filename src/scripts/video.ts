@@ -6,10 +6,27 @@ export interface Film {
   zeige(sichtbar: boolean): void;
 }
 
+/**
+ * Browser verkleinern Filme ohne Glättung: Ist der Film viel größer als seine Fläche, fransen Buchstaben aus.
+ * Deshalb die kleinste Breite, die jeden Bildpunkt füllt, und AV1, wo der Browser es kann.
+ */
+export function waehleFilm(quelle: string, breiten: number[], punkte: number, av1: boolean): string {
+  const breite = breiten.find((b) => b >= punkte * 0.98) ?? breiten.at(-1);
+  return `${quelle}-${breite}.${av1 ? 'av1' : 'h264'}.mp4`;
+}
+
 export function richteFilmEin(video: HTMLVideoElement, knopf: HTMLButtonElement): Film {
   let angehalten = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let sichtbar = false;
-  const starte = () => void video.play().catch(() => {});
+  const starte = () => {
+    // offsetWidth: die Endgröße, auch solange die Geräte noch klein hinter dem Tor stehen
+    if (!video.src) {
+      const { quelle, breiten } = video.dataset;
+      const av1 = video.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably';
+      video.src = waehleFilm(quelle!, breiten!.split(',').map(Number), video.offsetWidth * devicePixelRatio, av1);
+    }
+    void video.play().catch(() => {});
+  };
   const beschrifte = () => (knopf.textContent = video.paused ? 'Film abspielen' : 'Film anhalten');
 
   knopf.hidden = false;

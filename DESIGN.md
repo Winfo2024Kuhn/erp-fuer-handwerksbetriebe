@@ -27,6 +27,13 @@ Ein Radius (4px), Kanten statt Kästen. Trennung durch Tonstufen und Raum, nicht
 ## Geräte
 Laptop und Handy zeigen das Programm (Nutzerwunsch vom 23.12.2026, geht vor das frühere Verbot von Geräterahmen). Gezeichnet in CSS (`src/components/geraete/`): schmaler Rand, Metall, kein Logo und kein Markenname. Sie stehen hinter dem Tor. Weiter unten darf das Handy bei Zeiterfassung und Bautagebuch wiederkommen, der Laptop höchstens noch einmal (vergeben: Abschnitt „Demo“). Andere Abschnitte zeigen die Oberfläche ohne Gerät.
 
+## Aufnahmen aus dem Programm
+Nichts nachgebaut (Nutzerwunsch vom 28.12.2026): Alles, was nach Programm aussieht, ist ein Bildschirmfoto oder Film aus der Demo. Einzige Ausnahme ist das Ziehtor mit seiner Rechnung. Aufgenommen wird mit `npm run bilder` und `npm run film` (`scripts/aufnahmen/`, Start der Demo steht in `demo.mjs`), eingebaut mit `Aufnahme.astro`.
+
+- **Scharf:** Jede Ansicht wird je Bildschirmdichte eigens fotografiert, verlustfrei. Filme liegen in mehreren Breiten vor, `video.ts` nimmt die kleinste passende: Browser verkleinern Filme ohne Glättung, ein zu großer Film franst aus. Geräte stehen am Ende ohne Drehung und Verschiebung.
+- **Angebote und Rechnungen** immer gespeichert und auf dem fertigen Briefbogen mit Logo und Fußzeile. Das Skript bricht ab, wenn der Bogen fehlt.
+- **Filme** sind stumm, laufen nur im Bild, haben „Film anhalten“ und stehen bei reduzierter Bewegung still.
+
 ## Bewegung
 Ein großer Moment: Das Tor geht auf, dahinter stehen Laptop und Handy und kommen nach vorn. Dazu gestaffelte Eintritte je Abschnitt (60–80 ms), Druckgefühl an jedem Knopf (scale 0.97, 140 ms). Bedienelemente unter 300 ms, `--ease-out`. Nur transform, opacity und clip-path. Bei reduzierter Bewegung steht das Tor offen, die Geräte stehen davor, nichts fährt. Dasselbe gilt ohne JavaScript. Ohne WebGL drehen sich gezeichnete Flügel.
 
@@ -38,7 +45,7 @@ Eigene Komposition, keine verkleinerte Desktop-Seite. Drei Bereiche: Handy bis 7
 - **Funktionen** liegen bis 1199 px als sechs gleich gebaute Blätter in einer Wischreihe: am Handy Überschrift, Ausschnitt, Text untereinander, am Tablet Text links, Ausschnitt rechts. Am Handy steht jeder Ausschnitt ganz da, überzählige Zeilen werden ausgeblendet statt angeschnitten. Nur das Handybild (`f-anschnitt`) läuft unten hinaus. Am Tablet füllt der Ausschnitt die Höhe des Blatts.
 - **Einrichtung** ist eine Treppe: Die Stufen stoßen aneinander, beim Wischen geht es hinauf. Quer am Tablet passen alle vier nebeneinander.
 - **Preisbeispiele** bleiben untereinander, damit man die Stäbe vergleichen kann.
-- **Ausschnitte statt Bildschirmfotos:** Ganze PC-Ansichten sind am Handy unlesbar. Stattdessen nachgebaute Ausschnitte (`[data-ui]`) mit denselben Demo-Daten.
+- **Ausschnitte statt ganzer Bildschirme:** Ganze PC-Ansichten sind am Handy unlesbar. Stattdessen echte Ausschnitte aus dem Programm, in der Größe aufgenommen, in der sie zu sehen sind.
 - **Tor:** Hochkant steht das Handy groß vorn, am Tablet der ganze Laptop dahinter. Der Scrollweg ist auf 175svh gekürzt, ein kräftiger Wisch öffnet das Tor.
 - **Schluss:** Am Handy steht der Anfrageknopf in der offenen Einfahrt.
 - **Bedienung:** Tippflächen ab 44 px, Fließtext ab 17 px, Nebensachen 15 px. „Anfragen“ bleibt in der Kopfzeile, unter 768 px klappen die Links als Menü auf. Was sich ziehen lässt, bekommt `touch-action: pan-y`, damit die Seite weiter scrollt. In einer Wischreihe fliegt kein Text herein, der Finger bewegt schon genug.
@@ -52,9 +59,10 @@ Keine Dropdowns von Browser oder Betriebssystem: kein `<select>`, kein `<datalis
 Native Dropdowns, Überzeile über Überschriften, Nummern 01/02/03, Verläufe, Glas, Karten mit Icon, Haarlinien als Schmuck, dunkle Abschnittsflächen, Emojis, Überschriften über mehr als zwei Zeilen.
 
 ## Vorschau beim Teilen
-`public/img/teilen.jpg` zeigt das offene Hoftor, davor Laptop und Handy, darüber die Überschrift der Startseite. Die Geräte stehen in der Mitte, damit sie auch im quadratischen Ausschnitt zu sehen sind.
+`public/img/teilen-2.jpg` zeigt das offene Hoftor, davor Laptop und Handy, darüber die Überschrift der Startseite. Die Geräte stehen in der Mitte, damit sie auch im quadratischen Ausschnitt zu sehen sind.
 
 ## Changelog
+- 2026-12-28 (Nutzerwunsch): Alle nachgebauten Ausschnitte durch echte Aufnahmen ersetzt, Handy-Film neu und in passender Größe, der Laptop im Abschnitt „Demo“ zeigt das Angebot auf dem Briefbogen als kurzen Film.
 - 2026-12-23: Neue Richtung „Hoftor“, ersetzt das bisherige helle Design komplett.
 - 2026-12-23 (Nutzerwunsch): Laptop und Handy stehen hinter dem Tor, Geräterahmen sind nicht mehr verboten.
 - 2026-12-23 (Nutzerwunsch): Die ganze Website ist hell. `--steel` und die dunkle Halle entfallen.

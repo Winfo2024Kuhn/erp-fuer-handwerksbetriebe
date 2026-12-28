@@ -1,12 +1,13 @@
 ---
-import AngebotDetail from '../components/start/AngebotDetail.astro';
+import Aufnahme from '../components/Aufnahme.astro';
 import Bildschirm from '../components/thema/Bildschirm.astro';
 import Thema from '../components/thema/Thema.astro';
 import { rechnung } from '../data/themen';
 ---
 
 <Thema thema={rechnung}>
-  <Bildschirm bild="dokumenteditor" alt="Dokumenteditor: links die Positionen für Vordach und Handlauf, rechts die PDF-Vorschau">
-    <AngebotDetail />
+  <Bildschirm bild="angebot" alt="Dokumenteditor: links die Positionen für Balkongeländer und Vordach, rechts die PDF-Vorschau">
+    <Aufnahme name="positionen" sofort sizes="min(92vw, 640px)" alt="Positionen im Angebot: Balkongeländer, Vordach, Montage vor Ort, Anfahrt und Kleinmaterial, jeweils mit Preis" />
+    <Aufnahme name="bogen" sizes="min(92vw, 640px)" alt="Das fertige Angebot als PDF auf dem Briefbogen der Firma, vom Logo bis zur Fußzeile mit Bankverbindung" />
   </Bildschirm>
 </Thema>

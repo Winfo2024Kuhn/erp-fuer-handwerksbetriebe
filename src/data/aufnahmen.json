@@ -1,0 +1,132 @@
+{
+  "projekt": {
+    "breite": 4320,
+    "hoehe": 2700,
+    "breiten": [
+      1440,
+      2880,
+      4320
+    ]
+  },
+  "angebot": {
+    "breite": 4320,
+    "hoehe": 2700,
+    "breiten": [
+      1440,
+      2880,
+      4320
+    ]
+  },
+  "handy-projekte": {
+    "breite": 1170,
+    "hoehe": 2532,
+    "breiten": [
+      780,
+      1170
+    ]
+  },
+  "handy-stundenkonto": {
+    "breite": 1170,
+    "hoehe": 2532,
+    "breiten": [
+      780,
+      1170
+    ]
+  },
+  "nachkalkulation": {
+    "breite": 2724,
+    "hoehe": 2370,
+    "breiten": [
+      1816,
+      2724
+    ]
+  },
+  "dateien": {
+    "breite": 2610,
+    "hoehe": 2742,
+    "breiten": [
+      1740,
+      2610
+    ]
+  },
+  "jahr": {
+    "breite": 3624,
+    "hoehe": 2901,
+    "breiten": [
+      2416,
+      3624
+    ]
+  },
+  "tagebuch-1": {
+    "breite": 1432,
+    "hoehe": 944,
+    "breiten": [
+      716,
+      1432
+    ]
+  },
+  "tagebuch-2": {
+    "breite": 1432,
+    "hoehe": 944,
+    "breiten": [
+      716,
+      1432
+    ]
+  },
+  "tagebuch-3": {
+    "breite": 1432,
+    "hoehe": 520,
+    "breiten": [
+      716,
+      1432
+    ]
+  },
+  "kennzahlen": {
+    "breite": 1332,
+    "hoehe": 246,
+    "breiten": [
+      888,
+      1332
+    ]
+  },
+  "stunden": {
+    "breite": 1158,
+    "hoehe": 969,
+    "breiten": [
+      772,
+      1158
+    ]
+  },
+  "positionen": {
+    "breite": 1317,
+    "hoehe": 1200,
+    "breiten": [
+      878,
+      1317
+    ]
+  },
+  "bogen": {
+    "breite": 1347,
+    "hoehe": 1905,
+    "breiten": [
+      898,
+      1347
+    ]
+  },
+  "dateien-klein": {
+    "breite": 1104,
+    "hoehe": 1600,
+    "breiten": [
+      552,
+      1104
+    ]
+  },
+  "jahr-klein": {
+    "breite": 1400,
+    "hoehe": 1752,
+    "breiten": [
+      700,
+      1400
+    ]
+  }
+}

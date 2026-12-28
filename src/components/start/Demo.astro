@@ -1,9 +1,10 @@
 ---
 // Demo-Zugang: erst ausprobieren, dann entscheiden. Der zweite und letzte Laptop der Seite.
+import { filme } from '../../data/aufnahmen';
 import { url } from '../../site';
+import Aufnahme from '../Aufnahme.astro';
 import Laptop from '../geraete/Laptop.astro';
 
-const bild = url('img/dokumenteditor.webp');
 ---
 
 <section id="demo" class="abschnitt" aria-labelledby="demo-titel">
@@ -24,19 +25,28 @@ const bild = url('img/dokumenteditor.webp');
     </div>
     <div class="geraet" data-ein>
       <Laptop>
-        <img
-          src={bild}
-          srcset={`${url('img/dokumenteditor-1280.webp')} 1280w, ${bild} 2880w`}
+        {/* Das Bild lädt erst in der Nähe, der Film legt sich darüber, sobald er läuft */}
+        <Aufnahme
+          name="angebot"
           sizes="(min-width: 1000px) 50vw, 90vw"
-          width="2880"
-          height="1800"
-          loading="lazy"
-          alt="Angebot im Handwerkerprogramm am PC schreiben"
+          alt="Angebot im Dokumenteditor: links die Positionen, rechts das fertige PDF auf dem Briefbogen der Firma"
         />
+        <video data-demo-film {...filme.angebot} muted loop playsinline preload="none" aria-hidden="true"></video>
       </Laptop>
+      <p class="unterschrift"><button type="button" class="filmknopf" data-demo-filmknopf hidden>Film anhalten</button></p>
     </div>
   </div>
 </section>
+
+<script>
+  import { richteFilmEin } from '../../scripts/video';
+  const film = document.querySelector<HTMLVideoElement>('[data-demo-film]');
+  const knopf = document.querySelector<HTMLButtonElement>('[data-demo-filmknopf]');
+  if (film && knopf) {
+    const steuerung = richteFilmEin(film, knopf);
+    new IntersectionObserver(([e]) => steuerung.zeige(e.isIntersecting), { threshold: 0.5 }).observe(film);
+  }
+</script>
 
 <style>
   section {
@@ -66,6 +76,15 @@ const bild = url('img/dokumenteditor.webp');
   /* Die Vorderkante des Laptops steht beiderseits 7 % über */
   .geraet {
     padding-inline: 6%;
+  }
+  video {
+    position: absolute;
+    inset: 0;
+  }
+  .unterschrift {
+    min-height: 44px;
+    margin-top: 12px;
+    text-align: center;
   }
   @media (max-width: 999px) {
     .raster {

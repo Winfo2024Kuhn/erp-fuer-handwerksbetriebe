@@ -73,7 +73,10 @@ function zeigeBlock(text: string, code?: string, alsMail = false) {
 function zeigeErfolg(email: string) {
   schritte.beende();
   const erfolg = document.querySelector<HTMLElement>('#anfrage-erfolg')!;
-  erfolg.querySelector('[data-email]')!.textContent = email;
+  // Wer nur die Demo möchte, bekommt den Zugang per E-Mail, sonst nichts.
+  const art = lies().anliegen === 'demo' ? 'demo' : 'allgemein';
+  for (const satz of erfolg.querySelectorAll<HTMLElement>('[data-erfolg]')) satz.hidden = satz.dataset.erfolg !== art;
+  for (const stelle of erfolg.querySelectorAll('[data-email]')) stelle.textContent = email;
   form.hidden = true;
   erfolg.hidden = false;
   erfolg.scrollIntoView({ block: 'center' });

@@ -16,7 +16,7 @@ export const faqs = [
   },
   {
     q: 'Kann ich das Programm vorher testen?',
-    a: 'Ja, kostenlos und ohne etwas zu installieren. Über das Anfrageformular fordern Sie einen Demo-Zugang an, ich schalte Ihre E-Mail-Adresse frei. Sie melden sich mit einem Code an, der an diese Adresse kommt, und probieren das Programm am PC und die Zeiterfassung am Handy aus. In der Demo arbeiten Sie mit erfundenen Kunden und Aufträgen. Bitte geben Sie keine echten Daten ein, denn auch andere Interessenten nutzen dieselbe Demo.',
+    a: 'Ja, kostenlos und ohne etwas zu installieren. Über das Anfrageformular fordern Sie einen Demo-Zugang an, ich schalte Ihre E-Mail-Adresse frei. Sie melden sich mit einem Code an, der an diese Adresse kommt, und probieren das Programm am PC und die Zeiterfassung am Handy aus. In der Demo arbeiten Sie mit erfundenen Kunden und Aufträgen. Die Demo gehört 30 Tage lang nur Ihnen, danach wird sie mit Ihren Eingaben gelöscht. Bitte geben Sie trotzdem keine echten Kundendaten ein.',
   },
   {
     q: 'Was kostet das Programm?',

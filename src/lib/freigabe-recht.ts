@@ -19,7 +19,7 @@
  */
 
 /** Fassung der Datenschutzerklärung (`/datenschutz/`), ISO-Datum. */
-export const DATENSCHUTZ_STAND = '2026-12-23';
+export const DATENSCHUTZ_STAND = '2026-12-28';
 
 /** Beschriftung des Knopfs, der die Annahme tatsächlich an das ERP schickt. */
 export const KNOPF_TEXT = 'Zahlungspflichtig beauftragen';

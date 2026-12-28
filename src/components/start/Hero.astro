@@ -15,7 +15,10 @@ import { heroBild } from '../../data/hero';
       <p>
         Angebote, Rechnungen, Zeiten und Nachkalkulation in einem Programm, das ich als Metallbaumeister für den Betrieb meiner Familie gebaut habe.
       </p>
-      <a class="btn btn-rose" href={url('anfrage/?anliegen=einrichtung')}>Einrichtung anfragen</a>
+      <div class="wege">
+        <a class="btn btn-rose" href={url('anfrage/?anliegen=einrichtung')}>Einrichtung anfragen</a>
+        <a class="btn" href={url('anfrage/?anliegen=demo')}>Demo-Zugang anfordern</a>
+      </div>
     </div>
     <div class="boden" data-hero-boden></div>
     <figure>
@@ -116,6 +119,17 @@ import { heroBild } from '../../data/hero';
   }
   .text p {
     max-width: 62ch;
+  }
+  .wege {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  @media (max-width: 480px) {
+    .wege {
+      display: grid;
+      justify-content: start;
+    }
   }
   .boden {
     position: absolute;

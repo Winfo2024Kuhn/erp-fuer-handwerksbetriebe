@@ -20,7 +20,7 @@ Eine Familie, fünf Größen. Display: Gewicht 750–850, `font-stretch` 62–12
 Ein Radius (4px), Kanten statt Kästen. Trennung durch Tonstufen und Raum, nicht durch Linien oder Schatten.
 
 ## Geräte
-Laptop und Handy zeigen das Programm (Nutzerwunsch vom 23.12.2026, geht vor das frühere Verbot von Geräterahmen). Gezeichnet in CSS (`src/components/geraete/`): schmaler Rand, Metall, kein Logo und kein Markenname. Sie stehen hinter dem Tor. Weiter unten darf das Handy bei Zeiterfassung und Bautagebuch wiederkommen, der Laptop höchstens noch einmal. Andere Abschnitte zeigen die Oberfläche ohne Gerät.
+Laptop und Handy zeigen das Programm (Nutzerwunsch vom 23.12.2026, geht vor das frühere Verbot von Geräterahmen). Gezeichnet in CSS (`src/components/geraete/`): schmaler Rand, Metall, kein Logo und kein Markenname. Sie stehen hinter dem Tor. Weiter unten darf das Handy bei Zeiterfassung und Bautagebuch wiederkommen, der Laptop höchstens noch einmal (vergeben: Abschnitt „Demo“). Andere Abschnitte zeigen die Oberfläche ohne Gerät.
 
 ## Bewegung
 Ein großer Moment: Das Tor geht auf, dahinter stehen Laptop und Handy und kommen nach vorn. Dazu gestaffelte Eintritte je Abschnitt (60–80 ms), Druckgefühl an jedem Knopf (scale 0.97, 140 ms). Bedienelemente unter 300 ms, `--ease-out`. Nur transform, opacity und clip-path. Bei reduzierter Bewegung steht das Tor offen, die Geräte stehen davor, nichts fährt. Dasselbe gilt ohne JavaScript. Ohne WebGL drehen sich gezeichnete Flügel.
@@ -55,3 +55,4 @@ Native Dropdowns, Überzeile über Überschriften, Nummern 01/02/03, Verläufe, 
 - 2026-12-23 (Nutzerwunsch): Die ganze Website ist hell. `--steel` und die dunkle Halle entfallen.
 - 2026-12-23 (Nutzerwunsch): Eigene Gestaltung für Handy und Tablet mit Wischreihen und Menü. Seitliches Wackeln behoben: Ursache war die nur unsichtbar gemachte Kopfzeile der Preistabelle, bei 320 px auch die Kopfzeile der Seite.
 - 2026-12-23 (Nutzerwunsch): Neues Vorschaubild zum Teilen, ersetzt das Bild der alten Website.
+- 2026-12-28 (Nutzerwunsch): Abschnitt „Demo“ auf zartem Rose zwischen „Außerdem dabei“ und „Einrichtung“, mit dem zweiten Laptop. Im ersten Abschnitt steht „Demo-Zugang anfordern“ als ruhiger zweiter Knopf neben der Hauptaktion.

@@ -17,7 +17,7 @@ const FENSTER_S = 900;
 const ANTWORTEN_JE_EMPFAENGER = 3;
 const ANTWORTEN_JE_STUNDE = 30;
 
-const ANLIEGEN = ['einrichtung' => 'Einrichtung', 'betreuung' => 'Betreuung', 'anpassung' => 'Anpassung', 'beratung' => 'Beratung', 'sonstiges' => 'Sonstiges'];
+const ANLIEGEN = ['demo' => 'Demo-Zugang', 'einrichtung' => 'Einrichtung', 'betreuung' => 'Betreuung', 'anpassung' => 'Anpassung', 'beratung' => 'Beratung', 'sonstiges' => 'Sonstiges'];
 const MITARBEITER = ['1' => 'Nur ich', '2-5' => '2 bis 5', '6-15' => '6 bis 15', '16+' => 'Mehr als 15'];
 /** Feld => Höchstlänge */
 const LAENGE = ['gewerk' => 100, 'programm' => 200, 'nachricht' => 4000, 'firma' => 200, 'vorname' => 100, 'nachname' => 100, 'email' => 255, 'telefon' => 50, 'strasse' => 150, 'plz' => 10, 'ort' => 100];

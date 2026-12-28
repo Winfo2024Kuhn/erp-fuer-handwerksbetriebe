@@ -4,6 +4,7 @@
  * (`AnfrageFunnelRequestDto`, beschrieben in docs/ANFRAGE_FUNNEL_SETUP.md des ERP).
  */
 export const ANLIEGEN = {
+  demo: 'Demo-Zugang',
   einrichtung: 'Einrichtung',
   betreuung: 'Betreuung',
   anpassung: 'Anpassung',
@@ -152,18 +153,27 @@ function anschrift({ strasse, plz, ort }: AnfrageEingabe): string {
   return `${strasse.replace(/\s*,\s*/g, ' ').trim()}, ${plz} ${ort}`.replace(/ {2,}/g, ' ');
 }
 
-/** Das ERP nimmt höchstens 50 Zeichen. Nur alle fünf Anliegen zusammen brauchen die enge Schreibweise. */
+/** Das ERP nimmt höchstens 50 Zeichen. Passen nicht alle Anliegen hinein, endet der Text mit „u. a.“. */
 export const ERP_SERVICE_MAX = 50;
-function serviceTyp(anliegen: string): string {
-  const namen = anliegenListe(anliegen).map((wert) => ANLIEGEN[wert as keyof typeof ANLIEGEN]);
+const UND_ANDERE = ' u. a.';
+const anliegenNamen = (anliegen: string) => anliegenListe(anliegen).map((wert) => ANLIEGEN[wert as keyof typeof ANLIEGEN]);
+
+function serviceTyp(namen: string[]): string {
   const text = namen.join(', ');
-  return text.length <= ERP_SERVICE_MAX ? text : namen.join('/');
+  if (text.length <= ERP_SERVICE_MAX) return text;
+  const passend = [...namen];
+  while (passend.join(', ').length + UND_ANDERE.length > ERP_SERVICE_MAX) passend.pop();
+  return passend.join(', ') + UND_ANDERE;
 }
 
 /** Baut den Auftrag ans ERP. Nur mit geprüfter Eingabe aufrufen. */
 export function baueErpAnfrage(e: AnfrageEingabe, nachweis: { ip: string; datenschutzStand: string }) {
   const mitarbeiter = MITARBEITER_LANG[e.mitarbeiter as keyof typeof MITARBEITER];
+  const namen = anliegenNamen(e.anliegen);
+  const service = serviceTyp(namen);
   const kopf = [
+    // Gekürzt fehlt im Titel etwas, dann steht die ganze Liste in der Nachricht.
+    service.endsWith(UND_ANDERE) && `Anliegen: ${namen.join(', ')}`,
     `Gewerk: ${e.gewerk}`,
     `Betriebsgröße: ${mitarbeiter}`,
     e.programm && `Heute im Einsatz: ${e.programm}`,
@@ -171,7 +181,7 @@ export function baueErpAnfrage(e: AnfrageEingabe, nachweis: { ip: string; datens
   const rechnungsAnschrift = anschrift(e);
 
   return {
-    serviceTyp: serviceTyp(e.anliegen),
+    serviceTyp: service,
     // Das ERP macht daraus den Titel, z. B. „Einrichtung - Metallbau, 6 bis 15 Mitarbeiter“.
     projektarten: [e.gewerk, mitarbeiter],
     nachricht: `${kopf.join('\n')}\n\n${e.nachricht}`.trim().slice(0, ERP_NACHRICHT_MAX),

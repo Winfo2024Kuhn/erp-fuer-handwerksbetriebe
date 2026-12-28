@@ -11,7 +11,7 @@ export const GET: APIRoute = () => {
 
 - [Startseite](${absoluteUrl()}): Funktionen, Preise der Einrichtung, häufige Fragen
 ${themen.map((t) => `- [${t.name}](${absoluteUrl(t.pfad)}): ${t.description}`).join('\n')}
-- [Anfrage](${absoluteUrl('anfrage/')}): Kontakt aufnehmen, Einrichtung, Betreuung oder Anpassung anfragen
+- [Anfrage](${absoluteUrl('anfrage/')}): Kontakt aufnehmen, Demo-Zugang, Einrichtung, Betreuung oder Anpassung anfragen
 - [Quellcode](${GITHUB_URL}): Lizenz AGPL v3
 
 ## Häufige Fragen

@@ -7,6 +7,7 @@
  */
 import Base from '../layouts/Base.astro';
 import { OHNE_SERVER } from '../betrieb';
+import DemoZugang from '../components/datenschutz/DemoZugang.astro';
 import EigenerServer from '../components/datenschutz/EigenerServer.astro';
 import Webhosting from '../components/datenschutz/Webhosting.astro';
 import Pflicht from '../components/Pflicht.astro';
@@ -40,9 +41,12 @@ import { ANBIETER, EMAIL, mailto } from '../site';
       Diese Website legt keine Cookies oder vergleichbaren Daten in Ihrem Browser ab. Es gibt keine Analyse- oder Werbedienste, keine
       Social-Media-Plugins und {!OHNE_SERVER && 'außer der Sicherheitsprüfung im Anfrageformular '}keine eingebetteten Inhalte Dritter. Schriften, Bilder und Videos liegen auf demselben
       Server wie die Seite. Ein Cookie-Hinweis ist deshalb nicht nötig.
+      Für die Demo unter einer eigenen Adresse gilt der Abschnitt „Demo-Zugang“.
     </p>
 
     {OHNE_SERVER ? <Webhosting /> : <EigenerServer />}
+
+    <DemoZugang />
 
     <h2>Kontakt per E-Mail oder Telefon</h2>
     <p>

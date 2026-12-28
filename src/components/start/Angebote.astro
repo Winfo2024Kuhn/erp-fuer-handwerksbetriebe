@@ -1,24 +1,25 @@
 ---
 // Funktion 5: Der Dokumenteditor über die volle Breite. Geht auf wie das Tor, links Positionen, rechts das PDF.
-import { url } from '../../site';
-import AngebotDetail from './AngebotDetail.astro';
+import Aufnahme from '../Aufnahme.astro';
 ---
 
 <article class="abschnitt">
   <div class="wrap f-blatt">
     <h3 class="f-titel" data-ein>Angebote und Rechnungen schreiben</h3>
     <div class="bild f-schau">
-    <img
-      data-ein="tor"
-      src={url('img/dokumenteditor.webp')}
-      srcset={`${url('img/dokumenteditor-1280.webp')} 1280w, ${url('img/dokumenteditor.webp')} 2880w`}
-      sizes="96vw"
-      width="2880"
-      height="1800"
-      loading="lazy"
-      alt="Dokumenteditor: links die Positionen eines Angebots, rechts die PDF-Vorschau"
-    />
-    <div class="nur-klein"><AngebotDetail /></div>
+      <div class="ganz" data-ein="tor">
+        <Aufnahme name="angebot" sizes="96vw" alt="Dokumenteditor: links die Positionen eines Angebots, rechts die PDF-Vorschau" />
+      </div>
+      <div class="nur-klein">
+        <Aufnahme
+          name="positionen"
+          sizes="(min-width: 701px) 48vw, 80vw"
+          alt="Positionen im Angebot: Balkongeländer 3.485,00 €, Vordach 2.376,00 €, Montage vor Ort 910,00 €, Anfahrt und Kleinmaterial 120,00 €"
+        />
+        <div class="bogen">
+          <Aufnahme name="bogen" sizes="(min-width: 701px) 48vw, 80vw" alt="Das fertige Angebot als PDF auf dem Briefbogen der Firma, mit Logo, Anschrift und Angebotsnummer" />
+        </div>
+      </div>
     </div>
     <div class="text f-offen">
       <p class="f-text" data-ein>
@@ -43,10 +44,7 @@ import AngebotDetail from './AngebotDetail.astro';
   }
   img {
     width: 100%;
-    aspect-ratio: 2;
     border-radius: var(--radius);
-    object-fit: cover;
-    object-position: top;
   }
   .text {
     display: grid;
@@ -61,8 +59,19 @@ import AngebotDetail from './AngebotDetail.astro';
     .bild {
       margin-block: 0;
     }
-    img {
+    .ganz {
       display: none;
+    }
+    .bogen {
+      margin-top: 8px;
+    }
+  }
+  /* Am Handy reicht der Briefkopf bis zur Überschrift „Angebot“ */
+  @media (max-width: 700px) {
+    .bogen img {
+      aspect-ratio: 450 / 240;
+      object-fit: cover;
+      object-position: top;
     }
   }
 </style>

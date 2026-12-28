@@ -1,7 +1,6 @@
 ---
-// Funktion 1: Projektansicht mit laufender Nachkalkulation, nachgebaut aus dem PC-Programm.
-import { projekt } from '../../data/demo';
-import { symbol } from '../../data/symbole';
+// Funktion 1: Projektansicht mit laufender Nachkalkulation, ein Bildschirmfoto aus dem PC-Programm. Handy und Tablet bekommen zwei lesbare Ausschnitte.
+import Aufnahme from '../Aufnahme.astro';
 ---
 
 <article>
@@ -18,57 +17,18 @@ import { symbol } from '../../data/symbole';
       </p>
     </div>
     <figure class="f-schau" data-ein="tor">
-      <div class="projekt" data-ui>
-        <div class="oben">
-          <div>
-            <p class="titel">{projekt.titel} <span>Offen</span></p>
-            <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d={symbol.person}></path></svg>{projekt.kunde}</p>
-            <p class="adresse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={symbol.ort}></path></svg>{projekt.adresse}</p>
-          </div>
-          <dl>
-            {
-              projekt.kennzahlen.map((z) => (
-                <div class:list={{ gut: z.gut }}>
-                  <dt>{z.name}</dt>
-                  <dd>{z.wert}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </div>
-        <div class="zeiten">
-          <p class="zeile gruppe"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={symbol.ordner}></path></svg>{projekt.gruppe.name}</span><b>{projekt.gruppe.stunden}</b><i>{projekt.gruppe.euro}</i></p>
-          {
-            projekt.arbeitsgaenge.map((g) => (
-              <>
-                <p class="zeile">
-                  <span class="gang">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d={symbol.hammer} />
-                    </svg>
-                    {g.name}
-                  </span>
-                  <b>{g.stunden}</b>
-                  <i>{g.euro}</i>
-                </p>
-                {g.leute.map((m) => (
-                  <p class="zeile person">
-                    <span>
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d={symbol.person} />
-                      </svg>
-                      {m.name}
-                    </span>
-                    <b>{m.stunden}</b>
-                    <i>{m.euro}</i>
-                  </p>
-                ))}
-              </>
-            ))
-          }
-        </div>
+      <div class="ganz">
+        <Aufnahme
+          name="nachkalkulation"
+          sizes="62vw"
+          alt="Projekt „Zaun Bauhof Musterdorf“ am PC: Brutto, Netto, Arbeitskosten, Material und Gewinn, darunter die gebuchten Stunden je Arbeitsgang und Mitarbeiter"
+        />
       </div>
-      <figcaption class="notiz">Nachgebaut aus dem PC-Programm, mit Demo-Daten</figcaption>
+      <div class="nur-klein teile">
+        <Aufnahme name="kennzahlen" sizes="(min-width: 701px) 48vw, 80vw" alt="Arbeitskosten 8.766,81 €, Material 3.060,00 €, Gewinn 3.643,19 €" />
+        <Aufnahme name="stunden" sizes="(min-width: 701px) 48vw, 80vw" alt="Gebuchte Stunden für die Zaunanlage: Montage und Oberfläche, je Mitarbeiter mit Kosten" />
+      </div>
+      <figcaption class="notiz">Aus dem PC-Programm, mit Demo-Daten</figcaption>
     </figure>
   </div>
 </article>
@@ -105,91 +65,18 @@ import { symbol } from '../../data/symbole';
   figcaption {
     margin-top: 14px;
   }
-  .projekt {
+  .ganz img {
+    width: 100%;
     border-radius: var(--radius) 0 0 var(--radius);
-    font-size: clamp(0.9375rem, 0.4rem + 0.75vw, 1.25rem);
   }
-  .oben {
-    display: grid;
-    gap: 1.6em;
-    padding: 2em 2em 1.8em;
+  .teile img {
+    width: 100%;
+    border-radius: var(--radius);
   }
-  .oben p {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    margin-top: 0.35em;
-    color: #475569;
+  .teile img + img {
+    margin-top: 8px;
   }
-  .oben .titel {
-    margin: 0 0 0.4em;
-    color: var(--ink);
-    font-size: 1.6em;
-    font-weight: 750;
-    line-height: 1.1;
-  }
-  .titel span {
-    padding: 0.2em 0.7em;
-    border-radius: 99px;
-    background: #fef9c3;
-    color: #854d0e;
-    font-size: 0.55em;
-  }
-  dl {
-    display: grid;
-    grid-template-columns: repeat(5, auto);
-    justify-content: space-between;
-    gap: 1em;
-  }
-  dt {
-    color: #475569;
-    font-size: 0.875em;
-  }
-  dd {
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .gut dd {
-    color: var(--ok);
-  }
-  .zeiten {
-    padding: 0.8em 2em 1.6em;
-    background: #f8fafc;
-  }
-  .zeile {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 6em 7.5em;
-    align-items: center;
-    padding-block: 0.5em;
-    text-align: right;
-  }
-  .zeile span {
-    display: flex;
-    align-items: center;
-    gap: 0.6em;
-    text-align: left;
-  }
-  .zeile i {
-    color: #475569;
-    font-style: normal;
-  }
-  .gruppe {
-    font-weight: 700;
-  }
-  .gang {
-    padding-left: 1.2em;
-    font-weight: 600;
-  }
-  .gang svg {
-    color: var(--rose);
-  }
-  .person span {
-    padding-left: 3.2em;
-  }
-  .person b {
-    font-weight: 500;
-  }
-  /* Als Feld der Wischreihe: enger gesetzt, Zahlen zuerst */
+  /* Als Feld der Wischreihe: Zahlen zuerst, darunter die Stunden */
   @media (max-width: 1199px) {
     .text {
       position: static;
@@ -201,62 +88,7 @@ import { symbol } from '../../data/symbole';
       margin-right: 0;
     }
     figcaption,
-    .oben .adresse {
-      display: none;
-    }
-    .projekt {
-      border-radius: var(--radius) var(--radius) 0 0;
-      font-size: 1rem;
-    }
-    .oben {
-      gap: 12px;
-      padding: 16px 16px 14px;
-    }
-    .oben .titel {
-      margin: 0;
-      font-size: 1.375em;
-    }
-    dl {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px 16px;
-    }
-    /* Der Gewinn ist das, worum es geht */
-    .gut {
-      order: -1;
-      grid-column: 1 / -1;
-    }
-    .gut dd {
-      font-size: 1.5em;
-      line-height: 1.2;
-    }
-    .zeiten {
-      padding: 8px 16px;
-    }
-    .zeile {
-      grid-template-columns: minmax(0, 1fr) 3.7em 5.2em;
-    }
-    .zeile {
-      font-size: 0.9375rem;
-      font-stretch: 88%;
-    }
-    .gang {
-      padding-left: 0;
-    }
-    .person span {
-      padding-left: 1.4em;
-    }
-  }
-  /* Am Handy reichen die Arbeitsgänge */
-  @media (max-width: 700px) {
-    .projekt {
-      border-radius: var(--radius);
-    }
-    .person {
-      display: none;
-    }
-  }
-  @media (max-width: 389px) {
-    .gruppe svg {
+    .ganz {
       display: none;
     }
   }

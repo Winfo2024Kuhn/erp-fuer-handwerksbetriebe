@@ -43,7 +43,7 @@ Bis der Server steht, läuft die Website auf normalem Webhosting: `npm run websp
 | `src/styles/tokens.css` | Farben, Schriftgrößen, Abstände (Regeln in `DESIGN.md`) |
 | `public/img/` | Bildschirmfotos und Videos mit Demo-Daten |
 | `server/` | Docker, Caddy und Anleitung für den Server |
-| `scripts-bilder.mjs` | Erzeugt die Bildschirmfotos neu: `npm run bilder [Pfad zu assets]` |
+| `scripts/aufnahmen/` | Nimmt Bildschirmfotos und Filme aus der Demo neu auf: `npm run bilder [Name …]`, `npm run film` (Vorbereitung steht in `demo.mjs`) |
 | `scripts-vorschaubild.mjs` | Erzeugt das Bild, das beim Teilen des Links erscheint: `npm run build`, dann `npm run vorschaubild` |
 | `webhosting/` | PHP-Skripte und Anleitung fürs Webhosting |
 

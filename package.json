@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "node scripts-check.mjs",
-    "bilder": "node scripts-bilder.mjs",
+    "bilder": "node scripts/aufnahmen/bilder.mjs",
+    "film": "node scripts/aufnahmen/film-handy.mjs && node scripts/aufnahmen/film-pc.mjs",
     "vorschaubild": "node scripts-vorschaubild.mjs",
     "start": "node ./dist/server/entry.mjs",
     "hochladen": "bash scripts-hochladen.sh",
@@ -29,6 +30,7 @@
     "@types/sanitize-html": "^2.16.2",
     "@types/three": "^0.188.0",
     "happy-dom": "^21.0.4",
+    "playwright-core": "^1.66.1",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },

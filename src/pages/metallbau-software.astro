@@ -1,12 +1,13 @@
 ---
+import Aufnahme from '../components/Aufnahme.astro';
 import Bildschirm from '../components/thema/Bildschirm.astro';
-import Kennzahlen from '../components/thema/Kennzahlen.astro';
 import Thema from '../components/thema/Thema.astro';
 import { metallbau } from '../data/themen';
 ---
 
 <Thema thema={metallbau}>
-  <Bildschirm bild="projekt-nachkalkulation" alt="Projekt Zaun und Hoftor im Handwerkerprogramm: Arbeitskosten, Material und Gewinn, darunter die Stunden nach Tätigkeit">
-    <Kennzahlen />
+  <Bildschirm bild="projekt" alt="Projekt „Neubau Wohnanlage“ im Handwerkerprogramm: Arbeitskosten, Material und Gewinn, darunter die Stunden nach Tätigkeit">
+    <Aufnahme name="kennzahlen" sofort sizes="min(92vw, 640px)" alt="Arbeitskosten 8.766,81 €, Material 3.060,00 €, Gewinn 3.643,19 €" />
+    <Aufnahme name="stunden" sizes="min(92vw, 640px)" alt="Gebuchte Stunden für die Zaunanlage: Montage und Oberfläche, je Mitarbeiter mit Kosten" />
   </Bildschirm>
 </Thema>

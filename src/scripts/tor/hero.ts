@@ -135,16 +135,18 @@ export function starteHero(hero: HTMLElement, film: Film) {
     deckel.style.transform = klapp > 0 ? `rotateX(${(hoch ? -58 : -26) * klapp}deg)` : 'none';
     const dreh = 1 - sanft(anteil('dreh'));
     const nah = f.b / 100;
-    laptop.style.transform = `translate(${-m.x * 0.35 * nah}px, 0)`;
-    const drehung = -34 * dreh + m.x * 3 * vor;
-    handy.style.transform = `perspective(1400px) translate(${-m.x * 0.9 * nah}px, 0) rotateY(${drehung.toFixed(3)}deg)`;
+    // Vorn angekommen stehen die Geräte still: Schon eine kleine Drehung rechnet das Bild um und macht die Schrift unscharf
+    const zeigen = anteil('zeigen');
+    const folgt = (1 - sanft(zeigen)) * m.x;
+    const drehung = -34 * dreh + folgt * 3 * vor;
+    laptop.style.transform = folgt ? `translate(${-folgt * 0.35 * nah}px, 0)` : 'none';
+    handy.style.transform = folgt || drehung ? `perspective(1400px) translate(${-folgt * 0.9 * nah}px, 0) rotateY(${drehung.toFixed(3)}deg)` : 'none';
 
     // Quer liegt der Text dort, wo Tor und Geräte gleich hinrücken
     const weg = hoch ? anteil('text') : phase(p, 0.03, 0.17);
     text.style.opacity = String(1 - weg);
     text.style.transform = `translateY(${-56 * weg}px)`;
     text.style.visibility = weg === 1 ? 'hidden' : 'visible';
-    const zeigen = anteil('zeigen');
     unterschrift.style.opacity = String(zeigen);
     unterschrift.style.visibility = zeigen > 0 ? 'visible' : 'hidden';
     film.zeige(sichtbar && !document.hidden && p > 0.3);

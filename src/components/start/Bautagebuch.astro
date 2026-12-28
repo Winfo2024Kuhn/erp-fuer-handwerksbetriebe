@@ -1,7 +1,12 @@
 ---
-// Funktion 2: Drei Einträge hängen wie Bleche in verschiedener Höhe, jünger = tiefer.
-import { eintraege } from '../../data/demo';
-import { symbol } from '../../data/symbole';
+// Funktion 2: Drei Einträge aus der Handy-App hängen wie Bleche in verschiedener Höhe, jünger = tiefer.
+import Aufnahme from '../Aufnahme.astro';
+
+const eintraege = [
+  { name: 'tagebuch-1', alt: 'Eintrag im Bautagebuch von Jonas Beispiel: Rohbau fertig, Gerüst steht. Mit Foto' },
+  { name: 'tagebuch-2', alt: 'Eintrag im Bautagebuch von Jonas Beispiel: Montagetreppe gesetzt und Podest verschraubt. Mit Foto' },
+  { name: 'tagebuch-3', alt: 'Eintrag im Bautagebuch von Max Mustermann: Alle Balkone montiert, Abnahme am Freitag' },
+] as const;
 ---
 
 <article class="abschnitt">
@@ -16,33 +21,14 @@ import { symbol } from '../../data/symbole';
     <ul class="bleche f-schau">
       {
         eintraege.map((e) => (
-          <li data-ui data-ein="stab">
-            <p class="wer">
-              <b>{e.wer}</b>
-              {e.privat && (
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d={symbol.schloss} />
-                </svg>
-              )}
-            </p>
-            <p class="wann">{e.wann}</p>
-            {e.text.map((t) => (
-              <p class="satz">{t}</p>
-            ))}
-            {e.fotos > 0 && (
-              <p class="fotos">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d={symbol.bild} />
-                </svg>
-                {e.fotos} Fotos
-              </p>
-            )}
+          <li data-ein="stab">
+            <Aufnahme {...e} sizes="(min-width: 1200px) 30vw, (min-width: 701px) 46vw, 80vw" />
           </li>
         ))
       }
     </ul>
     <div class="unten f-offen">
-      <p class="notiz">Nachgebaut aus der Handy-App, mit Demo-Daten</p>
+      <p class="notiz">Aus der Handy-App, mit Demo-Daten</p>
       <ul class="punkte f-text f-ende">
         <li data-ein>Fotos direkt mit der Handykamera oder aus der Galerie</li>
         <li data-ein>Einträge auch per Spracheingabe (mit den freiwilligen KI‑Funktionen)</li>
@@ -69,37 +55,14 @@ import { symbol } from '../../data/symbole';
     align-items: start;
     margin-top: clamp(40px, 5vw, 80px);
   }
-  .bleche li {
-    padding: clamp(20px, 2.2vw, 36px);
-    border-radius: var(--radius);
-    font-size: var(--step-body);
+  .bleche img {
+    width: 100%;
   }
   .bleche li:nth-child(2) {
     margin-top: 72px;
   }
   .bleche li:nth-child(3) {
     margin-top: 144px;
-  }
-  .wer,
-  .fotos {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .wann {
-    color: var(--ink-soft);
-    font-size: var(--step-small);
-  }
-  .satz {
-    font-size: var(--step-lead);
-    line-height: 1.25;
-  }
-  .wann + .satz {
-    margin-top: clamp(24px, 3vw, 48px);
-  }
-  .fotos {
-    margin-top: 20px;
-    font-weight: 600;
   }
   .unten {
     display: grid;
@@ -120,9 +83,6 @@ import { symbol } from '../../data/symbole';
       grid-template-columns: minmax(0, 1fr);
       gap: 8px;
     }
-    .bleche li {
-      padding: 14px 16px;
-    }
     .bleche li:nth-child(n) {
       margin-top: 0;
     }
@@ -131,13 +91,6 @@ import { symbol } from '../../data/symbole';
     }
     .bleche li:nth-child(3) {
       margin-left: 32px;
-    }
-    .satz {
-      font-size: 1.125rem;
-    }
-    .wann + .satz,
-    .fotos {
-      margin-top: 8px;
     }
     .unten .notiz {
       display: none;

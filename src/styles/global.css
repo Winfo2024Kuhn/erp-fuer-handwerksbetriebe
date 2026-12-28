@@ -339,6 +339,20 @@ strong {
   font-size: var(--step-small);
 }
 
+/* Hält die stummen Filme an */
+.filmknopf {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: var(--step-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
 /* Bis 1199 px: Handy und Tablet zeigen Ausschnitte statt ganzer Bildschirmfotos */
 .nur-klein {
   display: none;
@@ -357,22 +371,11 @@ strong {
   }
 }
 
-/* Nachgebaute Ausschnitte aus dem Programm behalten dessen Aussehen */
+/* Geräte (Laptop, Handy) */
 [data-ui] {
   background: #fff;
   color: var(--ink);
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
-}
-
-[data-ui] svg {
-  flex: none;
-  width: 1.15em;
-  height: 1.15em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }

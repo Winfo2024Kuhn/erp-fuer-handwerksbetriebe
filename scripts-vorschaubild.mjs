@@ -1,4 +1,4 @@
-// Rendert das Vorschaubild, das beim Teilen des Links erscheint (public/img/teilen.jpg): das offene 3D-Hoftor,
+// Rendert das Vorschaubild, das beim Teilen des Links erscheint (public/img/teilen-2.jpg): das offene 3D-Hoftor,
 // davor Laptop und Handy aus dem ersten Abschnitt der Startseite. Aufruf nach dem Bauen der Seite:
 //   npm run build && npm run vorschaubild
 // Messenger behalten Bilder lange im Speicher. Bei einem neuen Bild deshalb den Dateinamen ändern (auch in Base.astro).
@@ -51,7 +51,7 @@ import { FORMATE } from ${JSON.stringify(resolve('src/scripts/tor/teile.ts'))};
 const start = new DOMParser().parseFromString(await (await fetch('/index.html')).text(), 'text/html');
 document.head.prepend(...[...start.querySelectorAll('link[rel="stylesheet"], style')].map((el) => document.importNode(el, true)));
 const geraete = document.importNode(start.querySelector('[data-hero-geraete]')!, true);
-geraete.querySelector('[data-hero-film]')!.outerHTML = '<img src="/img/rundgang-mobil-poster.webp" alt="">';
+geraete.querySelector('[data-hero-film]')!.outerHTML = '<img src="/img/programm/rundgang-1170.webp" alt="">';
 geraete.querySelectorAll('img').forEach((el) => (el.sizes = '2000px'));
 document.querySelector('.platz')!.append(geraete);
 const c = document.querySelector('canvas')!;
@@ -95,9 +95,9 @@ try {
     ],
     { timeout: 60_000 },
   );
-  const info = await sharp(foto).resize(BREITE, HOEHE, { kernel: 'lanczos3' }).jpeg({ quality: 88, mozjpeg: true, chromaSubsampling: '4:4:4' }).toFile('public/img/teilen.jpg');
+  const info = await sharp(foto).resize(BREITE, HOEHE, { kernel: 'lanczos3' }).jpeg({ quality: 88, mozjpeg: true, chromaSubsampling: '4:4:4' }).toFile('public/img/teilen-2.jpg');
   if (info.size > MAX_BYTES) throw new Error(`Bild zu groß: ${Math.round(info.size / 1024)} KB`);
-  console.log(`teilen.jpg ${info.width}×${info.height}, ${Math.round(info.size / 1024)} KB`);
+  console.log(`teilen-2.jpg ${info.width}×${info.height}, ${Math.round(info.size / 1024)} KB`);
 } finally {
   server?.close();
   rmSync(ordner, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
